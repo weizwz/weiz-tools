@@ -1,52 +1,41 @@
-# weiz-tools
+# weiz-tools（知了工具箱）
 
 ## 项目简介
 
-`weiz-tools` 是一个基于 Next.js 的轻量工具合集网站，汇总常用开发与设计辅助工具，提供快速搜索、分类筛选、置顶收藏和多语言支持。
-
-该项目目标是构建一个现代 Web 端工具库，具备简洁的交互体验、响应式布局、深色模式支持以及 Cloudflare 部署能力。
+`weiz-tools` 是一个基于 Next.js 的轻量在线工具合集，提供快速搜索、分类筛选、置顶收藏、深色模式切换与多语言支持，支持部署到 Cloudflare Workers。
 
 ## 技术架构
 
-- 框架：Next.js 16
-- 语言：TypeScript + React 19
-- 样式：Tailwind CSS v4
-- UI 工具：Radix UI、Lucide Icons、clsx、class-variance-authority
-- 国际化：自定义 `lib/i18n` 本地化方案
-- 部署平台：Cloudflare Workers / OpenNext
-- 包管理：pnpm
+- **框架**：Next.js 16 (App Router)
+- **语言**：TypeScript + React 19
+- **样式**：Tailwind CSS v4 + `tw-animate-css`
+- **UI 组件与图标**：Radix UI、`lucide-react`、`class-variance-authority`、`clsx`、`tailwind-merge`
+- **主题与国际化**：`next-themes`（Light / Dark 双模式）+ 自定义 `lib/i18n`
+- **内容处理**：`marked`、`highlight.js`
+- **部署平台**：Cloudflare Workers + OpenNext (`@opennextjs/cloudflare`、`wrangler`)
+- **运行环境**：Node.js 22 + pnpm
 
 ## 目录结构
 
-- `app/`：Next.js 应用入口，包含页面路由与布局
-- `components/`：可复用 UI 组件与工具页面组件
-- `data/`：工具数据定义与配置项
-- `lib/`：工具函数与国际化逻辑
-- `public/`：静态资源
-- `wrangler.toml`：Cloudflare Worker 部署配置
+- `app/`：Next.js 应用入口、全局样式与页面路由（含 `tools/`、`about/`）
+- `components/`：通用 UI 组件（`ui/`）及各工具核心组件（如 `markdown-to-wechat/`、`oppo-widget-cover/`）
+- `data/tools.ts`：工具元数据与分类配置
+- `lib/`：工具函数与国际化模块（`i18n/`）
+- `public/`：静态资源与工具预览图
+- `wrangler.toml` / `open-next.config.ts`：Cloudflare Workers 部署配置
 
 ## 核心功能
 
-- 首页工具展示与搜索
-- 工具按分类筛选
-- 置顶收藏工具（localStorage 保存）
-- 推荐工具列表显示
-- 单独工具详情页面
-- 响应式、深色模式适配
-- 简单可扩展的数据驱动工具配置
+- 首页工具网格展示、实时搜索与分类筛选
+- 工具置顶收藏（`localStorage` 持久化）
+- 推荐工具展示与独立工具工作台页面
+- 响应式布局、Light / Dark 双模式与中英文切换
 
-## 当前功能点
+## 工具列表
 
-- `OPPO 组件封面`：图像封面生成器
-- `JSON 格式化`：JSON 美化、压缩与验证
-- `Base64 编解码`
-- `颜色选择器`
-- `时间戳转换`
-- `Markdown 预览`
-- `URL 编解码`
-- `UUID 生成器`
-- `Hash 生成器`
-- `单位转换`
+- **MD 转公众号**（`/tools/markdown-to-wechat`）：在线 Markdown 转微信公众号富文本排版工具，支持多主题切换与一键复制
+- **OPPO 组件封面**（`/tools/oppo-widget-cover`）：OPPO 手机桌面小组件封面图生成器
+- **其他工具入口**（定义于 `data/tools.ts`）：JSON 格式化、Base64 编解码、颜色选择器、时间戳转换、HTML 转 MD、MD 格式化、MD 多格式导出、MD 转小红书、URL 编解码、UUID 生成器、Hash 生成器、单位转换
 
 ## 本地开发
 
@@ -57,47 +46,21 @@ pnpm dev
 
 打开浏览器访问 `http://localhost:3000`。
 
-## 构建与部署
-
-### 本地预览
-
-```bash
-pnpm dev
-```
-
-### Cloudflare OpenNext 本地预览
-
-```bash
-pnpm cf:preview
-```
-
-### 构建
-
-```bash
-pnpm build
-```
-
-### 部署到 Cloudflare
-
-```bash
-pnpm cf:deploy
-```
-
 ## 运行脚本
 
-- `pnpm dev`：本地开发服务器
+- `pnpm dev`：启动本地开发服务器
 - `pnpm build`：Next.js 生产构建
-- `pnpm start`：生产构建运行
-- `pnpm lint`：ESLint 检查
+- `pnpm start`：运行生产构建
+- `pnpm lint`：执行 ESLint 检查
 - `pnpm cf:build`：OpenNext Cloudflare 构建
 - `pnpm cf:preview`：构建并启动 Wrangler 本地预览
-- `pnpm cf:deploy`：构建并部署到 Cloudflare
+- `pnpm cf:deploy` / `pnpm deploy`：构建并部署到 Cloudflare Workers
 
 ## 部署说明
 
-本项目使用 `wrangler.toml` 配置 Cloudflare Worker，目前入口设置为 `.open-next/worker.js`，静态资源绑定为 `.open-next/assets`。部署前请确保 Cloudflare 账户与 `wrangler` 已完成认证。
+项目通过 `wrangler.toml` 配置 Cloudflare Workers（入口 `.open-next/worker.js`，静态资源 `.open-next/assets`）。部署前请确保已完成 `wrangler` 登录认证。
 
-## 贡献与扩展
+## 扩展工具
 
-你可以在 `data/tools.ts` 中新增工具配置，或在 `app/tools/[id]/page.tsx` 基于 `ToolPageHeader` 扩展每个工具页面内容。
-
+1. 在 `data/tools.ts` 中新增工具配置项。
+2. 在 `app/tools/<id>/page.tsx` 新增独立工具页面，或在 `app/tools/[id]/page.tsx` 中扩展。
