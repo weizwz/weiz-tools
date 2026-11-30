@@ -5,6 +5,7 @@ import {
   imagePlaceholderHtml,
   pulseAnim,
   resolveMotionColors,
+  rotateAnim,
   sectionBadgeHtml,
   swayAnim,
   tailFrameHtml,
@@ -145,11 +146,10 @@ export const abyssalLeapMotion: MotionPreset = {
   },
 
   renderSectionBadge(colors: PaletteColors, animated: boolean): string {
-    const { primary, accent } = resolveMotionColors(colors)
+    const { primary } = resolveMotionColors(colors)
     const lineSvg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 12" width="100%" style="display:block;flex:1;min-width:0;width:100%;height:12px;">
         <path d="M0 6C30 2 60 10 90 6C120 2 150 10 178 6" fill="none" stroke="${primary}" stroke-width="1.15" opacity="0.6"/>
-        <circle cx="90" cy="6" r="2.4" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.6s', animated)}</circle>
       </svg>
     `
     return sectionBadgeHtml(renderBadgeSvg(colors, animated), colors, animated, lineSvg)
@@ -158,8 +158,8 @@ export const abyssalLeapMotion: MotionPreset = {
   renderSectionRail(colors: PaletteColors, animated: boolean, index: number): string {
     const { primary, accent } = resolveMotionColors(colors)
     const dur = `${(4.4 + ((index - 1) % 3) * 0.4).toFixed(1)}s`
-    const rail1 = 'M4 10C44 2 84 18 124 10C164 2 204 18 244 10C284 2 324 18 364 10C404 2 444 18 484 10C524 2 564 18 604 10C620 7 628 11 636 10'
-    const rail2 = 'M4 15C44 22 84 7 124 15C164 22 204 7 244 15C284 22 324 7 364 15C404 22 444 7 484 15C524 22 564 7 604 15C620 18 628 14 636 15'
+    const rail1 = 'M4 8C44 1 84 15 124 8C164 1 204 15 244 8C284 1 324 15 364 8C404 1 444 15 484 8C524 1 564 15 604 8C620 5 628 9 636 8'
+    const rail2 = 'M4 14C44 7 84 21 124 14C164 7 204 21 244 14C284 7 324 21 364 14C404 7 444 21 484 14C524 7 564 21 604 14C620 11 628 15 636 14'
     return `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 24" width="100%" style="display:block;width:100%;height:auto;max-width:100%;">
         ${flowTrailSvg(rail1, primary, 1.65, '84 740', -824, dur, animated)}
@@ -185,8 +185,8 @@ export const abyssalLeapMotion: MotionPreset = {
     const { primary, accent } = resolveMotionColors(colors)
     return `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14" width="14" style="display:block;height:auto;max-width:100%;">
-        <path d="M2 7C5 3 9 3 12 7C9 11 5 11 2 7Z" fill="none" stroke="${primary}" stroke-width="1.25"/>
-        <circle cx="8" cy="7" r="1.8" fill="${accent}">${pulseAnim('r', '1.4;2.2;1.4', '2.8s', animated)}</circle>
+        <circle cx="7" cy="7" r="5" fill="none" stroke="${primary}" stroke-width="1.2"/>
+        <circle cx="7" cy="7" r="1.8" fill="${accent}">${pulseAnim('r', '1.4;2.2;1.4', '2.8s', animated)}</circle>
       </svg>
     `
   },
@@ -204,9 +204,12 @@ export const abyssalLeapMotion: MotionPreset = {
   renderCodeBadge(colors: PaletteColors, animated: boolean): string {
     const { primary, accent } = resolveMotionColors(colors)
     return `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 14" width="28" style="display:block;height:auto;max-width:100%;">
-        <circle cx="8" cy="7" r="3" fill="none" stroke="${primary}" stroke-width="1.15"/>
-        <circle cx="19" cy="7" r="2.4" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.2s', animated)}</circle>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" style="display:block;height:auto;max-width:100%;">
+        <circle cx="9" cy="9" r="6.5" fill="none" stroke="${primary}" stroke-width="1.2" opacity="0.72"/>
+        <g>
+          ${rotateAnim('0 9 9', '360 9 9', '6s', animated)}
+          <circle cx="9" cy="4.6" r="1.5" fill="${accent}"/>
+        </g>
       </svg>
     `
   },

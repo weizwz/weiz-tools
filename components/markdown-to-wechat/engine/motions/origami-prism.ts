@@ -115,11 +115,10 @@ export const origamiPrismMotion: MotionPreset = {
   },
 
   renderSectionBadge(colors: PaletteColors, animated: boolean): string {
-    const { primary, accent } = resolveMotionColors(colors)
+    const { primary } = resolveMotionColors(colors)
     const lineSvg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 12" width="100%" style="display:block;flex:1;min-width:0;width:100%;height:12px;">
         <path d="M0 6L22 9L45 3L67 9L89 6L111 3L133 9L156 3L178 6" fill="none" stroke="${primary}" stroke-width="1.1" opacity="0.62"/>
-        <polygon points="89,2.5 93,6 89,9.5 85,6" fill="${accent}"/>
       </svg>
     `
     return sectionBadgeHtml(renderBadgeSvg(colors, animated), colors, animated, lineSvg)
@@ -174,9 +173,9 @@ export const origamiPrismMotion: MotionPreset = {
   renderCodeBadge(colors: PaletteColors, animated: boolean): string {
     const { primary, accent } = resolveMotionColors(colors)
     return `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 14" width="28" style="display:block;height:auto;max-width:100%;">
-        <polygon points="9,2 14,7 9,12 4,7" fill="none" stroke="${primary}" stroke-width="1.2"/>
-        <polygon points="21,4 24,7 21,10 18,7" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.2s', animated)}</polygon>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" style="display:block;height:auto;max-width:100%;">
+        <polygon points="9,2.5 15.5,9 9,15.5 2.5,9" fill="none" stroke="${primary}" stroke-width="1.2"/>
+        <polygon points="9,6 12,9 9,12 6,9" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.2s', animated)}</polygon>
       </svg>
     `
   },

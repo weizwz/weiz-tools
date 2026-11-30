@@ -141,11 +141,10 @@ export const celestialOrbitMotion: MotionPreset = {
   },
 
   renderSectionBadge(colors: PaletteColors, animated: boolean): string {
-    const { primaryMid, accent } = resolveMotionColors(colors)
+    const { primaryMid } = resolveMotionColors(colors)
     const lineSvg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 12" width="100%" style="display:block;flex:1;min-width:0;width:100%;height:12px;">
         <path d="M0 7Q90 1 178 7" fill="none" stroke="${primaryMid}" stroke-width="1.1" stroke-dasharray="3 4"/>
-        <circle cx="8" cy="6" r="2" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.6s', animated)}</circle>
       </svg>
     `
     return sectionBadgeHtml(renderBadgeSvg(colors, animated), colors, animated, lineSvg)
@@ -155,10 +154,10 @@ export const celestialOrbitMotion: MotionPreset = {
     const { primary, primaryMid, accent } = resolveMotionColors(colors)
     const dur = `${(4.6 + ((index - 1) % 3) * 0.4).toFixed(1)}s`
     return `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 15" width="100%" style="display:block;width:100%;height:auto;max-width:100%;">
-        <path d="M4 10Q320 14 636 10" fill="none" stroke="${primaryMid}" stroke-width="0.85" stroke-dasharray="4 5"/>
-        ${flowTrailSvg('M4 9Q320 2 636 9', primary, 1.55, '80 720', -800, dur, animated)}
-        <circle cx="320" cy="5.5" r="2.6" fill="${accent}"/>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 16" width="100%" style="display:block;width:100%;height:auto;max-width:100%;">
+        <path d="M4 11Q320 15 636 11" fill="none" stroke="${primaryMid}" stroke-width="0.85" stroke-dasharray="4 5"/>
+        ${flowTrailSvg('M4 10Q320 3 636 10', primary, 1.55, '80 720', -800, dur, animated)}
+        <path d="M320 1L321.7 4.8L325.5 6.5L321.7 8.2L320 12L318.3 8.2L314.5 6.5L318.3 4.8Z" fill="${accent}"/>
       </svg>
     `
   },
@@ -197,11 +196,10 @@ export const celestialOrbitMotion: MotionPreset = {
   },
 
   renderCodeBadge(colors: PaletteColors, animated: boolean): string {
-    const { primary, accent } = resolveMotionColors(colors)
+    const { accent } = resolveMotionColors(colors)
     return `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 14" width="28" style="display:block;height:auto;max-width:100%;">
-        <ellipse cx="10" cy="7" rx="6" ry="3" fill="none" stroke="${primary}" stroke-width="1.15"/>
-        <circle cx="21" cy="7" r="2.2" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.2s', animated)}</circle>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" style="display:block;height:auto;max-width:100%;">
+        <path d="M9 2.5L10.9 7.1L15.5 9L10.9 10.9L9 15.5L7.1 10.9L2.5 9L7.1 7.1Z" fill="${accent}">${pulseAnim('opacity', '1;0.25;1', '2.2s', animated)}</path>
       </svg>
     `
   },

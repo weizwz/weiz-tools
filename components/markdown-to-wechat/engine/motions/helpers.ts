@@ -184,10 +184,11 @@ export function sectionBadgeHtml(
       <line x1="24" y1="6" x2="178" y2="6" stroke="${primary}" stroke-width="1.2" opacity="0.65"/>
     </svg>
   `
+  const badgeHtml = badgeSvg ? `<section style="width:52px;flex-shrink:0;">${badgeSvg}</section>` : ''
   return `
     <section style="display:flex;align-items:center;flex:1;min-width:52px;">
       ${lineSvg ?? defaultLine}
-      <section style="width:52px;flex-shrink:0;">${badgeSvg}</section>
+      ${badgeHtml}
     </section>
   `
 }

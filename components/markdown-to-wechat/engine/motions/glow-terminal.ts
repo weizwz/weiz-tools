@@ -159,9 +159,15 @@ export const glowTerminalMotion: MotionPreset = {
 
   renderEndingDecor(colors: PaletteColors, animated: boolean): string {
     const { primary, primaryMid, accent } = resolveMotionColors(colors)
+    const blink = pulseAnim('opacity', '1;1;0.15;0.15;1', '1.8s', animated)
     return `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 28" width="48" style="display:block;height:auto;max-width:100%;">
-        ${terminalPrompt(24, 14, 0.72, primary, primaryMid, accent, animated)}
+        <g transform="translate(24 15) scale(0.75)">
+          <rect x="-26" y="-8" width="10" height="16" fill="${primary}" opacity="0.65"/>
+          <rect x="-12" y="-4" width="10" height="12" fill="${accent}">${blink}</rect>
+          <rect x="2" y="-11" width="10" height="19" fill="${primary}" opacity="0.85"/>
+          <rect x="16" y="-6" width="10" height="14" fill="${primaryMid}"/>
+        </g>
       </svg>
     `
   },

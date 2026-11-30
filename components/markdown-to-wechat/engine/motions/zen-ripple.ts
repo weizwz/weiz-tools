@@ -113,11 +113,10 @@ export const zenRippleMotion: MotionPreset = {
   },
 
   renderSectionBadge(colors: PaletteColors, animated: boolean): string {
-    const { primaryMid, accent } = resolveMotionColors(colors)
+    const { primaryMid } = resolveMotionColors(colors)
     const lineSvg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 12" width="100%" style="display:block;flex:1;min-width:0;width:100%;height:12px;">
         <line x1="20" y1="6" x2="178" y2="6" stroke="${primaryMid}" stroke-width="1" stroke-dasharray="2 6"/>
-        <circle cx="170" cy="6" r="2" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '3s', animated)}</circle>
       </svg>
     `
     return sectionBadgeHtml(renderBadgeSvg(colors, animated), colors, animated, lineSvg)
@@ -147,7 +146,7 @@ export const zenRippleMotion: MotionPreset = {
               `<ellipse cx="320" cy="7" rx="${rx}" ry="${ry}" fill="none" stroke="${col}" stroke-width="1.1" opacity="${op}"/>`
           )
           .join('')
-    const arcCount = 10
+    const arcCount = 18
     const arcs = animated
       ? Array.from({ length: arcCount }, (_, i) => {
           const begin = `${((arcDurSec / arcCount) * i).toFixed(2)}s`
@@ -155,13 +154,19 @@ export const zenRippleMotion: MotionPreset = {
           return `<g opacity="0"><animate attributeName="opacity" values="0;0.58;0.28;0" keyTimes="0;0.12;0.58;1" dur="${arcDur}" begin="${begin}" repeatCount="indefinite"/><path d="M288 2.5Q283.5 7 288 11.5" fill="none" stroke="${col}" stroke-width="1.1" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;-268 0" dur="${arcDur}" begin="${begin}" repeatCount="indefinite"/></path><path d="M352 2.5Q356.5 7 352 11.5" fill="none" stroke="${col}" stroke-width="1.1" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;268 0" dur="${arcDur}" begin="${begin}" repeatCount="indefinite"/></path></g>`
         }).join('')
       : [
-          { dx: 18, col: primary, op: 0.48 },
-          { dx: 48, col: accent, op: 0.4 },
-          { dx: 82, col: primary, op: 0.34 },
-          { dx: 120, col: primaryMid, op: 0.27 },
-          { dx: 162, col: accent, op: 0.2 },
-          { dx: 206, col: primaryMid, op: 0.14 },
-          { dx: 252, col: primaryMid, op: 0.09 }
+          { dx: 12, col: primary, op: 0.52 },
+          { dx: 28, col: accent, op: 0.48 },
+          { dx: 46, col: primary, op: 0.44 },
+          { dx: 65, col: primaryMid, op: 0.39 },
+          { dx: 85, col: accent, op: 0.35 },
+          { dx: 106, col: primary, op: 0.31 },
+          { dx: 128, col: primaryMid, op: 0.27 },
+          { dx: 150, col: accent, op: 0.23 },
+          { dx: 172, col: primary, op: 0.19 },
+          { dx: 194, col: primaryMid, op: 0.16 },
+          { dx: 216, col: accent, op: 0.13 },
+          { dx: 238, col: primaryMid, op: 0.1 },
+          { dx: 258, col: primaryMid, op: 0.08 }
         ]
           .map(
             ({ dx, col, op }) =>
@@ -218,9 +223,9 @@ export const zenRippleMotion: MotionPreset = {
   renderCodeBadge(colors: PaletteColors, animated: boolean): string {
     const { primary, accent } = resolveMotionColors(colors)
     return `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 14" width="28" style="display:block;height:auto;max-width:100%;">
-        <circle cx="9" cy="7" r="4.5" fill="none" stroke="${primary}" stroke-width="1.15"/>
-        <circle cx="20" cy="7" r="2.4" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.4s', animated)}</circle>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" style="display:block;height:auto;max-width:100%;">
+        <circle cx="9" cy="9" r="5.5" fill="none" stroke="${primary}" stroke-width="1.15"/>
+        <circle cx="9" cy="9" r="2.2" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.4s', animated)}</circle>
       </svg>
     `
   },
@@ -251,10 +256,12 @@ export const zenRippleMotion: MotionPreset = {
         ${waterDrop(134, 36, 1.15, primary, accent, animated)}
       </svg>
     `
+    const wave1 = 'M30 9Q87.5 3 145 9T260 9T375 9T490 9T605 9T720 9'
+    const wave2 = 'M30 15Q87.5 9 145 15T260 15T375 15T490 15T605 15T720 15'
     const spineSvg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 24" width="100%" style="display:block;width:100%;height:auto;max-width:100%;">
-        <path d="M30 17H720" stroke="${primaryMid}" stroke-width="0.85" stroke-dasharray="3 6"/>
-        ${flowTrailSvg('M30 12C200 12 280 5 375 5C470 5 550 12 720 12', primary, 1.75, '96 840', -936, '4.8s', animated)}
+        ${flowTrailSvg(wave1, primary, 1.65, '96 840', -936, '4.8s', animated)}
+        ${flowTrailSvg(wave2, accent, 1.35, '64 840', 904, '5.4s', animated)}
       </svg>
     `
     return tailFrameHtml(leftSvg, rightSvg, spineSvg, label, colors)

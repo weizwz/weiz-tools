@@ -70,7 +70,7 @@ export const acousticWaveMotion: MotionPreset = {
   renderBannerMotion(colors: PaletteColors, animated: boolean): string {
     const { primary, primaryMid, accent } = resolveMotionColors(colors)
     const spine1 = 'M30 48C140 28 240 68 375 48C510 28 610 68 720 48'
-    const spine2 = 'M30 52C140 68 240 32 375 52C510 68 610 32 720 52'
+    const spine2 = 'M30 48C140 68 240 28 375 48C510 68 610 28 720 48'
     return `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 84" width="100%" style="display:block;width:100%;height:auto;max-width:100%;">
         ${flowTrailSvg(spine1, primary, 1.8, '96 860', -956, '4.4s', animated)}
@@ -104,11 +104,10 @@ export const acousticWaveMotion: MotionPreset = {
   },
 
   renderSectionBadge(colors: PaletteColors, animated: boolean): string {
-    const { primary, accent } = resolveMotionColors(colors)
+    const { primary } = resolveMotionColors(colors)
     const lineSvg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 12" width="100%" style="display:block;flex:1;min-width:0;width:100%;height:12px;">
         <path d="M0 6C15 1 30 11 45 6C60 1 75 11 90 6C105 1 120 11 135 6C150 1 165 11 178 6" fill="none" stroke="${primary}" stroke-width="1.15" opacity="0.65"/>
-        <circle cx="90" cy="6" r="2.4" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.4s', animated)}</circle>
       </svg>
     `
     return sectionBadgeHtml(renderBadgeSvg(colors, animated), colors, animated, lineSvg)
@@ -217,9 +216,9 @@ export const acousticWaveMotion: MotionPreset = {
       </svg>
     `
     const spineSvg = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 24" width="100%" style="display:block;width:100%;height:auto;max-width:100%;">
-        ${flowTrailSvg('M30 12C180 4 320 20 375 12C430 4 570 20 720 12', primary, 1.75, '96 840', -936, '4.4s', animated)}
-        ${flowTrailSvg('M30 12C180 20 320 4 375 12C430 20 570 4 720 12', accent, 1.3, '64 840', 904, '5.0s', animated)}
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 28" width="100%" style="display:block;width:100%;height:auto;max-width:100%;">
+        ${flowTrailSvg('M30 14Q87.5 2 145 14T260 14T375 14T490 14T605 14T720 14', primary, 1.75, '96 840', -936, '4.4s', animated)}
+        ${flowTrailSvg('M30 14Q87.5 26 145 14T260 14T375 14T490 14T605 14T720 14', accent, 1.3, '64 840', 904, '5.0s', animated)}
       </svg>
     `
     return tailFrameHtml(leftSvg, rightSvg, spineSvg, label, colors)

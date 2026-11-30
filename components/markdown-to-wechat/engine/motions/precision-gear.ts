@@ -201,9 +201,9 @@ export const precisionGearMotion: MotionPreset = {
   renderCodeBadge(colors: PaletteColors, animated: boolean): string {
     const { primary, accent } = resolveMotionColors(colors)
     return `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 14" width="28" style="display:block;height:auto;max-width:100%;">
-        <circle cx="8" cy="7" r="4" fill="none" stroke="${primary}" stroke-width="1.2" stroke-dasharray="2 1.8"/>
-        <circle cx="20" cy="7" r="2.5" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.2s', animated)}</circle>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" style="display:block;height:auto;max-width:100%;">
+        <circle cx="9" cy="9" r="5.5" fill="none" stroke="${primary}" stroke-width="1.2" stroke-dasharray="2 1.8"/>
+        <circle cx="9" cy="9" r="2.2" fill="${accent}">${pulseAnim('opacity', '1;0.35;1', '2.2s', animated)}</circle>
       </svg>
     `
   },
