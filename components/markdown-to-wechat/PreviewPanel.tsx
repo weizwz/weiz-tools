@@ -70,7 +70,7 @@ export function PreviewPanel({ html, issues, previewWidth, onPreviewWidthChange 
   return (
     <section className='flex h-full min-h-0 flex-col bg-secondary/40 min-w-0'>
       {/* 顶部工具栏 */}
-      <div className='flex flex-wrap items-center justify-between gap-2 border-b border-border bg-background px-4 py-2.5'>
+      <div className='flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card px-4 py-2.5'>
         <div className='flex items-center gap-2.5'>
           <span className='text-[11px] font-mono uppercase tracking-wider text-muted-foreground'>PREVIEW</span>
           {hasWarning ? (
@@ -91,21 +91,23 @@ export function PreviewPanel({ html, issues, previewWidth, onPreviewWidthChange 
           <button
             type='button'
             onClick={handleCopy}
-            className='inline-flex items-center gap-1.5 rounded-md bg-foreground px-3 py-1 text-xs font-medium text-background hover:opacity-90 transition-opacity cursor-pointer'>
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium text-white transition-colors cursor-pointer ${
+              copied ? 'bg-emerald-600 hover:bg-emerald-600' : 'bg-main hover:bg-hover'
+            }`}>
             {copied ? <Check className='h-3.5 w-3.5' /> : <Copy className='h-3.5 w-3.5' />}
             <span>{copied ? '已复制' : '复制到公众号'}</span>
           </button>
 
           {/* 屏宽切换 */}
-          <div className='flex items-center rounded-md border border-border bg-secondary/60 p-0.5'>
+          <div className='flex items-center rounded-lg border border-border bg-muted/60 p-0.5'>
             {WIDTH_OPTIONS.map((opt) => (
               <button
                 key={String(opt.value)}
                 type='button'
                 onClick={() => onPreviewWidthChange(opt.value)}
-                className={`rounded-sm px-2 py-0.5 text-xs transition-colors cursor-pointer ${
+                className={`rounded-md px-2 py-0.5 text-xs transition-colors cursor-pointer ${
                   previewWidth === opt.value
-                    ? 'bg-foreground text-background font-medium'
+                    ? 'bg-main text-white font-medium'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}>
                 {opt.label}

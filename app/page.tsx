@@ -82,55 +82,56 @@ export default function Home() {
       <section className='relative pt-24 pb-12 border-b border-border overflow-hidden bg-background'>
         <div
           aria-hidden='true'
-          className='pointer-events-none absolute inset-0 geist-grid-bg opacity-45 mask-[radial-gradient(ellipse_80%_75%_at_50%_20%,#000_30%,transparent_100%)]'
+          className='pointer-events-none absolute inset-0 geist-grid-bg opacity-50 mask-[radial-gradient(ellipse_80%_75%_at_50%_20%,#000_30%,transparent_100%)]'
         />
+        <div aria-hidden='true' className='pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-160 h-65 rounded-full bg-main/8 blur-3xl' />
 
-        <div className='relative max-w-7xl mx-auto px-4 sm:px-6'>
-          <div className='relative border border-border bg-background/95 backdrop-blur-xs rounded-lg p-6 sm:p-8 lg:p-10'>
-            <span aria-hidden='true' className='absolute -top-2.5 -left-1.5 font-mono text-sm text-muted-foreground/60 select-none'>
+        <div className='relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+          <div className='relative border border-border bg-card/95 backdrop-blur-xs rounded-xl p-6 sm:p-8 lg:p-10'>
+            <span aria-hidden='true' className='absolute -top-2.5 -left-1.5 font-mono text-sm text-main/45 select-none'>
               +
             </span>
-            <span aria-hidden='true' className='absolute -top-2.5 -right-1.5 font-mono text-sm text-muted-foreground/60 select-none'>
+            <span aria-hidden='true' className='absolute -top-2.5 -right-1.5 font-mono text-sm text-main/45 select-none'>
               +
             </span>
-            <span aria-hidden='true' className='absolute -bottom-2.5 -left-1.5 font-mono text-sm text-muted-foreground/60 select-none'>
+            <span aria-hidden='true' className='absolute -bottom-2.5 -left-1.5 font-mono text-sm text-main/45 select-none'>
               +
             </span>
-            <span aria-hidden='true' className='absolute -bottom-2.5 -right-1.5 font-mono text-sm text-muted-foreground/60 select-none'>
+            <span aria-hidden='true' className='absolute -bottom-2.5 -right-1.5 font-mono text-sm text-main/45 select-none'>
               +
             </span>
 
             <div className='flex flex-col lg:flex-row gap-10 lg:gap-12 items-start lg:items-center'>
               <div className='w-full lg:w-7/12'>
                 <div className='mb-6'>
-                  <div className='inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-secondary border border-border text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-4'>
+                  <div className='inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-accent border border-main/20 text-[11px] font-mono uppercase tracking-wider text-main mb-4'>
                     <span className='w-1.5 h-1.5 rounded-full bg-main' />
                     <span>{t.home.heroTag}</span>
                   </div>
-                  <h1 className='text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.04em] text-foreground mb-3 leading-[1.1]'>{t.home.heroTitle}</h1>
+                  <h1 className='text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] text-foreground mb-3 leading-[1.12]'>{t.home.heroTitle}</h1>
                   <p className='text-muted-foreground text-sm sm:text-base leading-relaxed max-w-xl'>{t.home.heroDescription}</p>
                 </div>
 
                 <div className='relative mb-5 max-w-xl group'>
-                  <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-foreground transition-colors' />
+                  <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-main transition-colors' />
                   <input
                     ref={searchInputRef}
                     type='text'
                     placeholder={t.home.searchPlaceholder}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className='w-full pl-10 pr-12 py-2.5 rounded-md border border-border bg-secondary/50 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-background focus:border-foreground/50 focus:ring-2 focus:ring-foreground/10 transition-all'
+                    className='w-full pl-10 pr-12 py-2.5 rounded-lg border border-border bg-muted/50 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-card focus:border-main focus:ring-2 focus:ring-main/20 transition-all'
                   />
                   {searchQuery ? (
                     <button
                       type='button'
                       onClick={() => setSearchQuery('')}
                       aria-label='Clear search'
-                      className='absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer transition-colors'>
+                      className='absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-muted-foreground hover:text-main hover:bg-accent cursor-pointer transition-colors'>
                       <X className='w-3.5 h-3.5' />
                     </button>
                   ) : (
-                    <kbd className='hidden sm:inline-flex absolute right-2.5 top-1/2 -translate-y-1/2 items-center justify-center min-w-5 h-5 px-1.5 text-[11px] font-mono text-muted-foreground bg-background border border-border rounded-sm'>
+                    <kbd className='hidden sm:inline-flex absolute right-2.5 top-1/2 -translate-y-1/2 items-center justify-center min-w-5 h-5 px-1.5 text-[11px] font-mono text-muted-foreground bg-card border border-border rounded-md'>
                       /
                     </kbd>
                   )}
@@ -144,7 +145,7 @@ export default function Home() {
                       <Link
                         key={tool.id}
                         href={tool.href}
-                        className='inline-flex items-center px-2.5 py-1 rounded-md bg-secondary hover:bg-muted text-xs font-medium text-muted-foreground hover:text-foreground border border-border transition-colors'>
+                        className='inline-flex items-center px-2.5 py-1 rounded-md bg-secondary hover:bg-accent text-xs font-medium text-muted-foreground hover:text-main border border-border hover:border-main/35 transition-colors'>
                         {toolName}
                       </Link>
                     )
@@ -153,10 +154,12 @@ export default function Home() {
               </div>
 
               <div className='w-full lg:w-5/12'>
-                <div className='rounded-md border border-border bg-secondary/40 overflow-hidden'>
-                  <div className='flex items-center justify-between px-3.5 py-2.5 border-b border-border bg-secondary/80'>
+                <div className='rounded-xl border border-border bg-card overflow-hidden'>
+                  <div className='flex items-center justify-between px-4 py-2.5 border-b border-border bg-secondary/80'>
                     <span className='text-[11px] font-mono uppercase tracking-wider text-muted-foreground'>{t.home.recommendedProjects}</span>
-                    <span className='text-[11px] font-mono text-muted-foreground tabular-nums'>0{recommendedProjects.length}</span>
+                    <span className='text-[11px] font-mono text-main bg-main-soft border border-main/20 px-1.5 py-0.5 rounded-md tabular-nums'>
+                      0{recommendedProjects.length}
+                    </span>
                   </div>
                   <div className='divide-y divide-border'>
                     {recommendedProjects.map((project, idx) => {
@@ -166,16 +169,18 @@ export default function Home() {
 
                       return (
                         <Link key={project.id} href={project.href} className='block group'>
-                          <div className='flex items-center gap-3 px-3.5 py-3 bg-background hover:bg-secondary/70 transition-colors'>
-                            <span className='text-[11px] font-mono text-muted-foreground/70 tabular-nums w-4 shrink-0'>0{idx + 1}</span>
-                            <div className='w-10 h-10 shrink-0 rounded-md bg-secondary border border-border overflow-hidden flex items-center justify-center p-1'>
+                          <div className='flex items-center gap-3 px-4 py-3 bg-card hover:bg-accent/40 transition-colors'>
+                            <span className='text-[11px] font-mono text-muted-foreground/70 group-hover:text-main tabular-nums w-4 shrink-0 transition-colors'>
+                              0{idx + 1}
+                            </span>
+                            <div className='w-10 h-10 shrink-0 rounded-lg bg-muted/60 border border-border group-hover:border-main/30 group-hover:bg-accent/50 overflow-hidden flex items-center justify-center p-1.5 transition-colors'>
                               <img src={project.previewImage} alt={projectName} className='w-full h-full object-contain' />
                             </div>
                             <div className='flex-1 min-w-0'>
                               <h3 className='font-medium text-sm text-foreground group-hover:text-main transition-colors truncate'>{projectName}</h3>
                               <p className='text-xs text-muted-foreground line-clamp-1 mt-0.5'>{projectDesc}</p>
                             </div>
-                            <ArrowUpRight className='w-4 h-4 text-muted-foreground/60 group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0' />
+                            <ArrowUpRight className='w-4 h-4 text-muted-foreground/60 group-hover:text-main group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0' />
                           </div>
                         </Link>
                       )
@@ -189,16 +194,16 @@ export default function Home() {
       </section>
 
       <section id='all-tools' className='flex-1 py-10 sm:py-12'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6'>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <div className='flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-border'>
             <div className='flex items-center gap-2.5'>
-              <h2 className='text-lg font-semibold tracking-[-0.02em] text-foreground'>{t.home.allTools}</h2>
-              <span className='text-xs font-mono text-muted-foreground bg-secondary border border-border px-2 py-0.5 rounded-full tabular-nums'>
+              <h2 className='text-lg sm:text-xl font-semibold tracking-[-0.02em] text-foreground'>{t.home.allTools}</h2>
+              <span className='text-xs font-mono text-main bg-main-soft border border-main/20 px-2.5 py-0.5 rounded-full tabular-nums'>
                 {filteredTools.length}
               </span>
             </div>
 
-            <div className='flex items-center gap-1 overflow-x-auto pb-1 no-scrollbar'>
+            <div className='flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar'>
               {categories.map((category) => {
                 const isActive = selectedCategory === category
                 return (
@@ -206,8 +211,8 @@ export default function Home() {
                     key={category}
                     type='button'
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      isActive ? 'bg-foreground text-background' : 'bg-transparent text-muted-foreground hover:text-foreground hover:bg-muted'
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      isActive ? 'bg-main text-white' : 'bg-transparent text-muted-foreground hover:text-foreground hover:bg-muted'
                     }`}>
                     {category === '首页' ? '全部' : category}
                   </button>
@@ -216,7 +221,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
             {filteredTools.map((tool) => {
               const toolLocale = t.tools[tool.id]
               const toolName = toolLocale?.name || tool.name
@@ -233,8 +238,8 @@ export default function Home() {
                     }}
                     className={`absolute top-3.5 right-3.5 z-10 p-1.5 rounded-md border transition-all cursor-pointer ${
                       isPinned
-                        ? 'bg-foreground text-background border-foreground'
-                        : 'bg-background text-muted-foreground border-border hover:text-foreground hover:border-foreground/40 opacity-0 group-hover:opacity-100'
+                        ? 'bg-main text-white border-main'
+                        : 'bg-card text-muted-foreground border-border hover:text-main hover:border-main/40 opacity-0 group-hover:opacity-100'
                     }`}
                     title={t.home.pinTool}
                     aria-label={t.home.pinTool}>
@@ -242,20 +247,22 @@ export default function Home() {
                   </button>
 
                   <Link href={tool.href} className='block h-full'>
-                    <div className='card-style p-4 sm:p-5 h-full flex flex-col justify-between gap-5'>
+                    <div className='card-style rounded-xl p-5 h-full flex flex-col justify-between gap-5 hover:-translate-y-0.5'>
                       <div className='flex items-start gap-3 pr-7'>
-                        <div className='w-10 h-10 shrink-0 rounded-md bg-secondary border border-border flex items-center justify-center overflow-hidden p-1.5'>
+                        <div className='w-10 h-10 shrink-0 rounded-lg bg-muted/60 border border-border group-hover:border-main/30 group-hover:bg-accent/50 flex items-center justify-center overflow-hidden p-1.5 transition-colors'>
                           <img src={tool.previewImage} alt={toolName} className='w-full h-full object-contain' />
                         </div>
                         <div className='min-w-0'>
-                          <h3 className='text-sm font-semibold tracking-[-0.01em] text-foreground truncate'>{toolName}</h3>
+                          <h3 className='text-[15px] font-semibold tracking-[-0.01em] text-foreground group-hover:text-main transition-colors truncate'>
+                            {toolName}
+                          </h3>
                           <p className='text-xs text-muted-foreground line-clamp-2 mt-1 leading-relaxed'>{toolDesc}</p>
                         </div>
                       </div>
 
                       <div className='flex items-center justify-between pt-3 border-t border-border'>
                         <span className='text-[11px] font-mono text-muted-foreground'>{tool.category}</span>
-                        <ArrowUpRight className='w-3.5 h-3.5 text-muted-foreground/50 group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all' />
+                        <ArrowUpRight className='w-3.5 h-3.5 text-muted-foreground/50 group-hover:text-main group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all' />
                       </div>
                     </div>
                   </Link>
@@ -265,7 +272,7 @@ export default function Home() {
           </div>
 
           {filteredTools.length === 0 && (
-            <div className='text-center py-16 px-4 bg-secondary/30 rounded-lg border border-border'>
+            <div className='text-center py-16 px-4 bg-secondary/40 rounded-xl border border-border'>
               <p className='text-sm text-muted-foreground mb-4'>{t.home.noMatchTools}</p>
               <button
                 type='button'
@@ -273,7 +280,7 @@ export default function Home() {
                   setSearchQuery('')
                   setSelectedCategory('首页')
                 }}
-                className='inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity cursor-pointer'>
+                className='inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium bg-main text-white hover:bg-hover transition-colors cursor-pointer'>
                 <RotateCcw className='w-3.5 h-3.5' />
                 <span>重置筛选</span>
               </button>

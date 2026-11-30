@@ -47,7 +47,7 @@ export function StylePanel({ style, onStyleChange, onExport, isExporting }: Styl
   }
 
   return (
-    <div className='w-80 bg-background border-l border-border p-4 overflow-y-auto'>
+    <div className='w-80 bg-card border-l border-border p-4 overflow-y-auto'>
       <h3 className='text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-4'>BACKGROUND · 全局背景</h3>
 
       {/* 背景颜色 */}
@@ -97,7 +97,7 @@ export function StylePanel({ style, onStyleChange, onExport, isExporting }: Styl
             </Button>
           </div>
         ) : (
-          <label className='flex items-center justify-center gap-2 w-full h-16 border border-dashed border-border rounded-md cursor-pointer hover:border-foreground/40 hover:bg-secondary/50 transition-colors'>
+          <label className='flex items-center justify-center gap-2 w-full h-16 border border-dashed border-border rounded-lg cursor-pointer hover:border-main/50 hover:bg-accent/40 transition-colors'>
             <Upload className='w-3.5 h-3.5 text-muted-foreground' />
             <span className='text-xs text-muted-foreground'>上传图片</span>
             <input type='file' accept='image/*' className='hidden' onChange={handleBackgroundImageUpload} />
@@ -169,7 +169,7 @@ export function StylePanel({ style, onStyleChange, onExport, isExporting }: Styl
                   }
                 })
               }
-              className='w-full accent-foreground'
+              className='w-full accent-main'
             />
           </div>
 
@@ -193,7 +193,7 @@ export function StylePanel({ style, onStyleChange, onExport, isExporting }: Styl
                   }
                 })
               }
-              className='w-full accent-foreground'
+              className='w-full accent-main'
             />
           </div>
 
@@ -224,7 +224,7 @@ export function StylePanel({ style, onStyleChange, onExport, isExporting }: Styl
               }
             })
           }
-          className='w-full accent-foreground'
+          className='w-full accent-main'
         />
       </div>
 
@@ -248,7 +248,7 @@ export function StylePanel({ style, onStyleChange, onExport, isExporting }: Styl
               }
             })
           }
-          className='w-full accent-foreground'
+          className='w-full accent-main'
         />
       </div>
 
@@ -283,7 +283,7 @@ export function StylePanel({ style, onStyleChange, onExport, isExporting }: Styl
                       }
                     })
                   }
-                  className='w-full accent-foreground'
+                  className='w-full accent-main'
                 />
               </div>
 
@@ -315,13 +315,13 @@ export function StylePanel({ style, onStyleChange, onExport, isExporting }: Styl
                   })
                 }
               />
-              <div className="w-9 h-5 bg-muted border border-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-background after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-background after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-foreground"></div>
+              <div className="w-9 h-5 bg-muted border border-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-background after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-background after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-main"></div>
             </label>
           </div>
         </>
       )}
 
-      <Button className='w-full rounded-md font-medium cursor-pointer' onClick={onExport} disabled={isExporting}>
+      <Button className='w-full rounded-lg font-medium bg-main hover:bg-hover text-white cursor-pointer' onClick={onExport} disabled={isExporting}>
         <Download className='w-4 h-4 mr-2' />
         {isExporting ? (
           '导出中...'

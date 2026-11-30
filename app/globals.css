@@ -7,82 +7,82 @@
   color-scheme: light dark;
   --radius: 0.5rem;
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #090d16;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #090d16;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #0f172a;
+  --popover-foreground: #090d16;
+  --primary: #2563eb;
   --primary-foreground: #ffffff;
   --secondary: #f8fafc;
-  --secondary-foreground: #0f172a;
+  --secondary-foreground: #090d16;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
-  --accent: #ecf5ff;
-  --accent-foreground: #0f172a;
-  --destructive: #ef4444;
+  --accent: #eff6ff;
+  --accent-foreground: #1d4ed8;
+  --destructive: #dc2626;
   --border: #e2e8f0;
   --input: #cbd5e1;
-  --ring: #409eff;
-  --chart-1: #409eff;
-  --chart-2: #14b8a6;
-  --chart-3: #6366f1;
-  --chart-4: #f59e0b;
-  --chart-5: #ec4899;
+  --ring: #2563eb;
+  --chart-1: #2563eb;
+  --chart-2: #0284c7;
+  --chart-3: #4f46e5;
+  --chart-4: #0d9488;
+  --chart-5: #64748b;
   --sidebar: #f8fafc;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #0f172a;
+  --sidebar-foreground: #090d16;
+  --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ecf5ff;
-  --sidebar-accent-foreground: #0f172a;
+  --sidebar-accent: #eff6ff;
+  --sidebar-accent-foreground: #1d4ed8;
   --sidebar-border: #e2e8f0;
-  --sidebar-ring: #409eff;
+  --sidebar-ring: #2563eb;
 
-  --color-main: #409eff;
-  --color-main-hover: #2b87eb;
-  --color-main-soft: rgba(64, 158, 255, 0.1);
+  --color-main: #2563eb;
+  --color-main-hover: #1d4ed8;
+  --color-main-soft: rgba(37, 99, 235, 0.08);
   --color-scrollbar-track: transparent;
-  --color-scrollbar-thumb: rgba(15, 23, 42, 0.16);
+  --color-scrollbar-thumb: rgba(9, 13, 22, 0.16);
   accent-color: var(--color-main);
   scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
 }
 
 .dark {
-  --background: #090b10;
+  --background: #090b0f;
   --foreground: #f1f5f9;
-  --card: #0f1218;
+  --card: #0f131a;
   --card-foreground: #f1f5f9;
-  --popover: #0f1218;
+  --popover: #0f131a;
   --popover-foreground: #f1f5f9;
-  --primary: #f8fafc;
-  --primary-foreground: #0f172a;
-  --secondary: #161b24;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #141923;
   --secondary-foreground: #f1f5f9;
-  --muted: #1a202c;
+  --muted: #181e29;
   --muted-foreground: #94a3b8;
-  --accent: #162235;
-  --accent-foreground: #f1f5f9;
-  --destructive: #f87171;
-  --border: #1e2532;
-  --input: #263042;
-  --ring: #409eff;
-  --chart-1: #409eff;
-  --chart-2: #2dd4bf;
+  --accent: #172554;
+  --accent-foreground: #93c5fd;
+  --destructive: #ef4444;
+  --border: #1e2430;
+  --input: #283040;
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
+  --chart-2: #38bdf8;
   --chart-3: #818cf8;
-  --chart-4: #fbbf24;
-  --chart-5: #f472b6;
-  --sidebar: #0f1218;
+  --chart-4: #2dd4bf;
+  --chart-5: #94a3b8;
+  --sidebar: #0f131a;
   --sidebar-foreground: #f1f5f9;
-  --sidebar-primary: #f8fafc;
-  --sidebar-primary-foreground: #0f172a;
-  --sidebar-accent: #162235;
-  --sidebar-accent-foreground: #f1f5f9;
-  --sidebar-border: #1e2532;
-  --sidebar-ring: #409eff;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #172554;
+  --sidebar-accent-foreground: #93c5fd;
+  --sidebar-border: #1e2430;
+  --sidebar-ring: #3b82f6;
 
-  --color-main: #409eff;
-  --color-main-hover: #66b1ff;
-  --color-main-soft: rgba(64, 158, 255, 0.16);
+  --color-main: #3b82f6;
+  --color-main-hover: #60a5fa;
+  --color-main-soft: rgba(59, 130, 246, 0.14);
   --color-scrollbar-track: transparent;
   --color-scrollbar-thumb: rgba(241, 245, 249, 0.18);
 }
@@ -178,12 +178,11 @@
     border-radius: var(--radius);
     transition:
       border-color 0.15s ease,
-      background-color 0.15s ease,
-      transform 0.15s ease;
+      background-color 0.15s ease;
   }
 
   .card-style:hover {
-    border-color: color-mix(in oklab, var(--color-main) 45%, var(--border));
+    border-color: color-mix(in oklab, var(--color-main) 50%, var(--border));
     background-color: var(--secondary);
   }
 

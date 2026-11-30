@@ -52,7 +52,7 @@ export function PaletteMenu({
       <button
         type='button'
         onClick={onToggle}
-        className='inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs hover:border-foreground/40 transition-colors cursor-pointer'>
+        className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
         <span className='text-muted-foreground'>配色</span>
         <span className='flex items-center -space-x-1'>
           {[resolvedColors.bg, resolvedColors.headingDecor, resolvedColors.strong, resolvedColors.tableAccent].map((c, idx) => (
@@ -64,7 +64,7 @@ export function PaletteMenu({
       </button>
 
       {isOpen && (
-        <div className='absolute right-0 top-full z-50 mt-2 w-80 max-w-[92vw] rounded-lg border border-border bg-popover p-3 shadow-xl'>
+        <div className='absolute right-0 top-full z-50 mt-2 w-80 max-w-[92vw] rounded-xl border border-border bg-popover p-3 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150'>
           <div className='mb-2 flex items-center justify-between px-1 font-mono text-[11px] tracking-wider text-muted-foreground'>
             <span>COLORWAYS · 主题配色</span>
             <span>{themePalettes.length + 1} PALETTES</span>

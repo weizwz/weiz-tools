@@ -58,9 +58,9 @@ export function EditorPanel({
   onExportHtml
 }: EditorPanelProps) {
   return (
-    <section className='flex h-full min-h-0 flex-col bg-background border-r border-border min-w-0'>
+    <section className='flex h-full min-h-0 flex-col bg-card border-r border-border min-w-0'>
       {/* 顶部控制栏 */}
-      <div className='border-b border-border px-4 py-2.5 space-y-2'>
+      <div className='border-b border-border bg-card px-4 py-2.5 space-y-2'>
         <div className='flex flex-wrap items-center justify-between gap-2'>
           <span className='text-[11px] font-mono tracking-wider text-muted-foreground uppercase'>
             MARKDOWN
@@ -93,7 +93,7 @@ export function EditorPanel({
               variant='outline'
               size='xs'
               onClick={onLoadSample}
-              className='rounded-md cursor-pointer'
+              className='rounded-md hover:border-main/45 hover:text-main cursor-pointer'
             >
               <FileText className='h-3 w-3' />
               <span>载入示例</span>
@@ -103,7 +103,7 @@ export function EditorPanel({
               variant='outline'
               size='xs'
               onClick={onClear}
-              className='rounded-md cursor-pointer'
+              className='rounded-md hover:border-main/45 hover:text-main cursor-pointer'
             >
               <Trash2 className='h-3 w-3' />
               <span>清空</span>
@@ -113,7 +113,7 @@ export function EditorPanel({
               variant='outline'
               size='xs'
               onClick={onExportHtml}
-              className='rounded-md cursor-pointer'
+              className='rounded-md hover:border-main/45 hover:text-main cursor-pointer'
             >
               <Download className='h-3 w-3' />
               <span>导出 HTML</span>

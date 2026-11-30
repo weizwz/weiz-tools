@@ -13,25 +13,25 @@ interface LayoutPanelProps {
 
 export function LayoutPanel({ layoutType, selectedLayout, onLayoutTypeChange, onLayoutSelect }: LayoutPanelProps) {
   return (
-    <div className='w-76 bg-background border-r border-border p-4 overflow-y-auto'>
+    <div className='w-76 bg-card border-r border-border p-4 overflow-y-auto'>
       <div className='flex items-center justify-between mb-3'>
         <h3 className='text-[11px] font-mono uppercase tracking-wider text-muted-foreground'>LAYOUT · 布局选择</h3>
       </div>
 
       {/* 布局类型切换 */}
-      <div className='flex rounded-md border border-border bg-secondary/60 p-0.5 mb-6'>
+      <div className='flex rounded-lg border border-border bg-muted/60 p-1 mb-6'>
         <button
           className={cn(
-            'flex-1 py-1.5 text-xs font-medium rounded-sm transition-colors cursor-pointer',
-            layoutType === 'regular' ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'
+            'flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer',
+            layoutType === 'regular' ? 'bg-main text-white shadow-2xs' : 'text-muted-foreground hover:text-foreground'
           )}
           onClick={() => onLayoutTypeChange('regular')}>
           布局拼图
         </button>
         <button
           className={cn(
-            'flex-1 py-1.5 text-xs font-medium rounded-sm transition-colors cursor-pointer',
-            layoutType === 'tilt' ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'
+            'flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer',
+            layoutType === 'tilt' ? 'bg-main text-white shadow-2xs' : 'text-muted-foreground hover:text-foreground'
           )}
           onClick={() => onLayoutTypeChange('tilt')}>
           侧向排版
@@ -72,8 +72,8 @@ function LayoutThumbnail({ layout, isSelected, onClick }: { layout: LayoutTempla
   return (
     <button
       className={cn(
-        'w-full aspect-9/16 border rounded-md p-2 transition-colors overflow-hidden cursor-pointer',
-        isSelected ? 'border-foreground bg-secondary ring-1 ring-foreground/20' : 'border-border bg-secondary/30 hover:border-foreground/40 hover:bg-secondary/60'
+        'w-full aspect-9/16 border rounded-lg p-2 transition-colors overflow-hidden cursor-pointer',
+        isSelected ? 'border-main bg-accent/60 ring-1 ring-main/30' : 'border-border bg-secondary/40 hover:border-main/40 hover:bg-secondary'
       )}
       onClick={onClick}
       title={layout.name}>
@@ -85,7 +85,7 @@ function LayoutThumbnail({ layout, isSelected, onClick }: { layout: LayoutTempla
                 key={slot.id}
                 className={cn(
                   'shrink-0 grow-0 basis-auto transition-colors',
-                  isSelected ? 'bg-foreground/75' : 'bg-muted-foreground/30',
+                  isSelected ? 'bg-main/80' : 'bg-muted-foreground/25',
                   slot.size === 'small' && (layout.type === 'tilt' ? 'w-16 h-16 rounded-md' : 'w-4 h-4 rounded-xs'),
                   slot.size === 'medium' && (layout.type === 'tilt' ? 'w-36 h-16 rounded-md' : 'w-9 h-4 rounded-xs'),
                   slot.size === 'large' && (layout.type === 'tilt' ? 'w-36 h-36 rounded-md' : 'w-9 h-9 rounded-xs')

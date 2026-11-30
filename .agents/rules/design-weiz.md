@@ -4,8 +4,9 @@ trigger: always_on
 
 # weiz-tools UI 设计强制规范
 
-1. 在设计、新增或修改任何页面（首页、分类页、工具工作台页面）及 UI 组件时，必须严格遵循 [DESIGN.md](file:///Users/weiz/workspace/tools/weiz-tools/.agent/ui/DESIGN.md) 与 [globals.css](file:///Users/weiz/workspace/tools/weiz-tools/app/globals.css) 的规范。
+1. 在设计、新增或修改任何页面（首页、分类页、工具工作台页面）及 UI 组件时，必须严格遵循 [DESIGN.md](file:///Users/weiz/workspace/tools/weiz-tools/.agent/ui/DESIGN.md) 与 [globals.css](file:///Users/weiz/workspace/tools/weiz-tools/app/globals.css)。
 2. 涉及前端界面设计与样式开发时，先加载 `.agents/skills/weiz-ui-design/SKILL.md` 并对照核查：
-   - **主色与双模式**：以 `#409eff`（`--color-main`）作为品牌主色，所有色彩必须使用语义 CSS Token，同时兼容 Light 与 Dark 双模式。
-   - **组件与图标**：优先复用 `components/ui/`（Radix UI + CVA）与 `lucide-react` 图标；弹出浮层使用 `tw-animate-css` 轻量动效。
-   - **扁平与布局**：保持 Flat-First `1px` 细边框层级（`.card-style`），目录页统一 `4` 列响应式卡片，工具页首屏直达交互工作台。
+   - **线条化与简洁化**：以 `1px` 细线分割（`border-border` / `divide-*` / `.card-style`）构建扁平层级，禁止厚重阴影与装饰噪音。
+   - **首屏直达工具**：首页/目录页首屏直接展示搜索、分类筛选与工具网格，不使用占屏大 Hero，方便用户快速查找与过滤工具。
+   - **蓝色主题与双模式**：以现代高对比蓝色（Light `#2563eb` / Dark `#3b82f6`，`--color-main`）为主色，全部使用语义 CSS Token 兼容 Light / Dark 双模式。
+   - **技术栈对齐**：复用 `components/ui/`（Radix UI + CVA）、`lucide-react` 图标与 `tw-animate-css` 轻量浮层动效。

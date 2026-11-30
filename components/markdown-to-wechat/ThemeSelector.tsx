@@ -71,7 +71,7 @@ export function ThemeSelector({
         <button
           type='button'
           onClick={() => toggleMenu('theme')}
-          className='inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs hover:border-foreground/40 transition-colors cursor-pointer'>
+          className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
           <span className='text-muted-foreground'>排版</span>
           <span className='inline-block h-2.5 w-2.5 rounded-full' style={{ backgroundColor: activeTheme.defaultPalette.colors.headingDecor }} />
           <span className='font-medium text-foreground'>{activeTheme.name}</span>
@@ -79,7 +79,7 @@ export function ThemeSelector({
         </button>
 
         {openMenu === 'theme' && (
-          <div className='absolute left-0 top-full z-50 mt-2 w-96 max-w-[90vw] rounded-lg border border-border bg-popover p-3 shadow-xl'>
+          <div className='absolute left-0 top-full z-50 mt-2 w-96 max-w-[90vw] rounded-xl border border-border bg-popover p-3 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150'>
             <div className='mb-2.5 flex items-center justify-between px-1 font-mono text-[11px] tracking-wider text-muted-foreground'>
               <span>BASIC LAYOUTS · 基础排版</span>
               <span>{WECHAT_THEMES.length} THEMES</span>
@@ -95,10 +95,10 @@ export function ThemeSelector({
                       onThemeChange(theme.id)
                       setOpenMenu(null)
                     }}
-                    className={`flex items-center gap-2.5 rounded-md border p-2.5 text-left transition-colors cursor-pointer ${
+                    className={`flex items-center gap-2.5 rounded-lg border p-2.5 text-left transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-foreground bg-secondary'
-                        : 'border-border hover:border-foreground/35 hover:bg-secondary/50'
+                        ? 'border-main bg-accent/60'
+                        : 'border-border hover:border-main/40 hover:bg-secondary/60'
                     }`}>
                     <span className='h-2.5 w-2.5 shrink-0 rounded-full' style={{ backgroundColor: theme.defaultPalette.colors.headingDecor }} />
                     <span className='min-w-0 truncate text-xs font-semibold text-foreground'>{theme.name}</span>
@@ -115,14 +115,14 @@ export function ThemeSelector({
         <button
           type='button'
           onClick={() => toggleMenu('motion')}
-          className='inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs hover:border-foreground/40 transition-colors cursor-pointer'>
+          className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
           <span className='text-muted-foreground'>动效</span>
           <span className='font-medium text-foreground'>{activeMotion.name}</span>
           <ChevronDown className='h-3 w-3 text-muted-foreground' />
         </button>
 
         {openMenu === 'motion' && (
-          <div className='absolute left-0 top-full z-50 mt-2 w-64 rounded-lg border border-border bg-popover p-2.5 shadow-xl'>
+          <div className='absolute left-0 top-full z-50 mt-2 w-64 rounded-xl border border-border bg-popover p-2.5 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150'>
             <div className='mb-2 flex items-center justify-between px-1 font-mono text-[11px] tracking-wider text-muted-foreground'>
               <span>MOTION PRESETS · 动效</span>
               <span>{MOTION_PRESETS.length} PRESETS</span>
@@ -138,10 +138,10 @@ export function ThemeSelector({
                       onMotionChange(preset.id)
                       setOpenMenu(null)
                     }}
-                    className={`flex w-full items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                    className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-foreground bg-secondary font-semibold'
-                        : 'border-border hover:border-foreground/35 hover:bg-secondary/50'
+                        ? 'border-main bg-accent/60 font-semibold'
+                        : 'border-border hover:border-main/40 hover:bg-secondary/60'
                     }`}>
                     <span className='text-xs text-foreground'>{preset.name}</span>
                     <span className='font-mono text-[10px] text-muted-foreground'>{preset.id}</span>
@@ -170,14 +170,14 @@ export function ThemeSelector({
         <button
           type='button'
           onClick={() => toggleMenu('fontSize')}
-          className='inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs hover:border-foreground/40 transition-colors cursor-pointer'>
+          className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
           <span className='text-muted-foreground'>字号</span>
           <span className='font-mono font-medium tabular-nums text-foreground'>{fontSize}px</span>
           <ChevronDown className='h-3 w-3 text-muted-foreground' />
         </button>
 
         {openMenu === 'fontSize' && (
-          <div className='absolute right-0 top-full z-50 mt-2 w-28 rounded-lg border border-border bg-popover p-1.5 shadow-xl'>
+          <div className='absolute right-0 top-full z-50 mt-2 w-28 rounded-xl border border-border bg-popover p-1.5 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150'>
             <div className='space-y-1'>
               {FONT_SIZES.map((size) => {
                 const isSelected = size === fontSize
@@ -191,11 +191,11 @@ export function ThemeSelector({
                     }}
                     className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 font-mono text-xs tabular-nums transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-secondary font-semibold text-foreground'
-                        : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground'
+                        ? 'bg-accent font-semibold text-main'
+                        : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground'
                     }`}>
                     <span>{size}px</span>
-                    {isSelected && <Check className='h-3.5 w-3.5 text-foreground' />}
+                    {isSelected && <Check className='h-3.5 w-3.5 text-main' />}
                   </button>
                 )
               })}
@@ -206,26 +206,26 @@ export function ThemeSelector({
 
       {/* 5. 章节编号开关 */}
       <label
-        className='inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs hover:border-foreground/40 transition-colors cursor-pointer select-none'
+        className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer select-none'
         title='切换二级/三级标题自动数字编号或无编号指示符'>
         <input
           type='checkbox'
           checked={headingNumbering === 'numeric'}
           onChange={(e) => onHeadingNumberingChange(e.target.checked ? 'numeric' : 'none')}
-          className='h-3.5 w-3.5 accent-foreground cursor-pointer'
+          className='h-3.5 w-3.5 accent-main cursor-pointer'
         />
         <span className='font-medium text-foreground'>编号</span>
       </label>
 
       {/* 6. 动态开关 */}
       <label
-        className='inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs hover:border-foreground/40 transition-colors cursor-pointer select-none'
+        className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer select-none'
         title='选中启用 SVG 动效，取消仅保留静态 SVG 装饰'>
         <input
           type='checkbox'
           checked={animated}
           onChange={(e) => onAnimatedChange(e.target.checked)}
-          className='h-3.5 w-3.5 accent-foreground cursor-pointer'
+          className='h-3.5 w-3.5 accent-main cursor-pointer'
         />
         <span className='font-medium text-foreground'>动态</span>
       </label>

@@ -51,7 +51,7 @@ export function ArticleMetaPopover({ meta, onChange }: ArticleMetaPopoverProps) 
       <button
         type='button'
         onClick={() => setOpen((prev) => !prev)}
-        className='inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs hover:border-foreground/40 transition-colors cursor-pointer'>
+        className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
         <span className='text-muted-foreground'>信息</span>
         {displayAvatar ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -64,7 +64,7 @@ export function ArticleMetaPopover({ meta, onChange }: ArticleMetaPopoverProps) 
       </button>
 
       {open && (
-        <div className='absolute left-0 top-full z-50 mt-2 w-80 max-w-[92vw] rounded-lg border border-border bg-popover p-3.5 shadow-xl space-y-3'>
+        <div className='absolute left-0 top-full z-50 mt-2 w-80 max-w-[92vw] rounded-xl border border-border bg-popover p-3.5 shadow-lg space-y-3 animate-in fade-in-0 zoom-in-95 duration-150'>
           <div className='flex items-center justify-between'>
             <span className='font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase'>ARTICLE META · 文章附加信息</span>
             <button
