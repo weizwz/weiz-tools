@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="favBgPro" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="url(#favBgPro)"/>
+
+  <g id="favicon-content-optimized">
+    <!-- 粗化小触角 -->
+    <path d="M 23 20 C 18 10, 11 11, 14 15" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="14" cy="15" r="2.2" fill="#ffffff"/>
+    <path d="M 41 20 C 46 10, 53 11, 50 15" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="50" cy="15" r="2.2" fill="#ffffff"/>
+
+    <!-- 知了探头纯白实心主体 -->
+    <path d="M 17 31 C 17 14, 47 14, 47 31 Z" fill="#ffffff"/>
+
+    <!-- 大圆眼高反差强化 -->
+    <circle cx="26" cy="24" r="3.2" fill="#1e40af"/>
+    <circle cx="24.8" cy="22.8" r="1.3" fill="#ffffff"/>
+    <circle cx="38" cy="24" r="3.2" fill="#1e40af"/>
+    <circle cx="36.8" cy="22.8" r="1.3" fill="#ffffff"/>
+
+    <!-- 紧凑工具箱与大锁扣 -->
+    <rect x="7" y="29" width="50" height="26" rx="7" fill="#ffffff" fill-opacity="0.96"/>
+    <line x1="10" y1="41" x2="23" y2="41" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="41" y1="41" x2="54" y2="41" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+
+    <circle cx="32" cy="41" r="6.5" fill="#2563eb"/>
+    <circle cx="32" cy="41" r="2.5" fill="#ffffff"/>
+
+    <rect x="16" y="55" width="8" height="2.5" rx="1.2" fill="#ffffff"/>
+    <rect x="40" y="55" width="8" height="2.5" rx="1.2" fill="#ffffff"/>
+  </g>
+</svg>

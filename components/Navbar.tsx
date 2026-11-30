@@ -74,14 +74,16 @@ export function Navbar() {
 
   return (
     <header className='fixed top-0 inset-x-0 z-50 h-14 backdrop-blur-md bg-background/85 border-b border-border'>
-      <nav className='max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4'>
-        <div className='flex items-center gap-3 shrink-0'>
+      <nav className='max-w-7xl mx-auto px-4 lg:px-8 border-x border-border h-full flex items-center justify-between gap-4'>
+        <div className='flex items-center gap-2.5 shrink-0'>
           <Link href='/' className='flex items-center gap-2.5 group'>
-            <Image src='/logo.png' alt='logo' width={24} height={24} />
-            <span className='font-semibold text-sm tracking-[-0.02em] text-foreground whitespace-nowrap'>{t.common.siteName}</span>
+            <div className='w-8 h-8 flex items-center justify-center shrink-0'>
+              <Image src='/logo.svg' alt={t.common.siteName} width={32} height={32} className='w-8 h-8 object-contain mb-1' />
+            </div>
+            <span className='font-semibold text-sm leading-none tracking-[-0.02em] text-foreground whitespace-nowrap'>{t.common.siteName}</span>
           </Link>
-          <span className='hidden sm:inline-block text-border select-none font-mono text-sm'>/</span>
-          <span className='hidden sm:inline-block text-[11px] font-mono text-foreground/70 tracking-tight'>tools</span>
+          <span className='hidden sm:inline-block text-border select-none font-mono text-xs leading-none'>/</span>
+          <span className='hidden sm:inline-block text-[11px] font-mono leading-none text-foreground/70 tracking-tight'>tools</span>
         </div>
 
         <div className='hidden lg:flex items-center gap-0.5 text-[13px] text-foreground/75 flex-1 justify-center'>

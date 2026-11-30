@@ -21,7 +21,6 @@ export interface Locale {
   home: {
     heroTag: string
     heroTitle: string
-    heroSubtitle: string
     heroDescription: string
     exploreAll: string
     featuredTools: string
@@ -87,7 +86,7 @@ const zh: Locale = {
   // 网页元数据
   metadata: {
     title: '知了工具箱 | 一站式在线工具平台',
-    description: '便携实用的在线工具 👉 助您轻松提升效率，让工作生活更加流畅 😏'
+    description: '现代、高效、开箱即用的极简开发者与数字工作流工作台。零延迟即开即用。'
   },
 
   // 导航栏
@@ -103,8 +102,7 @@ const zh: Locale = {
   home: {
     heroTag: 'ZHILIO TOOLBOX',
     heroTitle: '一站式在线工具平台',
-    heroSubtitle: '为开发者而生',
-    heroDescription: '轻松提效，干活从未如此流畅！✈️',
+    heroDescription: '现代、高效、开箱即用的极简开发者与数字工作流工作台。零延迟即开即用。',
     exploreAll: '探索',
     featuredTools: '精选工具',
     featuredToolsDesc: '社区最常用的工具',
@@ -117,7 +115,7 @@ const zh: Locale = {
     markdownReady: 'Markdown 支持',
     tryDemo: '在线演示',
     documentation: '使用文档',
-    searchPlaceholder: '搜索工具、快捷工具搜索、时间、JSON、图片...',
+    searchPlaceholder: '快速搜索工具（ 如图片, 公众号等 ）...',
     popularTools: '使用量最多',
     recommendedProjects: '推荐项目',
     allTools: '精选工具',
@@ -129,18 +127,18 @@ const zh: Locale = {
   about: {
     title: '关于我们',
     subtitle: '打造最简洁高效的在线工具集',
-    missionTitle: '🎯 我们的使命',
+    missionTitle: '我们的使命',
     missionDesc: '为开发者和创作者提供简洁、快速、无广告的在线工具, 让日常工作更加高效便捷。所有工具完全免费,无需注册, 即开即用。',
-    speedTitle: '⚡ 极速体验',
+    speedTitle: '极速体验',
     speedDesc: '所有工具均在浏览器本地运行,无需上传数据,保护隐私的同时提供极速体验',
-    designTitle: '🎨 现代设计',
+    designTitle: '现代设计',
     designDesc: '采用简约清爽的设计风格,蓝白灰配色,流畅的交互体验',
-    privacyTitle: '🔒 隐私优先',
+    privacyTitle: '隐私优先',
     privacyDesc: '不收集任何用户数据,所有处理均在本地完成,保护你的隐私安全',
-    responsiveTitle: '📱 响应式设计',
+    responsiveTitle: '响应式设计',
     responsiveDesc: '完美适配桌面、平板和手机,随时随地使用你需要的工具',
-    techStackTitle: '🛠️ 技术栈',
-    contactTitle: '📬 联系我们',
+    techStackTitle: '技术栈',
+    contactTitle: '联系我们',
     contactDesc: '有任何建议或反馈?欢迎通过以下方式联系我们:'
   },
 
