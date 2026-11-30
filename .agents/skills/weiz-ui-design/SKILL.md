@@ -22,7 +22,9 @@ description: >-
 - **UI 原语**：优先复用 `components/ui/`（`Button`、`Card`、`Badge`、`Input`、`Separator`）与 `cva` 变体。
 - **图标**：统一使用 `lucide-react`（常规 `size-4`）。
 - **字体**：正文使用 `font-sans`（`Inter` + 系统中文无衬线），计数、快捷键（`/`、`⌘K`）、代码与数值使用 `font-mono tabular-nums`。
-- **动效**：卡片/按钮仅用 `150ms ease` 边框与底色过渡（`.card-style`）；浮层/下拉菜单统一使用 `tw-animate-css`（`animate-in fade-in-0 zoom-in-95 duration-150`）。
+- **动效（React Bits + tw-animate-css）**：
+  - 页面/卡片/标题微动效优先使用 `React Bits`（`DavidHDev/react-bits`）的 **`TS-TW`（TypeScript + Tailwind CSS）变体**，按需引入 `FadeContent`、`AnimatedContent`、`BlurText`、`CountUp`、`SpotlightCard` 等轻量组件（引入前检查 `motion` / `gsap` 等 peer 依赖，时长控制在 `150ms–350ms`）。
+  - 禁止在目录页或工具工作台引入重型 WebGL/Three.js 背景组件；卡片悬停保持 `150ms ease` 边框/底色过渡，浮层/下拉菜单使用 `tw-animate-css`（`animate-in fade-in-0 zoom-in-95 duration-150`）。
 
 ### 4. 工具详情页（Workbench）
 - 保持统一顶栏与 `1px` 分割线，首屏直达交互工作台（双栏输入/输出或参数栏 + 实时画布），禁止冗余介绍文案。

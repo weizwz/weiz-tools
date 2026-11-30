@@ -19,6 +19,16 @@ export type CategoryId = (typeof categoryIds)[number]
 
 export const tools: Tool[] = [
   {
+    id: 'markdown-to-wechat',
+    name: 'MD 转公众号',
+    description: '在线 Markdown 转微信公众号富文本排版工具，支持多主题与一键复制',
+    category: 'Markdown',
+    color: 'yellow',
+    href: '/tools/markdown-to-wechat',
+    tags: ['Markdown', 'WeChat', '排版'],
+    previewImage: '/tools.svg'
+  },
+  {
     id: 'oppo-widget-cover',
     name: 'OPPO 组件封面',
     description: 'OPPO 手机桌面小组件封面图生成器',
@@ -69,16 +79,6 @@ export const tools: Tool[] = [
     previewImage: '/tools.svg'
   },
   {
-    id: 'markdown-editor',
-    name: 'MD 编辑器',
-    description: '在线 markdown 编辑器',
-    category: 'Markdown',
-    color: 'yellow',
-    href: '/tools/markdown-editor',
-    tags: ['Markdown', 'Editor'],
-    previewImage: '/tools.svg'
-  },
-  {
     id: 'html-to-markdown',
     name: 'HTML 转 MD',
     description: '将 HTML 转换为 Markdown 格式',
@@ -106,16 +106,6 @@ export const tools: Tool[] = [
     color: 'white',
     href: '/tools/markdown-export',
     tags: ['Markdown', 'Export'],
-    previewImage: '/tools.svg'
-  },
-  {
-    id: 'markdown-to-wechat',
-    name: 'MD 转公众号',
-    description: '在线 Markdown 转微信公众号富文本排版工具，支持多主题与一键复制',
-    category: 'Markdown',
-    color: 'yellow',
-    href: '/tools/markdown-to-wechat',
-    tags: ['Markdown', 'WeChat', '排版'],
     previewImage: '/tools.svg'
   },
   {

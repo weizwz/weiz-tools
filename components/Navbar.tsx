@@ -103,10 +103,10 @@ export function Navbar() {
                     href='/'
                     onClick={() => handleCategoryClick(index)}
                     className={`relative flex items-center gap-1 px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                      isActive ? 'text-foreground font-semibold bg-muted/90' : 'hover:text-foreground hover:bg-muted'
+                      isActive ? 'text-main font-semibold' : 'hover:text-foreground hover:bg-muted/60'
                     }`}>
                     {category}
-                    {isActive && <span className='absolute bottom-0.5 left-2.5 right-2.5 h-0.5 rounded-full bg-foreground' />}
+                    {isActive && <span className='absolute bottom-0.5 left-2.5 right-2.5 h-0.5 rounded-full bg-main' />}
                   </Link>
                 ) : (
                   <button

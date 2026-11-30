@@ -9,8 +9,6 @@ import { tools, categories } from '@/data/tools'
 import { useI18n } from '@/lib/i18n'
 import { useState, useEffect, useRef } from 'react'
 
-const recommendedProjectIds = ['oppo-widget-cover', 'markdown-to-wechat', 'json-formatter']
-
 export default function Home() {
   const { t } = useI18n()
   const [searchQuery, setSearchQuery] = useState('')
@@ -72,222 +70,160 @@ export default function Home() {
       return bPin - aPin
     })
 
-  const popularTools = tools.slice(0, 5)
-  const recommendedProjects = recommendedProjectIds.map((id) => tools.find((item) => item.id === id)).filter(Boolean) as typeof tools
+  const popularTools = tools.slice(0, 4)
 
   return (
     <div className='min-h-screen flex flex-col bg-background'>
       <Navbar />
 
-      <section className='relative pt-24 pb-12 border-b border-border overflow-hidden bg-background'>
-        <div
-          aria-hidden='true'
-          className='pointer-events-none absolute inset-0 geist-grid-bg opacity-50 mask-[radial-gradient(ellipse_80%_75%_at_50%_20%,#000_30%,transparent_100%)]'
-        />
-        <div aria-hidden='true' className='pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-160 h-65 rounded-full bg-main/8 blur-3xl' />
+      <main className='flex-1 pt-14'>
+        <div className='max-w-7xl mx-auto border-x border-border min-h-[calc(100vh-3.5rem)] flex flex-col'>
+          {/* 顶部紧凑检索区：用线条与留白构建清晰排版层级，首屏直达工具 */}
+          <section className='px-5 sm:px-8 pt-8 pb-7 border-b border-border animate-in fade-in-0 slide-in-from-bottom-1 duration-300'>
+            <div className='flex flex-col lg:flex-row lg:items-end justify-between gap-6'>
+              <div className='space-y-2 max-w-xl'>
+                <p className='text-[11px] font-mono uppercase tracking-[0.16em] text-main font-medium'>{t.home.heroTag}</p>
+                <h1 className='text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-foreground leading-tight'>{t.home.heroTitle}</h1>
+                <p className='text-sm text-muted-foreground leading-relaxed'>{t.home.heroDescription}</p>
+              </div>
 
-        <div className='relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-          <div className='relative border border-border bg-card/95 backdrop-blur-xs rounded-xl p-6 sm:p-8 lg:p-10'>
-            <span aria-hidden='true' className='absolute -top-2.5 -left-1.5 font-mono text-sm text-main/45 select-none'>
-              +
-            </span>
-            <span aria-hidden='true' className='absolute -top-2.5 -right-1.5 font-mono text-sm text-main/45 select-none'>
-              +
-            </span>
-            <span aria-hidden='true' className='absolute -bottom-2.5 -left-1.5 font-mono text-sm text-main/45 select-none'>
-              +
-            </span>
-            <span aria-hidden='true' className='absolute -bottom-2.5 -right-1.5 font-mono text-sm text-main/45 select-none'>
-              +
-            </span>
-
-            <div className='flex flex-col lg:flex-row gap-10 lg:gap-12 items-start lg:items-center'>
-              <div className='w-full lg:w-7/12'>
-                <div className='mb-6'>
-                  <div className='inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-accent border border-main/20 text-[11px] font-mono uppercase tracking-wider text-main mb-4'>
-                    <span className='w-1.5 h-1.5 rounded-full bg-main' />
-                    <span>{t.home.heroTag}</span>
-                  </div>
-                  <h1 className='text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] text-foreground mb-3 leading-[1.12]'>{t.home.heroTitle}</h1>
-                  <p className='text-muted-foreground text-sm sm:text-base leading-relaxed max-w-xl'>{t.home.heroDescription}</p>
-                </div>
-
-                <div className='relative mb-5 max-w-xl group'>
-                  <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-main transition-colors' />
+              <div className='w-full lg:w-100 shrink-0 space-y-2.5'>
+                <div className='relative group'>
+                  <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-main transition-colors duration-150' />
                   <input
                     ref={searchInputRef}
                     type='text'
                     placeholder={t.home.searchPlaceholder}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className='w-full pl-10 pr-12 py-2.5 rounded-lg border border-border bg-muted/50 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-card focus:border-main focus:ring-2 focus:ring-main/20 transition-all'
+                    className='w-full pl-10 pr-10 py-2 rounded-lg border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground/75 focus:outline-none focus:border-main focus:ring-2 focus:ring-main/15 transition-[border-color,box-shadow] duration-150'
                   />
                   {searchQuery ? (
                     <button
                       type='button'
                       onClick={() => setSearchQuery('')}
                       aria-label='Clear search'
-                      className='absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-muted-foreground hover:text-main hover:bg-accent cursor-pointer transition-colors'>
+                      className='absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-muted-foreground hover:text-main transition-colors cursor-pointer'>
                       <X className='w-3.5 h-3.5' />
                     </button>
                   ) : (
-                    <kbd className='hidden sm:inline-flex absolute right-2.5 top-1/2 -translate-y-1/2 items-center justify-center min-w-5 h-5 px-1.5 text-[11px] font-mono text-muted-foreground bg-card border border-border rounded-md'>
+                    <kbd className='hidden sm:inline-flex absolute right-2.5 top-1/2 -translate-y-1/2 items-center justify-center min-w-5 h-5 px-1.5 text-[11px] font-mono text-muted-foreground border border-border rounded-sm'>
                       /
                     </kbd>
                   )}
                 </div>
 
-                <div className='flex flex-wrap items-center gap-1.5'>
-                  <span className='text-[11px] font-mono uppercase tracking-wider text-muted-foreground mr-1'>{t.home.popularTools}</span>
+                <div className='flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground'>
+                  <span className='font-mono text-[11px] uppercase tracking-wider text-muted-foreground/75'>{t.home.popularTools}</span>
                   {popularTools.map((tool) => {
                     const toolName = t.tools[tool.id]?.name || tool.name
                     return (
-                      <Link
-                        key={tool.id}
-                        href={tool.href}
-                        className='inline-flex items-center px-2.5 py-1 rounded-md bg-secondary hover:bg-accent text-xs font-medium text-muted-foreground hover:text-main border border-border hover:border-main/35 transition-colors'>
+                      <Link key={tool.id} href={tool.href} className='hover:text-main transition-colors duration-150 underline-offset-4 hover:underline'>
                         {toolName}
                       </Link>
                     )
                   })}
                 </div>
               </div>
+            </div>
+          </section>
 
-              <div className='w-full lg:w-5/12'>
-                <div className='rounded-xl border border-border bg-card overflow-hidden'>
-                  <div className='flex items-center justify-between px-4 py-2.5 border-b border-border bg-secondary/80'>
-                    <span className='text-[11px] font-mono uppercase tracking-wider text-muted-foreground'>{t.home.recommendedProjects}</span>
-                    <span className='text-[11px] font-mono text-main bg-main-soft border border-main/20 px-1.5 py-0.5 rounded-md tabular-nums'>
-                      0{recommendedProjects.length}
-                    </span>
-                  </div>
-                  <div className='divide-y divide-border'>
-                    {recommendedProjects.map((project, idx) => {
-                      const toolLocale = t.tools[project.id]
-                      const projectName = toolLocale?.name || project.name
-                      const projectDesc = toolLocale?.description || project.description
+          {/* 分类筛选线框条 */}
+          <section id='all-tools' className='flex-1 flex flex-col'>
+            <div className='px-5 sm:px-8 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2'>
+              <div className='flex items-center gap-2.5 py-3'>
+                <h2 className='text-sm font-semibold tracking-tight text-foreground'>{t.home.allTools}</h2>
+                <span className='text-xs font-mono text-main tabular-nums'>{String(filteredTools.length).padStart(2, '0')}</span>
+              </div>
 
-                      return (
-                        <Link key={project.id} href={project.href} className='block group'>
-                          <div className='flex items-center gap-3 px-4 py-3 bg-card hover:bg-accent/40 transition-colors'>
-                            <span className='text-[11px] font-mono text-muted-foreground/70 group-hover:text-main tabular-nums w-4 shrink-0 transition-colors'>
-                              0{idx + 1}
-                            </span>
-                            <div className='w-10 h-10 shrink-0 rounded-lg bg-muted/60 border border-border group-hover:border-main/30 group-hover:bg-accent/50 overflow-hidden flex items-center justify-center p-1.5 transition-colors'>
-                              <img src={project.previewImage} alt={projectName} className='w-full h-full object-contain' />
-                            </div>
-                            <div className='flex-1 min-w-0'>
-                              <h3 className='font-medium text-sm text-foreground group-hover:text-main transition-colors truncate'>{projectName}</h3>
-                              <p className='text-xs text-muted-foreground line-clamp-1 mt-0.5'>{projectDesc}</p>
-                            </div>
-                            <ArrowUpRight className='w-4 h-4 text-muted-foreground/60 group-hover:text-main group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0' />
-                          </div>
-                        </Link>
-                      )
-                    })}
-                  </div>
-                </div>
+              <div className='flex items-center gap-5 overflow-x-auto no-scrollbar -mb-px'>
+                {categories.map((category) => {
+                  const isActive = selectedCategory === category
+                  return (
+                    <button
+                      key={category}
+                      type='button'
+                      onClick={() => setSelectedCategory(category)}
+                      className={`relative py-3 text-xs whitespace-nowrap transition-colors duration-150 cursor-pointer border-b-2 ${
+                        isActive ? 'border-main text-main font-medium' : 'border-transparent text-muted-foreground hover:text-foreground'
+                      }`}>
+                      {category === '首页' ? '全部' : category}
+                    </button>
+                  )
+                })}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section id='all-tools' className='flex-1 py-10 sm:py-12'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-          <div className='flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-border'>
-            <div className='flex items-center gap-2.5'>
-              <h2 className='text-lg sm:text-xl font-semibold tracking-[-0.02em] text-foreground'>{t.home.allTools}</h2>
-              <span className='text-xs font-mono text-main bg-main-soft border border-main/20 px-2.5 py-0.5 rounded-full tabular-nums'>
-                {filteredTools.length}
-              </span>
-            </div>
+            {/* 线条化工具网格 */}
+            <div className='p-5 sm:p-8 flex-1 animate-in fade-in-0 duration-300'>
+              {filteredTools.length > 0 ? (
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
+                  {filteredTools.map((tool) => {
+                    const toolLocale = t.tools[tool.id]
+                    const toolName = toolLocale?.name || tool.name
+                    const toolDesc = toolLocale?.description || tool.description
+                    const isPinned = pinnedTools.includes(tool.id)
 
-            <div className='flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar'>
-              {categories.map((category) => {
-                const isActive = selectedCategory === category
-                return (
-                  <button
-                    key={category}
-                    type='button'
-                    onClick={() => setSelectedCategory(category)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      isActive ? 'bg-main text-white' : 'bg-transparent text-muted-foreground hover:text-foreground hover:bg-muted'
-                    }`}>
-                    {category === '首页' ? '全部' : category}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
+                    return (
+                      <div key={tool.id} className='relative group'>
+                        <button
+                          type='button'
+                          onClick={(e) => {
+                            e.preventDefault()
+                            togglePin(tool.id)
+                          }}
+                          className={`absolute top-4 right-4 z-10 p-1.5 rounded-md transition-all duration-150 cursor-pointer ${
+                            isPinned ? 'text-main opacity-100' : 'text-muted-foreground/60 hover:text-main opacity-0 group-hover:opacity-100'
+                          }`}
+                          title={t.home.pinTool}
+                          aria-label={t.home.pinTool}>
+                          <Pin className={`w-3.5 h-3.5 ${isPinned ? 'fill-current' : ''}`} />
+                        </button>
 
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
-            {filteredTools.map((tool) => {
-              const toolLocale = t.tools[tool.id]
-              const toolName = toolLocale?.name || tool.name
-              const toolDesc = toolLocale?.description || tool.description
-              const isPinned = pinnedTools.includes(tool.id)
+                        <Link href={tool.href} className='block h-full'>
+                          <article className='h-full rounded-lg border border-border bg-background p-5 flex flex-col justify-between gap-6 transition-[border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-main/60'>
+                            <div className='space-y-3.5'>
+                              <div className='w-9 h-9 rounded-md border border-border flex items-center justify-center overflow-hidden p-1.5 group-hover:border-main/40 transition-colors duration-150'>
+                                <img src={tool.previewImage} alt={toolName} className='w-full h-full object-contain' />
+                              </div>
 
-              return (
-                <div key={tool.id} className='relative group'>
-                  <button
-                    type='button'
-                    onClick={(e) => {
-                      e.preventDefault()
-                      togglePin(tool.id)
-                    }}
-                    className={`absolute top-3.5 right-3.5 z-10 p-1.5 rounded-md border transition-all cursor-pointer ${
-                      isPinned
-                        ? 'bg-main text-white border-main'
-                        : 'bg-card text-muted-foreground border-border hover:text-main hover:border-main/40 opacity-0 group-hover:opacity-100'
-                    }`}
-                    title={t.home.pinTool}
-                    aria-label={t.home.pinTool}>
-                    <Pin className={`w-3 h-3 ${isPinned ? 'fill-current' : ''}`} />
-                  </button>
+                              <div className='pr-4'>
+                                <h3 className='text-[15px] font-semibold tracking-[-0.01em] text-foreground group-hover:text-main transition-colors duration-150 truncate'>
+                                  {toolName}
+                                </h3>
+                                <p className='text-[13px] text-muted-foreground line-clamp-2 mt-1.5 leading-relaxed'>{toolDesc}</p>
+                              </div>
+                            </div>
 
-                  <Link href={tool.href} className='block h-full'>
-                    <div className='card-style rounded-xl p-5 h-full flex flex-col justify-between gap-5 hover:-translate-y-0.5'>
-                      <div className='flex items-start gap-3 pr-7'>
-                        <div className='w-10 h-10 shrink-0 rounded-lg bg-muted/60 border border-border group-hover:border-main/30 group-hover:bg-accent/50 flex items-center justify-center overflow-hidden p-1.5 transition-colors'>
-                          <img src={tool.previewImage} alt={toolName} className='w-full h-full object-contain' />
-                        </div>
-                        <div className='min-w-0'>
-                          <h3 className='text-[15px] font-semibold tracking-[-0.01em] text-foreground group-hover:text-main transition-colors truncate'>
-                            {toolName}
-                          </h3>
-                          <p className='text-xs text-muted-foreground line-clamp-2 mt-1 leading-relaxed'>{toolDesc}</p>
-                        </div>
+                            <div className='flex items-center justify-between pt-3 border-t border-border/80'>
+                              <span className='text-[11px] font-mono text-muted-foreground'>{tool.category}</span>
+                              <ArrowUpRight className='w-3.5 h-3.5 text-muted-foreground/50 group-hover:text-main group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150' />
+                            </div>
+                          </article>
+                        </Link>
                       </div>
-
-                      <div className='flex items-center justify-between pt-3 border-t border-border'>
-                        <span className='text-[11px] font-mono text-muted-foreground'>{tool.category}</span>
-                        <ArrowUpRight className='w-3.5 h-3.5 text-muted-foreground/50 group-hover:text-main group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all' />
-                      </div>
-                    </div>
-                  </Link>
+                    )
+                  })}
                 </div>
-              )
-            })}
-          </div>
-
-          {filteredTools.length === 0 && (
-            <div className='text-center py-16 px-4 bg-secondary/40 rounded-xl border border-border'>
-              <p className='text-sm text-muted-foreground mb-4'>{t.home.noMatchTools}</p>
-              <button
-                type='button'
-                onClick={() => {
-                  setSearchQuery('')
-                  setSelectedCategory('首页')
-                }}
-                className='inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium bg-main text-white hover:bg-hover transition-colors cursor-pointer'>
-                <RotateCcw className='w-3.5 h-3.5' />
-                <span>重置筛选</span>
-              </button>
+              ) : (
+                <div className='text-center py-20 px-4 border border-dashed border-border rounded-lg'>
+                  <p className='text-sm text-muted-foreground mb-4'>{t.home.noMatchTools}</p>
+                  <button
+                    type='button'
+                    onClick={() => {
+                      setSearchQuery('')
+                      setSelectedCategory('首页')
+                    }}
+                    className='inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-medium border border-border text-foreground hover:border-main hover:text-main transition-colors duration-150 cursor-pointer'>
+                    <RotateCcw className='w-3.5 h-3.5' />
+                    <span>重置筛选</span>
+                  </button>
+                </div>
+              )}
             </div>
-          )}
+          </section>
         </div>
-      </section>
+      </main>
 
       <Footer />
     </div>
