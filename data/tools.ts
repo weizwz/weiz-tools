@@ -7,7 +7,7 @@ export interface Tool {
   href: string
   // New fields for featured section
   tags?: string[]
-  previewImage: string
+  previewImage?: string
 }
 
 export const categories = ['首页', 'Markdown', '数据工具', '格式化', '编码工具', '转换器', '生成器', '图像工具'] as const
@@ -25,8 +25,7 @@ export const tools: Tool[] = [
     category: 'Markdown',
     color: 'yellow',
     href: '/tools/markdown-to-wechat',
-    tags: ['Markdown', 'WeChat', '排版'],
-    previewImage: '/tools.svg'
+    tags: ['Markdown', 'WeChat', '排版']
   },
   {
     id: 'oppo-widget-cover',
@@ -36,7 +35,7 @@ export const tools: Tool[] = [
     color: 'yellow',
     href: '/tools/oppo-widget-cover',
     tags: ['Cover', 'Image'],
-    previewImage: 'https://p.weizwz.com/tool/oppo-widget-cover_b1e074300cc8ae51.webp'
+    previewImage: '/preview/oppo-widget-cover.png'
   },
   {
     id: 'json-formatter',
@@ -45,8 +44,7 @@ export const tools: Tool[] = [
     category: '格式化',
     color: 'yellow',
     href: '/tools/json-formatter',
-    tags: ['Formatting', 'JSON', 'Dev'],
-    previewImage: '/tools.svg'
+    tags: ['Formatting', 'JSON', 'Dev']
   },
   {
     id: 'base64',
@@ -55,8 +53,7 @@ export const tools: Tool[] = [
     category: '编码工具',
     color: 'cyan',
     href: '/tools/base64',
-    tags: ['Encoding', 'Security'],
-    previewImage: '/tools.svg'
+    tags: ['Encoding', 'Security']
   },
   {
     id: 'color-picker',
@@ -65,8 +62,7 @@ export const tools: Tool[] = [
     category: '生成器',
     color: 'magenta',
     href: '/tools/color-picker',
-    tags: ['Design', 'Color', 'CSS'],
-    previewImage: '/tools.svg'
+    tags: ['Design', 'Color', 'CSS']
   },
   {
     id: 'timestamp',
@@ -75,8 +71,7 @@ export const tools: Tool[] = [
     category: '转换器',
     color: 'white',
     href: '/tools/timestamp',
-    tags: ['Converter', 'Date'],
-    previewImage: '/tools.svg'
+    tags: ['Converter', 'Date']
   },
   {
     id: 'html-to-markdown',
@@ -85,8 +80,7 @@ export const tools: Tool[] = [
     category: 'Markdown',
     color: 'cyan',
     href: '/tools/html-to-markdown',
-    tags: ['Markdown', 'Converter'],
-    previewImage: '/tools.svg'
+    tags: ['Markdown', 'Converter']
   },
   {
     id: 'markdown-formatting',
@@ -95,8 +89,7 @@ export const tools: Tool[] = [
     category: 'Markdown',
     color: 'magenta',
     href: '/tools/markdown-formatting',
-    tags: ['Markdown', 'Formatting'],
-    previewImage: '/tools.svg'
+    tags: ['Markdown', 'Formatting']
   },
   {
     id: 'markdown-export',
@@ -105,8 +98,7 @@ export const tools: Tool[] = [
     category: 'Markdown',
     color: 'white',
     href: '/tools/markdown-export',
-    tags: ['Markdown', 'Export'],
-    previewImage: '/tools.svg'
+    tags: ['Markdown', 'Export']
   },
   {
     id: 'markdown-to-xhs',
@@ -115,8 +107,7 @@ export const tools: Tool[] = [
     category: 'Markdown',
     color: 'cyan',
     href: '/tools/markdown-to-xhs',
-    tags: ['Markdown', 'Xiaohongshu'],
-    previewImage: '/tools.svg'
+    tags: ['Markdown', 'Xiaohongshu']
   },
   {
     id: 'url-encoder',
@@ -135,8 +126,7 @@ export const tools: Tool[] = [
     category: '生成器',
     color: 'magenta',
     href: '/tools/uuid-generator',
-    tags: ['Generator', 'ID'],
-    previewImage: '/tools.svg'
+    tags: ['Generator', 'ID']
   },
   {
     id: 'hash-generator',
@@ -145,8 +135,7 @@ export const tools: Tool[] = [
     category: '编码工具',
     color: 'white',
     href: '/tools/hash-generator',
-    tags: ['Security', 'Crypto'],
-    previewImage: '/tools.svg'
+    tags: ['Security', 'Crypto']
   },
   {
     id: 'unit-converter',

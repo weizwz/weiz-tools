@@ -239,10 +239,11 @@ export default function Home() {
                 {filteredTools.map((tool) => {
                   const toolLocale = t.tools[tool.id]
                   const toolName = toolLocale?.name || tool.name
-                  const toolDesc = toolLocale?.description || tool.description
                   const isPinned = pinnedTools.includes(tool.id)
                   const Icon = TOOL_ICONS[tool.id] || Wrench
                   const cardTags = Array.from(new Set([tool.category, ...(tool.tags || [])])).slice(0, 3)
+                  const previewSrc = tool.previewImage || '/tools.svg'
+                  const isDefaultPreview = previewSrc === '/tools.svg'
 
                   return (
                     <div key={tool.id} className='relative group'>
@@ -274,21 +275,24 @@ export default function Home() {
                             </h3>
                           </div>
 
-                          {/* Row 2: Middle Preview / Description Box */}
-                          <div className='relative h-28 w-full rounded-lg border border-border bg-secondary/70 group-hover:bg-accent/35 overflow-hidden flex flex-col items-center justify-center text-center p-3.5 select-none transition-colors'>
-                            <div className='w-8 h-8 rounded-full bg-card border border-border flex items-center justify-center text-main mb-2 group-hover:scale-105 transition-transform'>
-                              <Icon className='w-4 h-4' />
-                            </div>
-                            <p className='text-xs text-muted-foreground line-clamp-2 leading-relaxed max-w-55'>{toolDesc}</p>
+                          {/* Row 2: Middle Preview Image Box */}
+                          <div className='relative h-28 w-full rounded-lg border border-border bg-secondary/70 group-hover:bg-accent/35 overflow-hidden flex items-center justify-center select-none transition-colors'>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={previewSrc}
+                              alt={toolName}
+                              loading='lazy'
+                              className={`w-full h-full transition-transform duration-500 group-hover:scale-110 ${
+                                isDefaultPreview ? 'object-contain p-2.5' : 'object-cover'
+                              }`}
+                            />
                           </div>
 
                           {/* Row 3: Footer (Tags + Arrow Link) */}
                           <div className='border-t border-border/80 pt-3 mt-3 flex items-center justify-between gap-2'>
                             <div className='flex items-center gap-1.5 flex-wrap'>
                               {cardTags.map((tag) => (
-                                <span
-                                  key={tag}
-                                  className='font-mono text-[10px] px-1.5 py-0.5 rounded border bg-secondary border-border text-muted-foreground'>
+                                <span key={tag} className='font-mono text-[10px] px-1.5 py-0.5 rounded border bg-secondary border-border text-muted-foreground'>
                                   {tag}
                                 </span>
                               ))}
