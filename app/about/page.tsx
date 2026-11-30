@@ -3,7 +3,6 @@
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { useI18n } from '@/lib/i18n'
 import { Zap, Palette, ShieldCheck, Smartphone, Target, Layers, Mail, GitBranch, AtSign } from 'lucide-react'
 
@@ -18,85 +17,86 @@ export default function AboutPage() {
   ]
 
   return (
-    <div className='min-h-screen flex flex-col bg-background'>
+    <div className='min-h-screen flex flex-col bg-background text-foreground'>
       <Navbar />
 
-      <main className='flex-1 pt-24 pb-16 px-4 sm:px-6'>
-        <div className='max-w-4xl mx-auto'>
-          <div className='mb-12 text-center'>
-            <div className='inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-secondary border border-border text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-4'>
-              <span className='w-1.5 h-1.5 rounded-full bg-main' />
-              <span>{t.common.siteName}</span>
+      <main className='w-full pt-14 flex-1'>
+        <div className='max-w-7xl mx-auto px-4 lg:px-8 border-x border-border min-h-[calc(100vh-3.5rem-3rem)] flex flex-col'>
+          <section className='w-full pt-8 pb-7 border-b border-border animate-in fade-in-0 duration-200'>
+            <div className='space-y-2'>
+              <div className='inline-flex items-center gap-2 px-2 py-0.5 rounded bg-accent text-main'>
+                <span className='w-1.5 h-1.5 rounded-full bg-main' />
+                <span className='font-mono text-[11px] font-semibold tracking-[0.14em] uppercase'>{t.common.siteName}</span>
+              </div>
+              <h1 className='text-xl sm:text-2xl font-semibold tracking-tight text-foreground'>{t.about.title}</h1>
+              <p className='text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed'>{t.about.subtitle}</p>
             </div>
-            <h1 className='text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-foreground mb-3'>{t.about.title}</h1>
-            <p className='text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed'>{t.about.subtitle}</p>
-          </div>
+          </section>
 
-          <Card className='card-style mb-5 py-0 shadow-none'>
-            <CardHeader className='p-6 sm:p-8'>
-              <CardTitle className='flex items-center gap-2 text-base font-semibold tracking-[-0.01em] text-foreground mb-2'>
+          <section className='py-7 border-b border-border'>
+            <div className='card-style p-5 sm:p-6'>
+              <h2 className='flex items-center gap-2 text-sm sm:text-[15px] font-semibold text-foreground mb-2'>
                 <Target className='size-4 text-main' />
                 <span>{t.about.missionTitle}</span>
-              </CardTitle>
-              <CardDescription className='text-sm sm:text-[15px] text-muted-foreground leading-relaxed'>{t.about.missionDesc}</CardDescription>
-            </CardHeader>
-          </Card>
+              </h2>
+              <p className='text-xs sm:text-sm text-muted-foreground leading-relaxed'>{t.about.missionDesc}</p>
+            </div>
+          </section>
 
-          <div className='grid md:grid-cols-2 gap-3.5 mb-10'>
-            {pillars.map(({ icon: Icon, title, desc }) => (
-              <Card key={title} className='card-style py-0 shadow-none'>
-                <CardHeader className='p-6'>
-                  <div className='w-8 h-8 rounded-md bg-secondary border border-border text-foreground flex items-center justify-center mb-3'>
+          <section className='py-7 border-b border-border'>
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5'>
+              {pillars.map(({ icon: Icon, title, desc }) => (
+                <div key={title} className='card-style p-5'>
+                  <div className='w-8 h-8 rounded-md bg-accent border border-main/20 text-main flex items-center justify-center mb-3'>
                     <Icon className='w-4 h-4' />
                   </div>
-                  <CardTitle className='text-sm font-semibold text-foreground mb-1.5'>{title}</CardTitle>
-                  <CardDescription className='text-xs sm:text-sm text-muted-foreground leading-relaxed'>{desc}</CardDescription>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
+                  <h3 className='text-sm font-semibold text-foreground mb-1.5'>{title}</h3>
+                  <p className='text-xs text-muted-foreground leading-relaxed'>{desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
-          <div className='mb-10'>
-            <h2 className='flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-muted-foreground mb-3'>
+          <section className='py-7 border-b border-border'>
+            <h2 className='flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3'>
               <Layers className='size-4 text-main' />
               <span>{t.about.techStackTitle}</span>
             </h2>
             <div className='flex flex-wrap gap-2'>
-              {['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Geist Design', 'pnpm'].map((tech) => (
+              {['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Radix UI', 'Lucide React', 'pnpm'].map((tech) => (
                 <Badge
                   key={tech}
-                  className='bg-secondary text-muted-foreground border border-border hover:text-foreground px-2.5 py-1 text-xs font-mono rounded-md transition-colors'>
+                  variant='secondary'
+                  className='bg-secondary text-muted-foreground border border-border hover:text-main hover:border-main/40 px-2.5 py-1 text-xs font-mono rounded-md transition-colors'>
                   {tech}
                 </Badge>
               ))}
             </div>
-          </div>
+          </section>
 
-          <Card className='card-style py-0 shadow-none'>
-            <CardHeader className='p-6 sm:p-8'>
-              <CardTitle className='flex items-center gap-2 text-base font-semibold text-foreground mb-2'>
+          <section className='py-7 flex-1'>
+            <div className='card-style p-5 sm:p-6'>
+              <h2 className='flex items-center gap-2 text-sm sm:text-[15px] font-semibold text-foreground mb-2'>
                 <Mail className='size-4 text-main' />
                 <span>{t.about.contactTitle}</span>
-              </CardTitle>
-              <CardDescription className='text-sm text-muted-foreground leading-relaxed space-y-2'>
-                <p>{t.about.contactDesc}</p>
-                <div className='pt-2 flex flex-wrap gap-x-6 gap-y-1.5 text-xs font-mono text-foreground'>
-                  <span className='inline-flex items-center gap-1.5'>
-                    <Mail className='size-3.5 text-muted-foreground' />
-                    Email: hello@weiztools.com
-                  </span>
-                  <span className='inline-flex items-center gap-1.5'>
-                    <GitBranch className='size-3.5 text-muted-foreground' />
-                    GitHub: github.com/weiz
-                  </span>
-                  <span className='inline-flex items-center gap-1.5'>
-                    <AtSign className='size-3.5 text-muted-foreground' />
-                    Twitter: @weiztools
-                  </span>
-                </div>
-              </CardDescription>
-            </CardHeader>
-          </Card>
+              </h2>
+              <p className='text-xs sm:text-sm text-muted-foreground leading-relaxed mb-3'>{t.about.contactDesc}</p>
+              <div className='flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-foreground pt-3 border-t border-border'>
+                <span className='inline-flex items-center gap-1.5'>
+                  <Mail className='size-3.5 text-main' />
+                  hello@weiztools.com
+                </span>
+                <span className='inline-flex items-center gap-1.5'>
+                  <GitBranch className='size-3.5 text-main' />
+                  github.com/weiz
+                </span>
+                <span className='inline-flex items-center gap-1.5'>
+                  <AtSign className='size-3.5 text-main' />
+                  @weiztools
+                </span>
+              </div>
+            </div>
+          </section>
         </div>
       </main>
 

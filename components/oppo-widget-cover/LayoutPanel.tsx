@@ -23,7 +23,7 @@ export function LayoutPanel({ layoutType, selectedLayout, onLayoutTypeChange, on
         <button
           className={cn(
             'flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer',
-            layoutType === 'regular' ? 'bg-main text-white shadow-2xs' : 'text-muted-foreground hover:text-foreground'
+            layoutType === 'regular' ? 'bg-main text-white' : 'text-muted-foreground hover:text-foreground'
           )}
           onClick={() => onLayoutTypeChange('regular')}>
           布局拼图
@@ -31,7 +31,7 @@ export function LayoutPanel({ layoutType, selectedLayout, onLayoutTypeChange, on
         <button
           className={cn(
             'flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer',
-            layoutType === 'tilt' ? 'bg-main text-white shadow-2xs' : 'text-muted-foreground hover:text-foreground'
+            layoutType === 'tilt' ? 'bg-main text-white' : 'text-muted-foreground hover:text-foreground'
           )}
           onClick={() => onLayoutTypeChange('tilt')}>
           侧向排版

@@ -64,7 +64,7 @@ export function ArticleMetaPopover({ meta, onChange }: ArticleMetaPopoverProps) 
       </button>
 
       {open && (
-        <div className='absolute left-0 top-full z-50 mt-2 w-80 max-w-[92vw] rounded-xl border border-border bg-popover p-3.5 shadow-lg space-y-3 animate-in fade-in-0 zoom-in-95 duration-150'>
+        <div className='absolute left-0 top-full z-50 mt-2 w-80 max-w-[92vw] rounded-lg border border-border bg-popover p-3.5 shadow-sm space-y-3 animate-in fade-in-0 zoom-in-95 duration-150'>
           <div className='flex items-center justify-between'>
             <span className='font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase'>ARTICLE META · 文章附加信息</span>
             <button

@@ -115,19 +115,19 @@ export function Navbar() {
                     type='button'
                     onClick={() => handleCategoryClick(index)}
                     className={`relative flex items-center gap-1 px-2.5 py-1.5 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                      isActive ? 'text-foreground font-semibold bg-muted/90' : isOpen ? 'text-foreground bg-muted' : 'hover:text-foreground hover:bg-muted'
+                      isActive ? 'text-main font-semibold' : isOpen ? 'text-foreground bg-muted/60' : 'hover:text-foreground hover:bg-muted/60'
                     }`}>
                     {category}
                     {hasDropdown && (
                       <ChevronDown className={`w-3 h-3 opacity-70 transition-transform duration-150 ${isOpen ? 'rotate-180 opacity-100' : ''}`} />
                     )}
-                    {isActive && <span className='absolute bottom-0.5 left-2.5 right-2.5 h-0.5 rounded-full bg-foreground' />}
+                    {isActive && <span className='absolute bottom-0.5 left-2.5 right-2.5 h-0.5 rounded-full bg-main' />}
                   </button>
                 )}
 
                 {hasDropdown && isOpen && (
-                  <div className='absolute top-full left-0 pt-2 min-w-54 animate-in fade-in-0 zoom-in-95 duration-100'>
-                    <div className='bg-popover text-popover-foreground rounded-lg shadow-lg border border-border p-1'>
+                  <div className='absolute top-full left-0 pt-2 min-w-54 animate-in fade-in-0 zoom-in-95 duration-150'>
+                    <div className='bg-popover text-popover-foreground rounded-lg shadow-sm border border-border p-1'>
                       {categoryTools.map((tool) => {
                         const isToolActive = pathname === tool.href
                         return (
@@ -135,7 +135,7 @@ export function Navbar() {
                             key={tool.id}
                             href={tool.href}
                             className={`flex items-center justify-between px-2.5 py-1.5 rounded-md text-[13px] transition-colors group/item ${
-                              isToolActive ? 'bg-muted text-foreground font-medium' : 'text-foreground/80 hover:bg-muted hover:text-foreground'
+                              isToolActive ? 'bg-accent text-main font-medium' : 'text-foreground/80 hover:bg-muted hover:text-foreground'
                             }`}>
                             <span className='truncate'>{tool.name}</span>
                             <ArrowUpRight
@@ -156,10 +156,10 @@ export function Navbar() {
           <Link
             href='/about'
             className={`relative hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-md text-[13px] transition-colors ${
-              pathname === '/about' ? 'text-foreground font-semibold bg-muted/90' : 'text-foreground/75 hover:text-foreground hover:bg-muted'
+              pathname === '/about' ? 'text-main font-semibold' : 'text-foreground/75 hover:text-foreground hover:bg-muted/60'
             }`}>
             {t.nav.about}
-            {pathname === '/about' && <span className='absolute bottom-0.5 left-2.5 right-2.5 h-0.5 rounded-full bg-foreground' />}
+            {pathname === '/about' && <span className='absolute bottom-0.5 left-2.5 right-2.5 h-0.5 rounded-full bg-main' />}
           </Link>
 
           <div className='h-4 w-px bg-border hidden sm:block mx-1' />
@@ -173,8 +173,8 @@ export function Navbar() {
               <span className='hidden sm:inline'>{lang === 'zh' ? 'ZH' : 'EN'}</span>
             </button>
             {isLangOpen && (
-              <div className='absolute top-full right-0 pt-2 min-w-28 animate-in fade-in-0 zoom-in-95 duration-100'>
-                <div className='bg-popover rounded-lg shadow-lg border border-border p-1'>
+              <div className='absolute top-full right-0 pt-2 min-w-28 animate-in fade-in-0 zoom-in-95 duration-150'>
+                <div className='bg-popover rounded-lg shadow-sm border border-border p-1'>
                   {languages.map((l) => (
                     <button
                       type='button'
@@ -184,7 +184,7 @@ export function Navbar() {
                         setIsLangOpen(false)
                       }}
                       className={`w-full text-left px-2.5 py-1.5 rounded-md text-[13px] transition-colors cursor-pointer ${
-                        lang === l.code ? 'text-foreground font-medium bg-muted' : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
+                        lang === l.code ? 'text-main font-medium bg-accent' : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
                       }`}>
                       {l.label}
                     </button>
@@ -214,7 +214,7 @@ export function Navbar() {
       </nav>
 
       {isMenuOpen && (
-        <div className='lg:hidden bg-background border-b border-border absolute w-full left-0 top-14 shadow-lg'>
+        <div className='lg:hidden bg-background border-b border-border absolute w-full left-0 top-14 shadow-sm animate-in fade-in-0 duration-150'>
           <div className='px-4 py-3 space-y-1 flex flex-col max-h-[calc(100vh-3.5rem)] overflow-y-auto'>
             {categories.map((category, index) => {
               const categoryId = categoryIds[index]
@@ -231,7 +231,7 @@ export function Navbar() {
                         handleCategoryClick(index)
                       }}
                       className={`block w-full font-medium text-left px-3 py-2 rounded-md transition-colors text-sm ${
-                        isActive ? 'bg-foreground text-background font-semibold' : 'text-foreground hover:bg-muted'
+                        isActive ? 'bg-accent text-main font-semibold' : 'text-foreground hover:bg-muted'
                       }`}>
                       {category}
                     </Link>
@@ -244,7 +244,7 @@ export function Navbar() {
                           handleCategoryClick(index)
                         }}
                         className={`w-full font-medium text-left px-3 py-2 rounded-md transition-colors text-sm ${
-                          isActive ? 'bg-foreground text-background font-semibold' : 'text-foreground hover:bg-muted'
+                          isActive ? 'bg-accent text-main font-semibold' : 'text-foreground hover:bg-muted'
                         }`}>
                         {category}
                       </button>
@@ -257,7 +257,7 @@ export function Navbar() {
                               href={tool.href}
                               onClick={() => setIsMenuOpen(false)}
                               className={`block text-xs px-3 py-1.5 rounded-md transition-colors ${
-                                pathname === tool.href ? 'bg-muted text-foreground font-medium' : 'text-foreground/75 hover:text-foreground hover:bg-muted/70'
+                                pathname === tool.href ? 'bg-accent text-main font-medium' : 'text-foreground/75 hover:text-foreground hover:bg-muted/70'
                               }`}>
                               {tool.name}
                             </Link>
@@ -274,7 +274,7 @@ export function Navbar() {
                 href='/about'
                 onClick={() => setIsMenuOpen(false)}
                 className={`block w-full font-medium text-left px-3 py-2 rounded-md transition-colors text-sm ${
-                  pathname === '/about' ? 'bg-foreground text-background font-semibold' : 'text-foreground/80 hover:text-foreground hover:bg-muted'
+                  pathname === '/about' ? 'bg-accent text-main font-semibold' : 'text-foreground/80 hover:text-foreground hover:bg-muted'
                 }`}>
                 {t.nav.about}
               </Link>

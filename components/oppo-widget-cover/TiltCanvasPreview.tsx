@@ -95,7 +95,7 @@ export function TiltCanvasPreview({ cards, style, onCardsChange }: TiltCanvasPre
     <div className='flex-1 flex items-center justify-center bg-secondary/50 geist-grid-bg overflow-hidden p-8'>
       {/* 整体画布容器 3216×3216 */}
       <div
-        className='relative shadow-sm ring-1 ring-border'
+        className='relative border border-border'
         style={{
           width: canvasSize,
           height: canvasSize,

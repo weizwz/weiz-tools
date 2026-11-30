@@ -263,60 +263,37 @@ export default function Home() {
                       </button>
 
                       <Link href={tool.href} className='block h-full'>
-                        <article
-                          className={`h-full flex flex-col justify-between p-3.5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 ${
-                            isPinned
-                              ? 'bg-linear-to-b from-accent/70 to-card border-main shadow-[0_4px_20px_rgba(37,99,235,0.12)] hover:shadow-[0_8px_24px_rgba(37,99,235,0.18)]'
-                              : 'bg-card border-border hover:border-main/60 hover:shadow-[0_8px_20px_-6px_rgba(37,99,235,0.12)]'
-                          }`}>
+                        <article className='h-full flex flex-col justify-between p-3.5 rounded-lg border border-border bg-card hover:border-main/50 hover:bg-secondary transition-colors duration-150'>
                           {/* Row 1: Header (Icon + Title) */}
                           <div className='flex items-center gap-2.5 pr-9 mb-3 min-w-0'>
-                            <div
-                              className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                                isPinned ? 'bg-card border-main/30 text-main' : 'bg-accent border-main/20 text-main'
-                              }`}>
+                            <div className='w-7 h-7 rounded-md border border-main/20 bg-accent text-main flex items-center justify-center shrink-0 transition-colors'>
                               <Icon className='w-4 h-4' />
                             </div>
-                            <h3
-                              className={`text-[15px] font-semibold tracking-tight truncate transition-colors ${
-                                isPinned ? 'text-main' : 'text-foreground group-hover:text-main'
-                              }`}>
+                            <h3 className='text-[15px] font-semibold tracking-tight truncate text-foreground group-hover:text-main transition-colors'>
                               {toolName}
                             </h3>
                           </div>
 
                           {/* Row 2: Middle Preview / Description Box */}
-                          <div
-                            className={`relative h-28 w-full rounded-lg border overflow-hidden flex flex-col items-center justify-center text-center p-3.5 select-none transition-colors ${
-                              isPinned ? 'bg-accent/60 border-main/25' : 'bg-secondary/70 border-border group-hover:bg-accent/35'
-                            }`}>
-                            <div
-                              className={`w-8 h-8 rounded-full bg-card border flex items-center justify-center text-main mb-2 group-hover:scale-105 transition-transform ${
-                                isPinned ? 'border-main/30' : 'border-border'
-                              }`}>
+                          <div className='relative h-28 w-full rounded-lg border border-border bg-secondary/70 group-hover:bg-accent/35 overflow-hidden flex flex-col items-center justify-center text-center p-3.5 select-none transition-colors'>
+                            <div className='w-8 h-8 rounded-full bg-card border border-border flex items-center justify-center text-main mb-2 group-hover:scale-105 transition-transform'>
                               <Icon className='w-4 h-4' />
                             </div>
                             <p className='text-xs text-muted-foreground line-clamp-2 leading-relaxed max-w-55'>{toolDesc}</p>
                           </div>
 
                           {/* Row 3: Footer (Tags + Arrow Link) */}
-                          <div className={`border-t pt-3 mt-3 flex items-center justify-between gap-2 ${isPinned ? 'border-main/25' : 'border-border/80'}`}>
+                          <div className='border-t border-border/80 pt-3 mt-3 flex items-center justify-between gap-2'>
                             <div className='flex items-center gap-1.5 flex-wrap'>
                               {cardTags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded border ${
-                                    isPinned ? 'bg-card border-main/25 text-main' : 'bg-secondary border-border text-muted-foreground'
-                                  }`}>
+                                  className='font-mono text-[10px] px-1.5 py-0.5 rounded border bg-secondary border-border text-muted-foreground'>
                                   {tag}
                                 </span>
                               ))}
                             </div>
-                            <ArrowUpRight
-                              className={`w-4 h-4 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all ${
-                                isPinned ? 'text-main' : 'text-muted-foreground group-hover:text-main'
-                              }`}
-                            />
+                            <ArrowUpRight className='w-4 h-4 shrink-0 text-muted-foreground group-hover:text-main group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all' />
                           </div>
                         </article>
                       </Link>
@@ -325,7 +302,7 @@ export default function Home() {
                 })}
               </div>
             ) : (
-              <div className='flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-xl my-4 bg-card'>
+              <div className='flex flex-col items-center justify-center py-20 text-center border border-dashed border-border rounded-lg my-4 bg-card'>
                 <div className='w-12 h-12 rounded-full bg-accent text-main flex items-center justify-center mb-3'>
                   <SearchX className='w-6 h-6' />
                 </div>

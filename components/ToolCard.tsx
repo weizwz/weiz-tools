@@ -60,7 +60,7 @@ export function ToolCard({ tool }: ToolCardProps) {
       </button>
 
       <Link href={tool.href} className='block h-full'>
-        <Card className='card-style rounded-xl cursor-pointer overflow-hidden h-full py-0 shadow-none hover:-translate-y-0.5'>
+        <Card className='card-style rounded-lg cursor-pointer overflow-hidden h-full py-0 shadow-none'>
           <CardHeader className='space-y-3 p-5'>
             <div className='flex items-center justify-between'>
               <div className='w-9 h-9 rounded-lg bg-muted/60 border border-border group-hover:border-main/30 group-hover:bg-accent/50 text-foreground flex items-center justify-center text-sm font-mono font-semibold uppercase transition-colors'>

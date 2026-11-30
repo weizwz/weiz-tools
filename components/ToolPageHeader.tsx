@@ -14,30 +14,32 @@ export function ToolPageHeader({ tool }: ToolPageHeaderProps) {
   const { name, description } = useToolI18n(tool.id)
 
   return (
-    <div className='mb-10 text-center'>
-      <div className='mb-5'>
-        <Link
-          href='/'
-          className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary hover:bg-muted text-xs font-mono text-muted-foreground hover:text-foreground border border-border transition-colors'>
-          <ArrowLeft className='w-3 h-3' />
-          <span>{tool.category}</span>
-        </Link>
-      </div>
-      <h1 className='text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-foreground mb-3'>{name}</h1>
-      <p className='text-sm sm:text-base text-muted-foreground mb-5 max-w-2xl mx-auto leading-relaxed'>{description}</p>
-
-      {tool.tags && tool.tags.length > 0 && (
-        <div className='flex flex-wrap gap-1.5 justify-center'>
-          {tool.tags.map((tag) => (
-            <Badge
-              key={tag}
-              variant='secondary'
-              className='px-2.5 py-0.5 text-[11px] font-mono bg-secondary border border-border text-muted-foreground rounded-md'>
-              {tag}
-            </Badge>
-          ))}
+    <section className='w-full pt-8 pb-6 border-b border-border'>
+      <div className='flex flex-col sm:flex-row sm:items-end justify-between gap-4'>
+        <div className='space-y-2'>
+          <Link
+            href='/'
+            className='inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-secondary hover:bg-accent text-[11px] font-mono text-muted-foreground hover:text-main border border-border hover:border-main/30 transition-colors'>
+            <ArrowLeft className='w-3 h-3' />
+            <span>{tool.category}</span>
+          </Link>
+          <h1 className='text-xl sm:text-2xl font-semibold tracking-tight text-foreground'>{name}</h1>
+          <p className='text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed'>{description}</p>
         </div>
-      )}
-    </div>
+
+        {tool.tags && tool.tags.length > 0 && (
+          <div className='flex flex-wrap gap-1.5 shrink-0'>
+            {tool.tags.map((tag) => (
+              <Badge
+                key={tag}
+                variant='secondary'
+                className='px-2 py-0.5 text-[11px] font-mono bg-secondary border border-border text-muted-foreground rounded-md'>
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   )
 }

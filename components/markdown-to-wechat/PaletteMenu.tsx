@@ -64,7 +64,7 @@ export function PaletteMenu({
       </button>
 
       {isOpen && (
-        <div className='absolute right-0 top-full z-50 mt-2 w-80 max-w-[92vw] rounded-xl border border-border bg-popover p-3 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150'>
+        <div className='absolute right-0 top-full z-50 mt-2 w-80 max-w-[92vw] rounded-lg border border-border bg-popover p-3 shadow-sm animate-in fade-in-0 zoom-in-95 duration-150'>
           <div className='mb-2 flex items-center justify-between px-1 font-mono text-[11px] tracking-wider text-muted-foreground'>
             <span>COLORWAYS · 主题配色</span>
             <span>{themePalettes.length + 1} PALETTES</span>
@@ -82,10 +82,10 @@ export function PaletteMenu({
                     setShowCustomEditor(false)
                     onClose()
                   }}
-                  className={`flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors cursor-pointer ${
+                  className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'border-foreground bg-secondary'
-                      : 'border-border hover:border-foreground/35 hover:bg-secondary/50'
+                      ? 'border-main bg-accent/60'
+                      : 'border-border hover:border-main/40 hover:bg-secondary/60'
                   }`}>
                   <div className='flex shrink-0 items-center -space-x-1'>
                     {[p.colors.bg, p.colors.headingDecor, p.colors.strong, p.colors.tableAccent].map((c, idx) => (
@@ -98,8 +98,8 @@ export function PaletteMenu({
             })}
 
             <div
-              className={`rounded-md border transition-colors ${
-                paletteId === 'custom' ? 'border-foreground bg-secondary' : 'border-border'
+              className={`rounded-lg border transition-colors ${
+                paletteId === 'custom' ? 'border-main bg-accent/60' : 'border-border'
               }`}>
               <div className='flex items-center justify-between px-3 py-2'>
                 <button

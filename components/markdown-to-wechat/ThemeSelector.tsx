@@ -79,7 +79,7 @@ export function ThemeSelector({
         </button>
 
         {openMenu === 'theme' && (
-          <div className='absolute left-0 top-full z-50 mt-2 w-96 max-w-[90vw] rounded-xl border border-border bg-popover p-3 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150'>
+          <div className='absolute left-0 top-full z-50 mt-2 w-96 max-w-[90vw] rounded-lg border border-border bg-popover p-3 shadow-sm animate-in fade-in-0 zoom-in-95 duration-150'>
             <div className='mb-2.5 flex items-center justify-between px-1 font-mono text-[11px] tracking-wider text-muted-foreground'>
               <span>BASIC LAYOUTS · 基础排版</span>
               <span>{WECHAT_THEMES.length} THEMES</span>
@@ -122,7 +122,7 @@ export function ThemeSelector({
         </button>
 
         {openMenu === 'motion' && (
-          <div className='absolute left-0 top-full z-50 mt-2 w-64 rounded-xl border border-border bg-popover p-2.5 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150'>
+          <div className='absolute left-0 top-full z-50 mt-2 w-64 rounded-lg border border-border bg-popover p-2.5 shadow-sm animate-in fade-in-0 zoom-in-95 duration-150'>
             <div className='mb-2 flex items-center justify-between px-1 font-mono text-[11px] tracking-wider text-muted-foreground'>
               <span>MOTION PRESETS · 动效</span>
               <span>{MOTION_PRESETS.length} PRESETS</span>
@@ -177,7 +177,7 @@ export function ThemeSelector({
         </button>
 
         {openMenu === 'fontSize' && (
-          <div className='absolute right-0 top-full z-50 mt-2 w-28 rounded-xl border border-border bg-popover p-1.5 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150'>
+          <div className='absolute right-0 top-full z-50 mt-2 w-28 rounded-lg border border-border bg-popover p-1.5 shadow-sm animate-in fade-in-0 zoom-in-95 duration-150'>
             <div className='space-y-1'>
               {FONT_SIZES.map((size) => {
                 const isSelected = size === fontSize
