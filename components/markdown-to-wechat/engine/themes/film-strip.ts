@@ -82,7 +82,6 @@ export const filmStripTheme: LayoutTheme = {
     renderToc(headings: string[], ctx: RenderContext): string {
       const { colors, theme, headingNumbering } = ctx
       const rows = headings
-        .slice(0, 6)
         .map((text, idx) => {
           const num = String(idx + 1).padStart(2, '0')
           const prefix =

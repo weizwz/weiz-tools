@@ -69,7 +69,7 @@ export function ArticleMetaPopover({ meta, onChange }: ArticleMetaPopoverProps) 
             <span className='font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase'>ARTICLE META · 文章附加信息</span>
             <button
               type='button'
-              onClick={() => onChange({ ...DEFAULT_ARTICLE_META })}
+              onClick={() => onChange({ ...DEFAULT_ARTICLE_META, date: new Date().toISOString().slice(0, 7) })}
               className='inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer'
               title='恢复默认信息'>
               <RotateCcw className='h-3 w-3' />
@@ -114,6 +114,11 @@ export function ArticleMetaPopover({ meta, onChange }: ArticleMetaPopoverProps) 
                   </button>
                 )}
               </div>
+              {meta.avatar.startsWith('data:') && (
+                <p className='text-[11px] leading-snug text-amber-600 dark:text-amber-400'>
+                  本地图片仅用于预览与导出 HTML；复制到公众号需使用公网 https:// 链接，否则微信无法加载
+                </p>
+              )}
             </div>
 
             <div className='grid grid-cols-2 gap-2'>

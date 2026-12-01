@@ -74,7 +74,6 @@ export const inkScrollTheme: LayoutTheme = {
     renderToc(headings: string[], ctx: RenderContext): string {
       const { colors, theme, headingNumbering } = ctx
       const items = headings
-        .slice(0, 6)
         .map((text, idx) => {
           const num = String(idx + 1).padStart(2, '0')
           const prefix =

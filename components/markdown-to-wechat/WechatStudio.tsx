@@ -59,7 +59,18 @@ export function WechatStudio() {
           ...parsed,
           themeId: validThemeId as ThemeId,
           headingNumbering: parsed.headingNumbering || DEFAULT_DRAFT.headingNumbering,
-          meta: mergedMeta
+          meta: {
+            ...mergedMeta,
+            date: parsed.meta?.date ?? new Date().toISOString().slice(0, 7)
+          }
+        }))
+      } else {
+        setDraft((prev) => ({
+          ...prev,
+          meta: {
+            ...prev.meta,
+            date: new Date().toISOString().slice(0, 7)
+          }
         }))
       }
     } catch {

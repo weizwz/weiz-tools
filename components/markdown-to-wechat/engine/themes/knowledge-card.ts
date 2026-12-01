@@ -68,25 +68,26 @@ export const knowledgeCardTheme: LayoutTheme = {
     renderToc(headings: string[], ctx: RenderContext): string {
       const { colors, headingNumbering } = ctx
       const cards = headings
-        .slice(0, 6)
         .map((text, idx) => {
           const num = String(idx + 1).padStart(2, '0')
           const indicator =
             headingNumbering === 'numeric'
               ? `CARD ${num}`
               : `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${idx === 0 ? '#fff' : colors.headingDecor};vertical-align:middle;margin-right:4px;"></span>SECTION`
+          const titleColor = idx === 0 ? '#fff' : colors.heading
+          const titleHtml = `<p style="font-size:12.5px;font-weight:700;color:${titleColor};margin:0;line-height:1.4;max-height:52.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-word;overflow-wrap:anywhere;">${escapeHtml(text)}</p>`
           if (idx === 0) {
             return `
               <section style="display:inline-block;white-space:normal;vertical-align:top;width:116px;background:${colors.headingDecor};border-radius:10px;padding:12px;margin-right:8px;">
                 <p style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.8);letter-spacing:1px;margin:0 0 5px;">${indicator}</p>
-                <p style="font-size:12.5px;font-weight:700;color:#fff;margin:0;line-height:1.4;">${escapeHtml(text)}</p>
+                ${titleHtml}
               </section>
             `
           }
           return `
             <section style="display:inline-block;white-space:normal;vertical-align:top;width:116px;background:${colors.bg};border:1px solid ${hexToRgba(colors.headingDecor, 0.2)};border-radius:10px;padding:12px;margin-right:8px;">
               <p style="font-size:9px;font-weight:700;color:${ctx.theme.textMuted};letter-spacing:1px;margin:0 0 5px;">${indicator}</p>
-              <p style="font-size:12.5px;font-weight:700;color:${colors.heading};margin:0;line-height:1.4;">${escapeHtml(text)}</p>
+              ${titleHtml}
             </section>
           `
         })

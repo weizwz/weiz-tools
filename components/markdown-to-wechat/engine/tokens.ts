@@ -3,7 +3,7 @@ import { ArticleMeta, ColorPalette, CustomColors, LayoutTheme, PaletteColorKey, 
 export const DEFAULT_ARTICLE_META: ArticleMeta = {
   avatar: '',
   author: '唯知AI',
-  date: new Date().toISOString().slice(0, 7),
+  date: '',
   category: 'KEEP SHARE • 资源',
   tags: ' 实战经验,Skill',
   ending: `我是 唯知AI，持续分享一线实践与长期观察

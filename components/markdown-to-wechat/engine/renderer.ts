@@ -3,11 +3,7 @@ import hljs from 'highlight.js'
 import { getMotionById } from './motions'
 import { getThemeById } from './themes'
 import { baseSlots } from './themes/base'
-import {
-  escapeHtml,
-  hexToRgba,
-  resolvePaletteColors
-} from './tokens'
+import { escapeHtml, hexToRgba, resolvePaletteColors } from './tokens'
 import { ComplianceIssue, PaletteColors, RenderContext, RenderOptions, RenderResult } from './types'
 
 function buildHljsInlineColors(colors: PaletteColors): Record<string, string> {
@@ -81,9 +77,8 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
           codeBorder: colors.divider
         }
       : rawTheme
-  const now = new Date()
   const { meta } = options
-  const dateStr = meta.date.trim() || `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}`
+  const dateStr = meta.date.trim()
 
   const ctx: RenderContext = {
     theme,
@@ -102,6 +97,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
   const h2Headings: string[] = []
   let firstH1: string | null = null
   let externalLinkCount = 0
+  let localImageCount = 0
   let h2Index = 0
   let h3Index = 0
 
@@ -124,6 +120,14 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
 
   if (/<script[\s>]/i.test(markdown) || /<iframe[\s>]/i.test(markdown)) {
     issues.push({ level: 'warning', message: '检测到 script/iframe 标签，微信编辑器将自动过滤' })
+  }
+
+  const avatarSrc = meta.avatar.trim()
+  if (avatarSrc && /^(data:|blob:)/i.test(avatarSrc)) {
+    issues.push({
+      level: 'warning',
+      message: '头像使用了本地/Base64 图片，粘贴到公众号时微信无法抓取，请改用公网 https:// 图片链接'
+    })
   }
 
   const renderer = new Renderer()
@@ -177,16 +181,13 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
 
   renderer.code = ({ text, lang }: Tokens.Code) => {
     const language = lang && hljs.getLanguage(lang) ? lang : ''
-    const highlighted = language
-      ? hljs.highlight(text, { language }).value
-      : hljs.highlightAuto(text).value
+    const highlighted = language ? hljs.highlight(text, { language }).value : hljs.highlightAuto(text).value
     const inlined = inlineHighlightHtml(highlighted, colors)
 
     const lines = inlined
       .split('\n')
       .map((line) => {
-        const safeLine =
-          line.replace(/^ +/g, (spaces) => '　'.repeat(Math.ceil(spaces.length / 2))) || '&nbsp;'
+        const safeLine = line.replace(/^ +/g, (spaces) => '　'.repeat(Math.ceil(spaces.length / 2))) || '&nbsp;'
         return `<p style="margin:0;font-family:'SF Mono',Consolas,Monaco,monospace;font-size:12.5px;line-height:1.6;color:${colors.heading};word-break:break-all;">${safeLine}</p>`
       })
       .join('')
@@ -211,12 +212,11 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
   }
 
   renderer.list = function (token: Tokens.List) {
+    const start = typeof token.start === 'number' ? token.start : 1
     const items = token.items
       .map((item, idx) => {
-        const body = this.parser
-          .parse(item.tokens)
-          .replace(/^<p[^>]*>([\s\S]*?)<\/p>\s*$/i, '$1')
-        const marker = token.ordered ? `${idx + 1}.` : '•'
+        const body = this.parser.parse(item.tokens).replace(/^<p[^>]*>([\s\S]*?)<\/p>\s*$/i, '$1')
+        const marker = token.ordered ? `${start + idx}.` : '•'
         return `
           <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.75;color:${theme.text};font-size:${baseFont}px;">
             <span style="flex-shrink:0;min-width:18px;font-weight:700;color:${colors.listMarker};margin-right:4px;">${marker}</span>
@@ -267,11 +267,23 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     return `<a href="${escapeHtml(href)}" style="color:${colors.headingDecor};text-decoration:underline;word-break:break-all;">${text}</a>`
   }
 
-  renderer.image = ({ href, text }: Tokens.Image) => slots.renderImage(href, text || '', ctx)
+  renderer.image = ({ href, text }: Tokens.Image) => {
+    if (/^(data:|blob:)/i.test(href.trim())) {
+      localImageCount++
+    }
+    return slots.renderImage(href, text || '', ctx)
+  }
 
   renderer.hr = () => slots.renderDivider(ctx)
 
   const bodyHtml = marked.parser(filteredTokens, { renderer })
+
+  if (localImageCount > 0) {
+    issues.push({
+      level: 'warning',
+      message: `正文包含 ${localImageCount} 张本地/Base64 图片，粘贴到公众号时微信无法抓取，请改用公网 https:// 图片链接`
+    })
+  }
 
   if (externalLinkCount > 0) {
     issues.push({
@@ -280,20 +292,14 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     })
   }
 
-  const bannerHtml =
-    firstH1 && theme.slots.renderBanner
-      ? theme.slots.renderBanner(firstH1, ctx)
-      : ''
-  const tocHtml =
-    h2Headings.length >= 2 && theme.slots.renderToc
-      ? theme.slots.renderToc(h2Headings, ctx)
-      : ''
+  const bannerHtml = firstH1 && theme.slots.renderBanner ? theme.slots.renderBanner(firstH1, ctx) : ''
+  const tocHtml = h2Headings.length >= 2 && theme.slots.renderToc ? theme.slots.renderToc(h2Headings, ctx) : ''
 
   const endingHtml = slots.renderEnding(ctx)
   const tailHtml = slots.renderTail(ctx)
 
   const fullHtml = `
-    <section id="wechat-article-root" style="padding:20px 18px;background-color:${colors.bg};font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;word-wrap:break-word;max-width:100%;overflow:hidden;box-sizing:border-box;">
+    <section id="wechat-article-root" style="padding:20px 12px;background-color:${colors.bg};font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;word-wrap:break-word;max-width:100%;overflow:hidden;box-sizing:border-box;">
       ${bannerHtml}
       ${tocHtml}
       ${bodyHtml}
