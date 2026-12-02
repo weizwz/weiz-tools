@@ -1,4 +1,4 @@
-import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba, resolveTagList } from '../tokens'
+import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
 export const editorialJournalTheme: LayoutTheme = {
@@ -8,21 +8,21 @@ export const editorialJournalTheme: LayoutTheme = {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#FFFFFF',
-      heading: '#171717',
-      strong: '#BE123C',
-      headingDecor: '#BE123C',
-      divider: '#FECDD3',
-      listMarker: '#BE123C',
-      tableAccent: '#FFF1F2',
-      inlineCodeText: '#9F1239',
-      inlineCodeBg: '#FFF1F2',
-      blockquoteAccent: '#BE123C'
+      bg: '#F7E9E9',
+      heading: '#501313',
+      strong: '#8B2A2A',
+      headingDecor: '#8B2A2A',
+      divider: '#E2A9A9',
+      listMarker: '#8B2A2A',
+      tableAccent: '#F2DADA',
+      inlineCodeText: '#501313',
+      inlineCodeBg: '#E2A9A9',
+      blockquoteAccent: '#BE6363'
     }
   },
-  text: '#333333',
-  textMuted: '#737373',
-  borderColor: '#E5E5E5',
+  text: '#501313',
+  textMuted: '#8B2A2A',
+  borderColor: '#E2A9A9',
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, theme, dateStr, meta } = ctx
@@ -134,6 +134,33 @@ export const editorialJournalTheme: LayoutTheme = {
           <section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>
           ${content}
         </blockquote>
+      `
+    },
+
+    renderEnding(ctx: RenderContext): string {
+      const { meta, colors, theme, author, dateStr, motion, animated } = ctx
+      const ending = meta.ending.trim()
+      if (!ending) return ''
+      const authorName = author.trim() || DEFAULT_ARTICLE_META.author
+      const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
+      const avatarHtml = avatar
+        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorName)}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid ${hexToRgba(colors.headingDecor, 0.35)};flex-shrink:0;" />`
+        : ''
+      const endingDecor = motion.renderEndingDecor(colors, animated)
+      const bodyHtml = formatEndingHtml(ending, authorName, colors.strong)
+
+      return `
+        <section style="margin:30px 0 8px 0;padding:16px 14px;background:${colors.tableAccent};border-top:2px solid ${colors.heading};border-bottom:1px solid ${colors.divider};">
+          <section style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <span style="font-size:10px;font-weight:800;letter-spacing:2.2px;color:${colors.headingDecor};font-family:Georgia,serif;">EDITOR'S NOTE · 编者按</span>
+            <section style="flex-shrink:0;">${endingDecor}</section>
+          </section>
+          <p style="margin:0 0 12px 0;font-size:13.5px;line-height:1.85;color:${theme.text};font-family:'Songti SC','Noto Serif SC',Georgia,serif;">${bodyHtml}</p>
+          <section style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:8px;border-top:1px dotted ${colors.divider};">
+            ${avatarHtml}
+            <span style="font-size:12px;font-weight:700;color:${colors.heading};font-family:Georgia,serif;">BY ${escapeHtml(authorName)}${dateStr ? ` · ${escapeHtml(dateStr)}` : ''}</span>
+          </section>
+        </section>
       `
     }
   }

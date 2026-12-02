@@ -2,25 +2,25 @@ import { LayoutTheme, ThemeId } from '../types'
 import { bookNotesTheme } from './book-notes'
 import { editorialJournalTheme } from './editorial-journal'
 import { filmStripTheme } from './film-strip'
-import { gameClearTheme } from './game-clear'
+import { cyberpunkTheme } from './cyberpunk'
 import { hackerTerminalTheme } from './hacker-terminal'
-import { inkScrollTheme } from './ink-scroll'
+import { inkLandscapeTheme } from './ink-landscape'
 import { knowledgeCardTheme } from './knowledge-card'
 import { socialFeedTheme } from './social-feed'
-import { techBriefTheme } from './tech-brief'
+import { swimmingPoolTheme } from './swimming-pool'
 import { travelPostcardTheme } from './travel-postcard'
 
 export const WECHAT_THEMES: LayoutTheme[] = [
   knowledgeCardTheme,
   bookNotesTheme,
-  techBriefTheme,
+  swimmingPoolTheme,
   socialFeedTheme,
   editorialJournalTheme,
   travelPostcardTheme,
   hackerTerminalTheme,
-  inkScrollTheme,
+  inkLandscapeTheme,
   filmStripTheme,
-  gameClearTheme
+  cyberpunkTheme
 ]
 
 const THEME_REGISTRY = new Map<ThemeId, LayoutTheme>(

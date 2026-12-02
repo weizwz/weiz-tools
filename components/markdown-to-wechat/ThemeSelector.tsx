@@ -73,7 +73,10 @@ export function ThemeSelector({
           onClick={() => toggleMenu('theme')}
           className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
           <span className='text-muted-foreground'>排版</span>
-          <span className='inline-block h-2.5 w-2.5 rounded-full' style={{ backgroundColor: activeTheme.defaultPalette.colors.headingDecor }} />
+          <span className='flex items-center -space-x-1'>
+            <span className='inline-block h-2.5 w-2.5 rounded-full border border-border' style={{ backgroundColor: activeTheme.defaultPalette.colors.bg }} />
+            <span className='inline-block h-2.5 w-2.5 rounded-full border border-border' style={{ backgroundColor: activeTheme.defaultPalette.colors.headingDecor }} />
+          </span>
           <span className='font-medium text-foreground'>{activeTheme.name}</span>
           <ChevronDown className='h-3 w-3 text-muted-foreground' />
         </button>
@@ -100,7 +103,10 @@ export function ThemeSelector({
                         ? 'border-main bg-accent/60'
                         : 'border-border hover:border-main/40 hover:bg-secondary/60'
                     }`}>
-                    <span className='h-2.5 w-2.5 shrink-0 rounded-full' style={{ backgroundColor: theme.defaultPalette.colors.headingDecor }} />
+                    <span className='flex shrink-0 items-center -space-x-1'>
+                      <span className='h-3 w-3 rounded-full border border-border' style={{ backgroundColor: theme.defaultPalette.colors.bg }} />
+                      <span className='h-3 w-3 rounded-full border border-border' style={{ backgroundColor: theme.defaultPalette.colors.headingDecor }} />
+                    </span>
                     <span className='min-w-0 truncate text-xs font-semibold text-foreground'>{theme.name}</span>
                   </button>
                 )

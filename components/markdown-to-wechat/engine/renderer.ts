@@ -314,6 +314,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
 
   return {
     html: fullHtml,
+    bgColor: colors.bg,
     issues,
     wordCount,
     readingMinutes

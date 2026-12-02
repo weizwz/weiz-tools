@@ -1,5 +1,5 @@
 import { isPlaceholderImageSrc } from '../motions/helpers'
-import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba, resolveTagList } from '../tokens'
+import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
 function renderSprocketRow(bgColor: string, holeColor: string): string {
@@ -19,22 +19,22 @@ export const filmStripTheme: LayoutTheme = {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#F4F4F5',
+      bg: '#F4F2ED',
       heading: '#18181B',
-      strong: '#3F3F46',
-      headingDecor: '#52525B',
-      divider: '#D4D4D8',
-      listMarker: '#52525B',
-      tableAccent: '#E4E4E7',
-      inlineCodeText: '#27272A',
-      inlineCodeBg: '#E4E4E7',
-      blockquoteAccent: '#52525B'
+      strong: '#B45309',
+      headingDecor: '#D97706',
+      divider: '#D6D3CD',
+      listMarker: '#D97706',
+      tableAccent: '#E7E4DC',
+      inlineCodeText: '#92400E',
+      inlineCodeBg: '#EAE6DC',
+      blockquoteAccent: '#D97706'
     }
   },
   text: '#27272A',
   textMuted: '#71717A',
-  borderColor: '#D4D4D8',
-  codeBorder: '#A1A1AA',
+  borderColor: '#D6D3CD',
+  codeBorder: '#A8A29E',
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, dateStr, meta } = ctx
@@ -160,6 +160,36 @@ export const filmStripTheme: LayoutTheme = {
           </section>
           ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};font-family:Menlo,Monaco,Consolas,monospace;">[ ${escapeHtml(text)} ]</figcaption>` : ''}
         </figure>
+      `
+    },
+
+    renderEnding(ctx: RenderContext): string {
+      const { meta, colors, theme, author, dateStr, motion, animated } = ctx
+      const ending = meta.ending.trim()
+      if (!ending) return ''
+      const authorName = author.trim() || DEFAULT_ARTICLE_META.author
+      const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
+      const avatarHtml = avatar
+        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorName)}" style="width:34px;height:34px;border-radius:3px;object-fit:cover;border:1px solid ${hexToRgba(colors.headingDecor, 0.5)};flex-shrink:0;" />`
+        : ''
+      const endingDecor = motion.renderEndingDecor(colors, animated)
+      const bodyHtml = formatEndingHtml(ending, authorName, colors.strong)
+
+      return `
+        <section style="margin:28px 0 8px 0;background:${colors.bg};border:1.5px solid ${colors.heading};border-radius:4px;overflow:hidden;">
+          ${renderSprocketRow(colors.heading, colors.bg)}
+          <section style="padding:14px 16px;">
+            <section style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid ${theme.borderColor};">
+              <span style="font-size:10px;font-weight:800;letter-spacing:1.8px;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;">END CREDITS · 演职员表</span>
+              <section style="flex-shrink:0;">${endingDecor}</section>
+            </section>
+            <p style="margin:0 0 10px 0;font-size:13px;line-height:1.78;color:${theme.text};">${bodyHtml}</p>
+            <section style="display:flex;align-items:center;gap:8px;">
+              ${avatarHtml}
+              <span style="font-size:11.5px;font-weight:700;color:${colors.heading};font-family:Menlo,Monaco,Consolas,monospace;">WRITTEN BY ${escapeHtml(authorName)}${dateStr ? ` · ${escapeHtml(dateStr)}` : ''}</span>
+            </section>
+          </section>
+        </section>
       `
     }
   }

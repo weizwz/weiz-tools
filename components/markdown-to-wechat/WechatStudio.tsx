@@ -51,8 +51,16 @@ export function WechatStudio() {
           ...(parsed.meta || {}),
           ...(parsed.author && !parsed.meta?.author ? { author: parsed.author } : {})
         }
-        const validThemeId = WECHAT_THEMES.some((t) => t.id === parsed.themeId)
-          ? parsed.themeId
+        const migratedThemeId =
+          (parsed.themeId as string) === 'game-clear'
+            ? 'cyberpunk'
+            : (parsed.themeId as string) === 'tech-brief'
+              ? 'swimming-pool'
+              : (parsed.themeId as string) === 'ink-scroll'
+                ? 'ink-landscape'
+                : parsed.themeId
+        const validThemeId = WECHAT_THEMES.some((t) => t.id === migratedThemeId)
+          ? migratedThemeId
           : DEFAULT_DRAFT.themeId
         setDraft((prev) => ({
           ...prev,
@@ -146,6 +154,7 @@ export function WechatStudio() {
 
       <PreviewPanel
         html={rendered.html}
+        bgColor={rendered.bgColor}
         issues={rendered.issues}
         previewWidth={draft.previewWidth}
         onPreviewWidthChange={(previewWidth) => setDraft((prev) => ({ ...prev, previewWidth }))}

@@ -1,4 +1,4 @@
-import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba, resolveTagList } from '../tokens'
+import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
 export const knowledgeCardTheme: LayoutTheme = {
@@ -149,6 +149,30 @@ export const knowledgeCardTheme: LayoutTheme = {
         <section style="margin:14px 0;padding:12px 16px;background:${bg};border:1px solid ${hexToRgba(colors.blockquoteAccent, 0.2)};border-left:4px solid ${colors.blockquoteAccent};border-radius:8px;color:${theme.text};font-size:${Math.max(13, fontSize - 1)}px;line-height:1.65;">
           <section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>
           ${content}
+        </section>
+      `
+    },
+
+    renderEnding(ctx: RenderContext): string {
+      const { meta, colors, theme, author, dateStr, motion, animated } = ctx
+      const ending = meta.ending.trim()
+      if (!ending) return ''
+      const authorName = author.trim() || DEFAULT_ARTICLE_META.author
+      const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
+      const avatarHtml = avatar
+        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorName)}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid ${hexToRgba(colors.headingDecor, 0.35)};flex-shrink:0;" />`
+        : ''
+      const endingDecor = motion.renderEndingDecor(colors, animated)
+      const bodyHtml = formatEndingHtml(ending, authorName, colors.headingDecor)
+
+      return `
+        <section style="margin:28px 0 8px 0;padding:16px 18px;background:${colors.tableAccent};border:1px solid ${hexToRgba(colors.headingDecor, 0.22)};border-top:3px solid ${colors.headingDecor};border-radius:12px;">
+          <section style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <span style="font-size:10px;font-weight:800;letter-spacing:1.8px;color:${colors.headingDecor};text-transform:uppercase;">ABOUT · 作者</span>
+            <section style="flex-shrink:0;">${endingDecor}</section>
+          </section>
+          ${avatarHtml ? `<section style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">${avatarHtml}<section><p style="margin:0;font-size:13px;font-weight:800;color:${colors.heading};">${escapeHtml(authorName)}</p><p style="margin:2px 0 0;font-size:11px;color:${theme.textMuted};">${escapeHtml(dateStr)}</p></section></section>` : ''}
+          <p style="margin:0;font-size:13.5px;line-height:1.8;color:${theme.text};">${bodyHtml}</p>
         </section>
       `
     }

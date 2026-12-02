@@ -1,5 +1,5 @@
 import { isPlaceholderImageSrc } from '../motions/helpers'
-import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba, resolveTagList } from '../tokens'
+import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
 export const hackerTerminalTheme: LayoutTheme = {
@@ -9,22 +9,22 @@ export const hackerTerminalTheme: LayoutTheme = {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#09090B',
-      heading: '#FAFAFA',
-      strong: '#FFFFFF',
-      headingDecor: '#E4E4E7',
-      divider: '#27272A',
-      listMarker: '#A1A1AA',
-      tableAccent: '#18181B',
-      inlineCodeText: '#FAFAFA',
-      inlineCodeBg: '#18181B',
-      blockquoteAccent: '#E4E4E7'
+      bg: '#262A33',
+      heading: '#F3F4F6',
+      strong: '#F2A879',
+      headingDecor: '#8BD49C',
+      divider: '#3E4452',
+      listMarker: '#9BA8EC',
+      tableAccent: '#2E333E',
+      inlineCodeText: '#78DCE8',
+      inlineCodeBg: '#303540',
+      blockquoteAccent: '#F27983'
     }
   },
-  text: '#D4D4D8',
-  textMuted: '#71717A',
-  borderColor: '#27272A',
-  codeBorder: '#3F3F46',
+  text: '#D8DEE9',
+  textMuted: '#8B94A5',
+  borderColor: '#3E4452',
+  codeBorder: '#4B5263',
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, theme, dateStr, meta } = ctx
@@ -55,9 +55,9 @@ export const hackerTerminalTheme: LayoutTheme = {
         <section style="margin:0 0 24px 0;background:${colors.bg};border:1px solid ${hexToRgba(colors.headingDecor, 0.35)};border-radius:8px;overflow:hidden;max-width:100%;box-sizing:border-box;">
           <section style="background:${colors.tableAccent};padding:8px 14px;border-bottom:1px solid ${colors.divider};display:flex;align-items:center;justify-content:space-between;">
             <section style="display:flex;align-items:center;gap:6px;">
-              <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${hexToRgba(colors.headingDecor, 0.35)};"></span>
-              <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${hexToRgba(colors.headingDecor, 0.6)};"></span>
-              <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${colors.headingDecor};"></span>
+              <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#F27983;"></span>
+              <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#E5D488;"></span>
+              <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#8BD49C;"></span>
             </section>
             <span style="font-size:10px;color:${theme.textMuted};font-family:Menlo,Monaco,Consolas,monospace;">zsh — 80x24</span>
           </section>
@@ -152,6 +152,38 @@ export const hackerTerminalTheme: LayoutTheme = {
           </section>
           ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};font-family:Menlo,Monaco,Consolas,monospace;">// ${escapeHtml(text)}</figcaption>` : ''}
         </figure>
+      `
+    },
+
+    renderEnding(ctx: RenderContext): string {
+      const { meta, colors, theme, author, dateStr, motion, animated } = ctx
+      const ending = meta.ending.trim()
+      if (!ending) return ''
+      const authorName = author.trim() || DEFAULT_ARTICLE_META.author
+      const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
+      const avatarHtml = avatar
+        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorName)}" style="width:34px;height:34px;border-radius:4px;object-fit:cover;border:1px solid ${hexToRgba(colors.headingDecor, 0.55)};flex-shrink:0;" />`
+        : ''
+      const endingDecor = motion.renderEndingDecor(colors, animated)
+      const bodyHtml = formatEndingHtml(ending, authorName, colors.strong)
+
+      return `
+        <section style="margin:28px 0 8px 0;background:${colors.tableAccent};border:1px solid ${colors.divider};border-radius:8px;overflow:hidden;">
+          <section style="padding:7px 14px;border-bottom:1px solid ${colors.divider};display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:10.5px;font-weight:700;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;">$ whoami --author</span>
+            <section style="flex-shrink:0;">${endingDecor}</section>
+          </section>
+          <section style="padding:14px 16px;">
+            <section style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              ${avatarHtml}
+              <section style="min-width:0;flex:1;">
+                <p style="margin:0;font-size:13px;font-weight:700;color:${colors.heading};font-family:Menlo,Monaco,Consolas,monospace;">&gt; ${escapeHtml(authorName)}</p>
+                ${dateStr ? `<p style="margin:2px 0 0;font-size:11px;color:${theme.textMuted};font-family:Menlo,Monaco,Consolas,monospace;">${escapeHtml(dateStr)}</p>` : ''}
+              </section>
+            </section>
+            <p style="margin:0;font-size:13px;line-height:1.75;color:${theme.text};">${bodyHtml}</p>
+          </section>
+        </section>
       `
     }
   }

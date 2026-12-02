@@ -162,6 +162,15 @@ export function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
 }
 
+export function formatEndingHtml(ending: string, authorName: string, highlightColor: string): string {
+  let html = escapeHtml(ending)
+  const escapedAuthor = escapeHtml(authorName)
+  if (escapedAuthor) {
+    html = html.split(escapedAuthor).join(`<strong style="color:${highlightColor};font-weight:700;">${escapedAuthor}</strong>`)
+  }
+  return html.replace(/\r?\n/g, '<br />')
+}
+
 export function resolveTagList(tags: string, limit = 3): string[] {
   const parse = (raw: string) =>
     raw

@@ -1,35 +1,35 @@
 import { isPlaceholderImageSrc } from '../motions/helpers'
-import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba, resolveTagList } from '../tokens'
+import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
-export const inkScrollTheme: LayoutTheme = {
-  id: 'ink-scroll',
-  name: '山水画卷',
+export const inkLandscapeTheme: LayoutTheme = {
+  id: 'ink-landscape',
+  name: '山水墨卷',
   defaultPalette: {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#F7F6F2',
-      heading: '#18181B',
-      strong: '#27272A',
-      headingDecor: '#27272A',
-      divider: '#D4D3CE',
-      listMarker: '#27272A',
-      tableAccent: '#EEEDE7',
-      inlineCodeText: '#18181B',
-      inlineCodeBg: '#E6E4DC',
-      blockquoteAccent: '#27272A'
+      bg: '#f4f1e9',
+      heading: '#1A1A1A',
+      strong: '#8C2C24',
+      headingDecor: '#1A1A1A',
+      divider: '#A8A9A7',
+      listMarker: '#3F5B5B',
+      tableAccent: '#EAE1CA',
+      inlineCodeText: '#3F5B5B',
+      inlineCodeBg: '#E6DEC7',
+      blockquoteAccent: '#3F5B5B'
     }
   },
-  text: '#3F3F46',
-  textMuted: '#787872',
-  borderColor: '#D6D4CC',
-  codeBorder: '#C7C4BA',
+  text: '#1A1A1A',
+  textMuted: '#6E706E',
+  borderColor: '#A8A9A7',
+  codeBorder: '#A8A9A7',
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, theme, dateStr, meta } = ctx
       const authorLabel = author.trim() || DEFAULT_ARTICLE_META.author
-      const category = meta.category.trim() || 'INK SCROLL'
+      const category = meta.category.trim() || 'INK LANDSCAPE'
       const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
       const avatarHtml = avatar
         ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorLabel)}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid ${hexToRgba(colors.headingDecor, 0.35)};flex-shrink:0;" />`
@@ -148,6 +148,34 @@ export const inkScrollTheme: LayoutTheme = {
           </section>
           ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};font-family:'Songti SC','Noto Serif SC',serif;">— ${escapeHtml(text)}</figcaption>` : ''}
         </figure>
+      `
+    },
+
+    renderEnding(ctx: RenderContext): string {
+      const { meta, colors, theme, author, dateStr, motion, animated } = ctx
+      const ending = meta.ending.trim()
+      if (!ending) return ''
+      const authorName = author.trim() || DEFAULT_ARTICLE_META.author
+      const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
+      const sealChar = escapeHtml(authorName.slice(0, 1) || '墨')
+      const avatarHtml = avatar
+        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorName)}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid ${hexToRgba(colors.headingDecor, 0.35)};flex-shrink:0;" />`
+        : `<span style="width:32px;height:32px;border-radius:3px;background:${colors.strong};color:${colors.bg};font-size:14px;font-weight:800;font-family:'Songti SC','Noto Serif SC',serif;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${sealChar}</span>`
+      const endingDecor = motion.renderEndingDecor(colors, animated)
+      const bodyHtml = formatEndingHtml(ending, authorName, colors.strong)
+
+      return `
+        <section style="margin:30px 0 8px 0;padding:16px 18px;background:${colors.tableAccent};border-top:2px solid ${colors.heading};border-bottom:2px solid ${colors.heading};border-left:1px solid ${theme.borderColor};border-right:1px solid ${theme.borderColor};">
+          <section style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid ${theme.borderColor};">
+            <span style="font-size:10px;font-weight:700;letter-spacing:2.8px;color:${colors.headingDecor};font-family:'Songti SC','Noto Serif SC',serif;">墨卷款识 · 题记</span>
+            <section style="flex-shrink:0;">${endingDecor}</section>
+          </section>
+          <p style="margin:0 0 12px 0;font-size:13.5px;line-height:1.85;color:${theme.text};font-family:'Songti SC','Noto Serif SC',serif;">${bodyHtml}</p>
+          <section style="display:flex;align-items:center;justify-content:flex-end;gap:8px;">
+            <span style="font-size:12px;color:${theme.textMuted};font-family:'Songti SC','Noto Serif SC',serif;">${escapeHtml(authorName)}${dateStr ? ` · ${escapeHtml(dateStr)}` : ''}</span>
+            ${avatarHtml}
+          </section>
+        </section>
       `
     }
   }

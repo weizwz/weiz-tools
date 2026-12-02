@@ -1,5 +1,5 @@
 import { isPlaceholderImageSrc } from '../motions/helpers'
-import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba, resolveTagList } from '../tokens'
+import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
 export const travelPostcardTheme: LayoutTheme = {
@@ -9,21 +9,21 @@ export const travelPostcardTheme: LayoutTheme = {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#FDFBF7',
-      heading: '#143326',
-      strong: '#15803D',
-      headingDecor: '#15803D',
-      divider: '#BBF7D0',
-      listMarker: '#15803D',
-      tableAccent: '#F0FDF4',
-      inlineCodeText: '#166534',
-      inlineCodeBg: '#DCFCE7',
-      blockquoteAccent: '#15803D'
+      bg: '#F4EFD9',
+      heading: '#3C4733',
+      strong: '#6F7F5A',
+      headingDecor: '#6F7F5A',
+      divider: '#D8D2A7',
+      listMarker: '#6F7F5A',
+      tableAccent: '#EBE5CC',
+      inlineCodeText: '#3C4733',
+      inlineCodeBg: '#D8D2A7',
+      blockquoteAccent: '#A9B482'
     }
   },
-  text: '#374151',
-  textMuted: '#6B7280',
-  borderColor: '#D1FAE5',
+  text: '#3C4733',
+  textMuted: '#6F7F5A',
+  borderColor: '#D8D2A7',
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, dateStr, meta } = ctx
@@ -43,7 +43,7 @@ export const travelPostcardTheme: LayoutTheme = {
       const airmailStripes = Array.from({ length: 12 })
         .map(
           (_, idx) =>
-            `<span style="flex:1;height:5px;background:${idx % 2 === 0 ? colors.headingDecor : '#DC2626'};opacity:0.85;"></span>`
+            `<span style="flex:1;height:5px;background:${idx % 2 === 0 ? colors.headingDecor : colors.blockquoteAccent};opacity:0.88;"></span>`
         )
         .join('')
 
@@ -153,6 +153,38 @@ export const travelPostcardTheme: LayoutTheme = {
             ${text ? `<p style="margin:10px 0 0;font-size:12px;color:${theme.textMuted};letter-spacing:0.4px;">${escapeHtml(text)}</p>` : ''}
           </section>
         </figure>
+      `
+    },
+
+    renderEnding(ctx: RenderContext): string {
+      const { meta, colors, theme, author, dateStr, motion, animated } = ctx
+      const ending = meta.ending.trim()
+      if (!ending) return ''
+      const authorName = author.trim() || DEFAULT_ARTICLE_META.author
+      const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
+      const avatarHtml = avatar
+        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorName)}" style="width:40px;height:40px;border-radius:4px;object-fit:cover;border:1.5px dashed ${colors.headingDecor};padding:2px;background:#fff;flex-shrink:0;" />`
+        : ''
+      const endingDecor = motion.renderEndingDecor(colors, animated)
+      const bodyHtml = formatEndingHtml(ending, authorName, colors.strong)
+
+      return `
+        <section style="margin:28px 0 8px 0;background:#FFFFFF;border:1.5px dashed ${hexToRgba(colors.headingDecor, 0.5)};border-radius:8px;overflow:hidden;">
+          <section style="padding:10px 16px;background:${colors.tableAccent};border-bottom:1px dashed ${hexToRgba(colors.headingDecor, 0.35)};display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:10px;font-weight:800;letter-spacing:1.8px;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;">POSTMARK · 寄件人</span>
+            <section style="flex-shrink:0;">${endingDecor}</section>
+          </section>
+          <section style="padding:14px 16px;">
+            <section style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              ${avatarHtml}
+              <section style="min-width:0;flex:1;">
+                <p style="margin:0;font-size:13.5px;font-weight:800;color:${colors.heading};">FROM ${escapeHtml(authorName)}</p>
+                ${dateStr ? `<p style="margin:2px 0 0;font-size:11px;color:${colors.strong};font-family:Menlo,Monaco,Consolas,monospace;">STAMP · ${escapeHtml(dateStr)}</p>` : ''}
+              </section>
+            </section>
+            <p style="margin:0;font-size:13px;line-height:1.78;color:${theme.text};">${bodyHtml}</p>
+          </section>
+        </section>
       `
     }
   }

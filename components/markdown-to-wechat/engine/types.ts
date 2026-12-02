@@ -1,14 +1,14 @@
 export type ThemeId =
   | 'knowledge-card'
   | 'book-notes'
-  | 'tech-brief'
+  | 'swimming-pool'
   | 'social-feed'
   | 'editorial-journal'
   | 'travel-postcard'
   | 'hacker-terminal'
-  | 'ink-scroll'
+  | 'ink-landscape'
   | 'film-strip'
-  | 'game-clear'
+  | 'cyberpunk'
 
 export type HeadingNumbering = 'numeric' | 'none'
 
@@ -142,6 +142,7 @@ export interface ComplianceIssue {
 
 export interface RenderResult {
   html: string
+  bgColor: string
   issues: ComplianceIssue[]
   wordCount: number
   readingMinutes: number

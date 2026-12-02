@@ -1,5 +1,5 @@
 import { isPlaceholderImageSrc } from '../motions/helpers'
-import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba, resolveTagList } from '../tokens'
+import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
 export const bookNotesTheme: LayoutTheme = {
@@ -9,22 +9,22 @@ export const bookNotesTheme: LayoutTheme = {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#FBF8F1',
-      heading: '#2C221E',
-      strong: '#B45309',
-      headingDecor: '#B45309',
-      divider: '#D6CFC2',
-      listMarker: '#B45309',
-      tableAccent: '#F3EDE0',
-      inlineCodeText: '#92400E',
-      inlineCodeBg: '#F3EDE0',
-      blockquoteAccent: '#B45309'
+      bg: '#F8F4EC',
+      heading: '#4A3828',
+      strong: '#8B6E54',
+      headingDecor: '#8B6E54',
+      divider: '#D2BFA3',
+      listMarker: '#8B6E54',
+      tableAccent: '#E8DCC8',
+      inlineCodeText: '#6B523C',
+      inlineCodeBg: '#E8DCC8',
+      blockquoteAccent: '#B89B7A'
     }
   },
-  text: '#443B34',
-  textMuted: '#8C8278',
-  borderColor: '#E5DEC9',
-  codeBorder: '#D6CFC2',
+  text: '#544335',
+  textMuted: '#8B6E54',
+  borderColor: '#D2BFA3',
+  codeBorder: '#B89B7A',
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, theme, dateStr, meta } = ctx
@@ -159,6 +159,36 @@ export const bookNotesTheme: LayoutTheme = {
             ${text ? `<p style="margin:8px 0 0;font-size:12px;color:${theme.textMuted};font-family:'Songti SC','Noto Serif SC',serif;">— ${escapeHtml(text)}</p>` : ''}
           </section>
         </figure>
+      `
+    },
+
+    renderEnding(ctx: RenderContext): string {
+      const { meta, colors, theme, author, dateStr, motion, animated } = ctx
+      const ending = meta.ending.trim()
+      if (!ending) return ''
+      const authorName = author.trim() || DEFAULT_ARTICLE_META.author
+      const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
+      const avatarHtml = avatar
+        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorName)}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid ${hexToRgba(colors.headingDecor, 0.4)};flex-shrink:0;" />`
+        : ''
+      const endingDecor = motion.renderEndingDecor(colors, animated)
+      const bodyHtml = formatEndingHtml(ending, authorName, colors.strong)
+
+      return `
+        <section style="margin:28px 0 8px 0;background:${colors.tableAccent};border:1px solid ${theme.borderColor};border-left:4px solid ${colors.headingDecor};border-radius:4px 10px 10px 4px;padding:16px 18px;">
+          <section style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;margin-bottom:10px;border-bottom:1px dashed ${colors.divider};">
+            <span style="font-size:10px;font-weight:800;letter-spacing:2px;color:${colors.headingDecor};font-family:Georgia,serif;">EX LIBRIS · 笔耕手记</span>
+            <section style="flex-shrink:0;">${endingDecor}</section>
+          </section>
+          <section style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            ${avatarHtml}
+            <section style="min-width:0;flex:1;">
+              <p style="margin:0;font-size:13.5px;font-weight:800;color:${colors.heading};font-family:'Songti SC','Noto Serif SC',Georgia,serif;">${escapeHtml(authorName)}</p>
+              ${dateStr ? `<p style="margin:2px 0 0;font-size:11px;color:${theme.textMuted};">${escapeHtml(dateStr)}</p>` : ''}
+            </section>
+          </section>
+          <p style="margin:0;font-size:13px;line-height:1.8;color:${theme.text};">${bodyHtml}</p>
+        </section>
       `
     }
   }

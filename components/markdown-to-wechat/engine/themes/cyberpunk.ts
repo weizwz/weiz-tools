@@ -1,23 +1,23 @@
 import { isPlaceholderImageSrc } from '../motions/helpers'
-import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba, resolveTagList } from '../tokens'
+import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
-export const gameClearTheme: LayoutTheme = {
-  id: 'game-clear',
-  name: '游戏通关',
+export const cyberpunkTheme: LayoutTheme = {
+  id: 'cyberpunk',
+  name: '赛博朋克',
   defaultPalette: {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#0D0B1A',
+      bg: '#0B0914',
       heading: '#F8FAFC',
       strong: '#FF2A85',
       headingDecor: '#00F0FF',
       divider: '#2E2356',
       listMarker: '#00F0FF',
-      tableAccent: '#181330',
+      tableAccent: '#16112B',
       inlineCodeText: '#00F0FF',
-      inlineCodeBg: '#1E173B',
+      inlineCodeBg: '#1D1538',
       blockquoteAccent: '#FF2A85'
     }
   },
@@ -29,7 +29,7 @@ export const gameClearTheme: LayoutTheme = {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, dateStr, meta } = ctx
       const authorLabel = author.trim() || DEFAULT_ARTICLE_META.author
-      const category = meta.category.trim() || 'STAGE CLEAR'
+      const category = meta.category.trim() || 'NIGHT CITY // LOG'
       const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
       const avatarHtml = avatar
         ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorLabel)}" style="width:20px;height:20px;border-radius:4px;object-fit:cover;border:1px solid ${colors.headingDecor};flex-shrink:0;" />`
@@ -43,7 +43,7 @@ export const gameClearTheme: LayoutTheme = {
 
       const titleCore = `
         <section style="text-align:center;">
-          <p style="font-size:10px;font-weight:800;letter-spacing:2.4px;color:${colors.headingDecor};margin:0 0 8px;text-transform:uppercase;font-family:Menlo,Monaco,Consolas,monospace;">★ ${escapeHtml(category)} ★</p>
+          <p style="font-size:10px;font-weight:800;letter-spacing:2.4px;color:${colors.headingDecor};margin:0 0 8px;text-transform:uppercase;font-family:Menlo,Monaco,Consolas,monospace;">◈ ${escapeHtml(category)} ◈</p>
           <p style="font-size:${fontSize + 5}px;font-weight:900;color:${colors.heading};margin:0;line-height:1.4;">
             ${escapeHtml(title)}
           </p>
@@ -54,8 +54,8 @@ export const gameClearTheme: LayoutTheme = {
       return `
         <section style="margin:0 0 24px 0;background:${colors.bg};border:1.5px solid ${colors.headingDecor};border-radius:8px;overflow:hidden;box-shadow:0 0 18px -6px ${hexToRgba(colors.headingDecor, 0.45)};max-width:100%;box-sizing:border-box;">
           <section style="background:${colors.tableAccent};padding:8px 14px;border-bottom:1px solid ${colors.divider};display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-size:10px;font-weight:800;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;letter-spacing:1.2px;">MISSION COMPLETE</span>
-            <span style="font-size:10px;font-weight:800;color:${colors.strong};font-family:Menlo,Monaco,Consolas,monospace;">HP 100%</span>
+            <span style="font-size:10px;font-weight:800;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;letter-spacing:1.2px;">CYBERLINK // 2077</span>
+            <span style="font-size:10px;font-weight:800;color:${colors.strong};font-family:Menlo,Monaco,Consolas,monospace;">SYNC 100%</span>
           </section>
           <section style="padding:14px 14px 10px;">
             ${bannerFrame}
@@ -63,7 +63,7 @@ export const gameClearTheme: LayoutTheme = {
           <section style="background:${colors.tableAccent};border-top:1px solid ${colors.divider};padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <section style="display:flex;align-items:center;gap:7px;">
               ${avatarHtml}
-              <p style="font-size:11.5px;color:${colors.heading};margin:0;font-family:Menlo,Monaco,Consolas,monospace;">P1 ${escapeHtml(authorLabel)} · ${escapeHtml(dateStr)}</p>
+              <p style="font-size:11.5px;color:${colors.heading};margin:0;font-family:Menlo,Monaco,Consolas,monospace;">ID // ${escapeHtml(authorLabel)} · ${escapeHtml(dateStr)}</p>
             </section>
             <section style="display:flex;gap:5px;flex-wrap:wrap;">${badges}</section>
           </section>
@@ -78,8 +78,8 @@ export const gameClearTheme: LayoutTheme = {
           const num = String(idx + 1).padStart(2, '0')
           const prefix =
             headingNumbering === 'numeric'
-              ? `<span style="color:${colors.strong};font-weight:800;margin-right:8px;">[STG ${num}]</span>`
-              : `<span style="color:${colors.headingDecor};font-weight:800;margin-right:8px;">▶</span>`
+              ? `<span style="color:${colors.strong};font-weight:800;margin-right:8px;">[SYS ${num}]</span>`
+              : `<span style="color:${colors.headingDecor};font-weight:800;margin-right:8px;">//</span>`
           return `
             <p style="margin:0 0 6px 0;font-size:12.5px;line-height:1.6;color:${theme.text};font-family:Menlo,Monaco,Consolas,monospace;">
               ${prefix}<span>${escapeHtml(text)}</span>
@@ -93,7 +93,7 @@ export const gameClearTheme: LayoutTheme = {
       return `
         <section style="margin:0 0 24px 0;padding:14px 16px;background:${colors.tableAccent};border:1px solid ${colors.divider};border-left:4px solid ${colors.strong};border-radius:8px;">
           <section style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid ${colors.divider};">
-            <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:1.6px;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;">QUEST LOG · 关卡攻略</p>
+            <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:1.6px;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;">DATASHARD · 神经目录</p>
             ${tocDecor}
           </section>
           ${rows}
@@ -109,8 +109,8 @@ export const gameClearTheme: LayoutTheme = {
       const rail = `<section style="margin-top:2px;">${motion.renderSectionRail(colors, animated, index)}</section>`
       const prefix =
         headingNumbering === 'numeric'
-          ? `<span style="background:${colors.headingDecor};color:${colors.bg};font-family:Menlo,Monaco,Consolas,monospace;font-size:11px;font-weight:900;padding:3px 8px;border-radius:3px;flex-shrink:0;">LV.${num}</span>`
-          : `<span style="font-family:Menlo,Monaco,Consolas,monospace;font-size:14px;font-weight:900;color:${colors.strong};flex-shrink:0;">▶</span>`
+          ? `<span style="background:${colors.headingDecor};color:${colors.bg};font-family:Menlo,Monaco,Consolas,monospace;font-size:11px;font-weight:900;padding:3px 8px;border-radius:3px;flex-shrink:0;">NODE.${num}</span>`
+          : `<span style="font-family:Menlo,Monaco,Consolas,monospace;font-size:14px;font-weight:900;color:${colors.strong};flex-shrink:0;">//</span>`
 
       return `
         <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;">
@@ -146,8 +146,40 @@ export const gameClearTheme: LayoutTheme = {
           <section style="background:${colors.tableAccent};border-radius:6px;padding:6px;border:1px solid ${hexToRgba(colors.headingDecor, 0.45)};">
             <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;border-radius:4px;display:block;margin:0 auto;" />
           </section>
-          ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};font-family:Menlo,Monaco,Consolas,monospace;">[CG] ${escapeHtml(text)}</figcaption>` : ''}
+          ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};font-family:Menlo,Monaco,Consolas,monospace;">[IMG] ${escapeHtml(text)}</figcaption>` : ''}
         </figure>
+      `
+    },
+
+    renderEnding(ctx: RenderContext): string {
+      const { meta, colors, theme, author, dateStr, motion, animated } = ctx
+      const ending = meta.ending.trim()
+      if (!ending) return ''
+      const authorName = author.trim() || DEFAULT_ARTICLE_META.author
+      const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
+      const avatarHtml = avatar
+        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorName)}" style="width:38px;height:38px;border-radius:4px;object-fit:cover;border:1.5px solid ${colors.headingDecor};flex-shrink:0;" />`
+        : ''
+      const endingDecor = motion.renderEndingDecor(colors, animated)
+      const bodyHtml = formatEndingHtml(ending, authorName, colors.strong)
+
+      return `
+        <section style="margin:28px 0 8px 0;background:${colors.tableAccent};border:1px solid ${hexToRgba(colors.headingDecor, 0.5)};border-top:3px solid ${colors.strong};border-radius:8px;overflow:hidden;box-shadow:0 0 14px -6px ${hexToRgba(colors.headingDecor, 0.35)};">
+          <section style="padding:8px 14px;border-bottom:1px solid ${colors.divider};display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:10px;font-weight:800;letter-spacing:1.6px;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;">NETRUNNER // 作者档案</span>
+            <section style="flex-shrink:0;">${endingDecor}</section>
+          </section>
+          <section style="padding:14px 16px;">
+            <section style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              ${avatarHtml}
+              <section style="min-width:0;flex:1;">
+                <p style="margin:0;font-size:13.5px;font-weight:800;color:${colors.heading};font-family:Menlo,Monaco,Consolas,monospace;">${escapeHtml(authorName)}</p>
+                <p style="margin:2px 0 0;font-size:11px;color:${theme.textMuted};font-family:Menlo,Monaco,Consolas,monospace;">${escapeHtml(dateStr || 'ONLINE')}</p>
+              </section>
+            </section>
+            <p style="margin:0;font-size:13px;line-height:1.75;color:${theme.text};">${bodyHtml}</p>
+          </section>
+        </section>
       `
     }
   }
