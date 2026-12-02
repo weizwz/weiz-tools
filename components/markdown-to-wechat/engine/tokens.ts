@@ -30,14 +30,14 @@ export const POPULAR_PALETTES: ColorPalette[] = [
     colors: {
       bg: '#ffffff',
       heading: '#0f172a',
-      strong: '#1d4ed8',
-      headingDecor: '#2563eb',
-      divider: '#bfdbfe',
-      listMarker: '#2563eb',
-      tableAccent: '#eff6ff',
-      inlineCodeText: '#1e40af',
-      inlineCodeBg: '#eff6ff',
-      blockquoteAccent: '#2563eb'
+      strong: '#2563eb',
+      headingDecor: '#3b82f6',
+      divider: '#cbd5e1',
+      listMarker: '#1e40af',
+      tableAccent: '#edf2f9',
+      inlineCodeText: '#1e3a8a',
+      inlineCodeBg: '#edf2f9',
+      blockquoteAccent: '#1d4ed8'
     }
   },
   {
@@ -45,15 +45,15 @@ export const POPULAR_PALETTES: ColorPalette[] = [
     name: '翡翠绿',
     colors: {
       bg: '#ffffff',
-      heading: '#064e3b',
+      heading: '#0d2b20',
       strong: '#059669',
       headingDecor: '#10b981',
-      divider: '#a7f3d0',
-      listMarker: '#059669',
-      tableAccent: '#ecfdf5',
-      inlineCodeText: '#047857',
-      inlineCodeBg: '#ecfdf5',
-      blockquoteAccent: '#059669'
+      divider: '#cbd8d1',
+      listMarker: '#047857',
+      tableAccent: '#ebf5f0',
+      inlineCodeText: '#065f46',
+      inlineCodeBg: '#ebf5f0',
+      blockquoteAccent: '#047857'
     }
   },
   {
@@ -76,16 +76,32 @@ export const POPULAR_PALETTES: ColorPalette[] = [
     id: 'vibrant-orange',
     name: '活力橙',
     colors: {
-      bg: '#fffdf9',
-      heading: '#431407',
-      strong: '#ea580c',
+      bg: '#ffffff',
+      heading: '#3b1c08',
+      strong: '#d4540a',
       headingDecor: '#f97316',
-      divider: '#fed7aa',
-      listMarker: '#ea580c',
-      tableAccent: '#fff7ed',
-      inlineCodeText: '#c2410c',
-      inlineCodeBg: '#ffedd5',
-      blockquoteAccent: '#ea580c'
+      divider: '#e2d5c8',
+      listMarker: '#c2410c',
+      tableAccent: '#f8efe7',
+      inlineCodeText: '#9a3412',
+      inlineCodeBg: '#f8efe7',
+      blockquoteAccent: '#c2410c'
+    }
+  },
+  {
+    id: 'sakura-pink',
+    name: '樱花粉',
+    colors: {
+      bg: '#ffffff',
+      heading: '#421324',
+      strong: '#E15A81',
+      headingDecor: '#E15A81',
+      divider: '#e3ccd4',
+      listMarker: '#B93A60',
+      tableAccent: '#f8ecf0',
+      inlineCodeText: '#9d2c4e',
+      inlineCodeBg: '#f8ecf0',
+      blockquoteAccent: '#B93A60'
     }
   },
   {
@@ -93,15 +109,15 @@ export const POPULAR_PALETTES: ColorPalette[] = [
     name: '薰衣紫',
     colors: {
       bg: '#ffffff',
-      heading: '#2e1065',
-      strong: '#7c3aed',
-      headingDecor: '#8b5cf6',
-      divider: '#ddd6fe',
-      listMarker: '#7c3aed',
-      tableAccent: '#f5f3ff',
-      inlineCodeText: '#6d28d9',
-      inlineCodeBg: '#f5f3ff',
-      blockquoteAccent: '#7c3aed'
+      heading: '#2a143d',
+      strong: '#8b4bc4',
+      headingDecor: '#9C5FC9',
+      divider: '#d8cfe3',
+      listMarker: '#7339A3',
+      tableAccent: '#f2ecf6',
+      inlineCodeText: '#5b2b82',
+      inlineCodeBg: '#f2ecf6',
+      blockquoteAccent: '#7339A3'
     }
   }
 ]
