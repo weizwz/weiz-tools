@@ -197,7 +197,7 @@ export default function Home() {
         </section>
 
         {/* Sticky Filter & Status Ribbon Rail */}
-        <section id='all-tools' className='w-full border-b border-border sticky top-14 z-20 bg-background/95 backdrop-blur-sm'>
+        <section id='all-tools' className='w-full border-b border-border sticky top-14 z-20 bg-background'>
           <div className='flex items-center justify-between gap-4 py-2.5'>
             <div className='flex items-center gap-1 overflow-x-auto no-scrollbar'>
               {categories.map((category) => {
@@ -208,7 +208,7 @@ export default function Home() {
                     key={category}
                     type='button'
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-md text-[13px] font-medium flex items-center gap-1.5 whitespace-nowrap select-none cursor-pointer ${
                       isActive ? 'bg-main text-white' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
                     }`}>
                     <span>{category === '首页' ? '全部工具' : category}</span>
@@ -231,7 +231,7 @@ export default function Home() {
         </section>
 
         {/* Interactive Tool Matrix Grid */}
-        <section className='py-8 flex-1 animate-in fade-in-0 duration-300'>
+        <section className='py-8 flex-1 min-h-[calc(100vh-14rem)] [overflow-anchor:none]'>
           {filteredTools.length > 0 ? (
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
               {filteredTools.map((tool) => {
