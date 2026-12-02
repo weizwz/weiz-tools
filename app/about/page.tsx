@@ -2,6 +2,7 @@
 
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
+import { PageContainer } from '@/components/PageContainer'
 import { Badge } from '@/components/ui/badge'
 import { useI18n } from '@/lib/i18n'
 import { Zap, Palette, ShieldCheck, Smartphone, Target, Layers, Mail, GitBranch, AtSign } from 'lucide-react'
@@ -20,8 +21,7 @@ export default function AboutPage() {
     <div className='min-h-screen flex flex-col bg-background text-foreground'>
       <Navbar />
 
-      <main className='w-full pt-14 flex-1'>
-        <div className='max-w-7xl mx-auto px-4 lg:px-8 border-x border-border min-h-[calc(100vh-3.5rem-3rem)] flex flex-col'>
+      <PageContainer>
           <section className='w-full pt-8 pb-7 border-b border-border animate-in fade-in-0 duration-200'>
             <div className='space-y-2'>
               <div className='inline-flex items-center gap-2 px-2 py-0.5 rounded bg-accent text-main'>
@@ -97,8 +97,7 @@ export default function AboutPage() {
               </div>
             </div>
           </section>
-        </div>
-      </main>
+      </PageContainer>
 
       <Footer />
     </div>

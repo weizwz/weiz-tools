@@ -74,7 +74,7 @@ export function Navbar() {
 
   return (
     <header className='fixed top-0 inset-x-0 z-50 h-14 backdrop-blur-md bg-background/85 border-b border-border'>
-      <nav className='max-w-7xl mx-auto px-4 lg:px-8 border-x border-border h-full flex items-center justify-between gap-4'>
+      <nav className='max-w-7xl mx-auto px-4 lg:px-8 h-full flex items-center justify-between gap-4'>
         <div className='flex items-center gap-2.5 shrink-0'>
           <Link href='/' className='flex items-center gap-2.5 group'>
             <div className='w-8 h-8 flex items-center justify-center shrink-0'>

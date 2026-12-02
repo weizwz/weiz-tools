@@ -192,4 +192,16 @@
       linear-gradient(to right, var(--border) 1px, transparent 1px),
       linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   }
+
+  .striped-gutter {
+    background-image: repeating-linear-gradient(
+      315deg,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 0,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 0,
+      transparent 50%
+    );
+    background-size: 10px 10px;
+    background-attachment: fixed;
+  }
 }

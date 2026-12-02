@@ -8,7 +8,7 @@ export function Footer() {
 
   return (
     <footer className='w-full h-12 bg-background border-t border-border'>
-      <div className='max-w-7xl mx-auto h-full px-4 lg:px-8 border-x border-border flex items-center justify-between text-muted-foreground font-mono text-[11px]'>
+      <div className='max-w-7xl mx-auto h-full px-4 lg:px-8 flex items-center justify-between text-muted-foreground font-mono text-[11px]'>
         <div className='flex items-center gap-3'>
           <span className='inline-flex items-center gap-2'>
             <span className='w-1.5 h-1.5 rounded-full bg-main' />

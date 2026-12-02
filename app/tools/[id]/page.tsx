@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
+import { PageContainer } from '@/components/PageContainer'
 import { ToolPageHeader } from '@/components/ToolPageHeader'
 import { tools } from '@/data/tools'
 import { Wrench, ArrowLeft } from 'lucide-react'
@@ -24,8 +25,7 @@ export default async function ToolPage({ params }: { params: Promise<{ id: strin
     <div className='min-h-screen flex flex-col bg-background text-foreground'>
       <Navbar />
 
-      <main className='w-full pt-14 flex-1'>
-        <div className='max-w-7xl mx-auto px-4 lg:px-8 border-x border-border min-h-[calc(100vh-3.5rem-3rem)] flex flex-col'>
+      <PageContainer>
           <ToolPageHeader tool={tool} />
 
           <section className='py-8 flex-1 flex items-center justify-center'>
@@ -45,8 +45,7 @@ export default async function ToolPage({ params }: { params: Promise<{ id: strin
               </Link>
             </div>
           </section>
-        </div>
-      </main>
+      </PageContainer>
 
       <Footer />
     </div>
