@@ -70,7 +70,7 @@ function inlineHighlightHtml(html: string, colors: PaletteColors, isDark: boolea
   })
 }
 
-export function renderWechatArticle(markdown: string, options: RenderOptions): RenderResult {
+export function buildRenderContext(options: RenderOptions): RenderContext {
   const rawTheme = getThemeById(options.themeId)
   const motion = getMotionById(options.motionId)
   const colors = resolvePaletteColors(rawTheme, options.paletteId, options.customColors)
@@ -90,7 +90,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
   const { meta } = options
   const dateStr = meta.date.trim()
 
-  const ctx: RenderContext = {
+  return {
     theme,
     motion,
     animated: options.animated,
@@ -102,6 +102,11 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     dateStr,
     meta
   }
+}
+
+export function renderWechatArticle(markdown: string, options: RenderOptions): RenderResult {
+  const ctx = buildRenderContext(options)
+  const { theme, colors, meta } = ctx
 
   const slots = { ...baseSlots, ...theme.slots }
   const issues: ComplianceIssue[] = []
@@ -289,6 +294,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
   return {
     html: fullHtml,
     bgColor: colors.bg,
+    title: firstH1 || '',
     issues,
     wordCount,
     readingMinutes

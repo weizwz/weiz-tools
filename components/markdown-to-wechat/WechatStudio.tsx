@@ -6,7 +6,7 @@ import { PreviewPanel } from './PreviewPanel'
 import { renderWechatArticle } from './engine/renderer'
 import { WECHAT_THEMES } from './engine/themes'
 import { DEFAULT_ARTICLE_META, SAMPLE_MARKDOWN } from './engine/tokens'
-import { ArticleMeta, CustomColors, FontSizeOption, HeadingNumbering, MotionId, PreviewWidth, ThemeId } from './engine/types'
+import { ArticleMeta, CustomColors, FontSizeOption, HeadingNumbering, MotionId, PreviewWidth, RenderOptions, ThemeId } from './engine/types'
 import { exportHtmlFile } from './engine/wechat-inline'
 
 const STORAGE_KEY = 'weiz-tools:wechat-layout-draft-v5'
@@ -99,20 +99,18 @@ export function WechatStudio() {
     }
   }, [draft, hydrated])
 
-  const rendered = useMemo(
-    () =>
-      renderWechatArticle(draft.markdown, {
-        themeId: draft.themeId,
-        motionId: draft.motionId,
-        animated: draft.animated,
-        headingNumbering: draft.headingNumbering,
-        paletteId: draft.paletteId,
-        customColors: draft.customColors,
-        fontSize: draft.fontSize,
-        meta: draft.meta
-      }),
+  const renderOptions: RenderOptions = useMemo(
+    () => ({
+      themeId: draft.themeId,
+      motionId: draft.motionId,
+      animated: draft.animated,
+      headingNumbering: draft.headingNumbering,
+      paletteId: draft.paletteId,
+      customColors: draft.customColors,
+      fontSize: draft.fontSize,
+      meta: draft.meta
+    }),
     [
-      draft.markdown,
       draft.themeId,
       draft.motionId,
       draft.animated,
@@ -122,6 +120,11 @@ export function WechatStudio() {
       draft.fontSize,
       draft.meta
     ]
+  )
+
+  const rendered = useMemo(
+    () => renderWechatArticle(draft.markdown, renderOptions),
+    [draft.markdown, renderOptions]
   )
 
   return (
@@ -160,6 +163,9 @@ export function WechatStudio() {
         issues={rendered.issues}
         previewWidth={draft.previewWidth}
         onPreviewWidthChange={(previewWidth) => setDraft((prev) => ({ ...prev, previewWidth }))}
+        markdown={draft.markdown}
+        articleTitle={rendered.title}
+        renderOptions={renderOptions}
       />
     </div>
   )

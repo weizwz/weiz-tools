@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { AlertTriangle, Check, CheckCircle2, Copy, Info } from 'lucide-react'
-import { ComplianceIssue, PreviewWidth } from './engine/types'
+import { AlertTriangle, Check, CheckCircle2, Copy, ImageDown, Info } from 'lucide-react'
+import { CoverExportModal } from './CoverExportModal'
+import { ComplianceIssue, PreviewWidth, RenderOptions } from './engine/types'
 import { copyWechatHtml } from './engine/wechat-inline'
 
 interface PreviewPanelProps {
@@ -11,6 +12,9 @@ interface PreviewPanelProps {
   issues: ComplianceIssue[]
   previewWidth: PreviewWidth
   onPreviewWidthChange: (width: PreviewWidth) => void
+  markdown: string
+  articleTitle: string
+  renderOptions: RenderOptions
 }
 
 const WIDTH_OPTIONS: { label: string; value: PreviewWidth }[] = [
@@ -20,8 +24,18 @@ const WIDTH_OPTIONS: { label: string; value: PreviewWidth }[] = [
   { label: '大屏 440', value: 440 }
 ]
 
-export function PreviewPanel({ html, bgColor, issues, previewWidth, onPreviewWidthChange }: PreviewPanelProps) {
+export function PreviewPanel({
+  html,
+  bgColor,
+  issues,
+  previewWidth,
+  onPreviewWidthChange,
+  markdown,
+  articleTitle,
+  renderOptions
+}: PreviewPanelProps) {
   const [copied, setCopied] = useState(false)
+  const [coverModalOpen, setCoverModalOpen] = useState(false)
   const previewRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -88,6 +102,15 @@ export function PreviewPanel({ html, bgColor, issues, previewWidth, onPreviewWid
         </div>
 
         <div className='flex flex-wrap items-center gap-2'>
+          {/* 导出封面 */}
+          <button
+            type='button'
+            onClick={() => setCoverModalOpen(true)}
+            className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:border-main/45 hover:text-main transition-colors cursor-pointer'>
+            <ImageDown className='h-3.5 w-3.5' />
+            <span>导出封面</span>
+          </button>
+
           {/* 一键复制 */}
           <button
             type='button'
@@ -143,6 +166,16 @@ export function PreviewPanel({ html, bgColor, issues, previewWidth, onPreviewWid
           <div ref={previewRef} dangerouslySetInnerHTML={{ __html: html }} />
         </div>
       </div>
+
+      {coverModalOpen && (
+        <CoverExportModal
+          open={coverModalOpen}
+          onClose={() => setCoverModalOpen(false)}
+          markdown={markdown}
+          articleTitle={articleTitle}
+          renderOptions={renderOptions}
+        />
+      )}
     </section>
   )
 }

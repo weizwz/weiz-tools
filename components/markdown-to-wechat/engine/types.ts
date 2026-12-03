@@ -161,6 +161,7 @@ export interface ComplianceIssue {
 export interface RenderResult {
   html: string
   bgColor: string
+  title: string
   issues: ComplianceIssue[]
   wordCount: number
   readingMinutes: number
