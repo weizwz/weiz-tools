@@ -1,5 +1,14 @@
-import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
+import { isPlaceholderImageSrc } from '../motions/helpers'
+import {
+  DEFAULT_ARTICLE_META,
+  escapeHtml,
+  formatEndingHtml,
+  hexToRgba,
+  resolveTagList
+} from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
+
+const SERIF_FONT = "'Songti SC','Noto Serif SC',Georgia,'Times New Roman',serif"
 
 export const editorialJournalTheme: LayoutTheme = {
   id: 'editorial-journal',
@@ -8,21 +17,27 @@ export const editorialJournalTheme: LayoutTheme = {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#F7E9E9',
-      heading: '#501313',
-      strong: '#8B2A2A',
-      headingDecor: '#8B2A2A',
-      divider: '#E2A9A9',
-      listMarker: '#8B2A2A',
-      tableAccent: '#F2DADA',
-      inlineCodeText: '#501313',
-      inlineCodeBg: '#E2A9A9',
-      blockquoteAccent: '#BE6363'
+      bg: '#FCFBF8',
+      heading: '#1C1917',
+      strong: '#9F1239',
+      headingDecor: '#9F1239',
+      divider: '#DDD6CC',
+      listMarker: '#9F1239',
+      tableAccent: '#F4F0E8',
+      inlineCodeText: '#881337',
+      inlineCodeBg: '#F4ECEE',
+      blockquoteAccent: '#9F1239'
     }
   },
-  text: '#501313',
-  textMuted: '#8B2A2A',
-  borderColor: '#E2A9A9',
+  text: '#292524',
+  textMuted: '#78716C',
+  borderColor: '#E5DFD5',
+  codeBorder: '#DDD6CC',
+  bodyFontFamily: SERIF_FONT,
+  paragraphStyle: {
+    lineHeight: '1.9',
+    letterSpacing: '0.25px'
+  },
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, theme, dateStr, meta } = ctx
@@ -35,14 +50,14 @@ export const editorialJournalTheme: LayoutTheme = {
       const tagsHtml = resolveTagList(meta.tags)
         .map(
           (t) =>
-            `<span style="background:${colors.tableAccent};color:${colors.headingDecor};padding:2px 7px;border-radius:2px;font-size:10px;font-weight:700;border:1px solid ${colors.divider};">${escapeHtml(t)}</span>`
+            `<span style="background:${colors.tableAccent};color:${colors.headingDecor};padding:2px 7px;border-radius:0;font-size:10px;font-weight:700;border:1px solid ${colors.divider};">${escapeHtml(t)}</span>`
         )
         .join('')
 
       const titleCore = `
         <section style="text-align:center;">
-          <p style="font-size:10px;font-weight:800;letter-spacing:2.8px;color:${colors.headingDecor};margin:0 0 8px;text-transform:uppercase;">${escapeHtml(category)}</p>
-          <p style="font-size:${fontSize + 5}px;font-weight:900;color:${colors.heading};margin:0;line-height:1.42;font-family:'Songti SC','Noto Serif SC',Georgia,serif;">
+          <p style="font-size:10px;font-weight:800;letter-spacing:2.8px;color:${colors.headingDecor};margin:0 0 8px;text-transform:uppercase;font-family:Georgia,serif;">${escapeHtml(category)}</p>
+          <p style="font-size:${fontSize + 5}px;font-weight:900;color:${colors.heading};margin:0;line-height:1.42;font-family:${SERIF_FONT};">
             ${escapeHtml(title)}
           </p>
         </section>
@@ -60,7 +75,7 @@ export const editorialJournalTheme: LayoutTheme = {
             <section style="display:flex;gap:5px;flex-wrap:wrap;">${tagsHtml}</section>
             <section style="display:flex;align-items:center;gap:6px;">
               ${avatarHtml}
-              <span style="font-size:12px;color:${theme.textMuted};letter-spacing:0.4px;">BY ${escapeHtml(authorLabel)}</span>
+              <span style="font-size:12px;color:${theme.textMuted};letter-spacing:0.4px;font-family:Georgia,serif;">BY ${escapeHtml(authorLabel)}</span>
             </section>
           </section>
         </section>
@@ -75,7 +90,7 @@ export const editorialJournalTheme: LayoutTheme = {
           const prefix =
             headingNumbering === 'numeric'
               ? `<span style="font-family:Georgia,serif;font-size:12px;font-weight:800;color:${colors.headingDecor};margin-right:10px;">P.${num}</span>`
-              : `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${colors.headingDecor};margin-right:8px;vertical-align:middle;"></span>`
+              : `<span style="display:inline-block;width:6px;height:6px;background:${colors.headingDecor};margin-right:8px;vertical-align:middle;"></span>`
           return `
             <p style="margin:0 0 8px 0;padding-bottom:6px;border-bottom:1px dotted ${theme.borderColor};font-size:13px;line-height:1.55;color:${theme.text};">
               ${prefix}<span>${escapeHtml(text)}</span>
@@ -89,7 +104,7 @@ export const editorialJournalTheme: LayoutTheme = {
       return `
         <section style="margin:0 0 24px 0;padding:14px 16px;border-top:2px solid ${colors.headingDecor};border-bottom:1px solid ${colors.divider};background:${colors.tableAccent};">
           <section style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
-            <p style="margin:0;font-size:11px;font-weight:800;letter-spacing:1.8px;color:${colors.headingDecor};text-transform:uppercase;">CONTENTS · 本期目录</p>
+            <p style="margin:0;font-size:11px;font-weight:800;letter-spacing:1.8px;color:${colors.headingDecor};text-transform:uppercase;font-family:Georgia,serif;">CONTENTS · 本期目录</p>
             ${tocDecor}
           </section>
           ${rows}
@@ -100,40 +115,152 @@ export const editorialJournalTheme: LayoutTheme = {
     renderH2(content: string, index: number, ctx: RenderContext): string {
       const { colors, fontSize, motion, animated, headingNumbering } = ctx
       const num = String(index).padStart(2, '0')
-      const marginTop = index === 1 ? '18px' : '28px'
+      const marginTop = index === 1 ? '20px' : '30px'
       const badge = motion.renderSectionBadge(colors, animated, index)
-      const rail = `<section style="margin-top:2px;">${motion.renderSectionRail(colors, animated, index)}</section>`
-      const prefix =
+      const rail = `<section style="margin-top:4px;">${motion.renderSectionRail(colors, animated, index)}</section>`
+      const eyebrow =
         headingNumbering === 'numeric'
-          ? `<span style="font-size:22px;font-weight:900;color:${colors.headingDecor};line-height:1;font-family:Georgia,serif;flex-shrink:0;border-bottom:2px solid ${colors.headingDecor};padding-bottom:2px;">${num}</span>`
-          : `<span style="width:4px;height:20px;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
+          ? `<span style="font-family:Georgia,serif;font-size:11px;font-weight:800;letter-spacing:2.2px;color:${colors.headingDecor};text-transform:uppercase;flex-shrink:0;">CHAPTER ${num}</span>`
+          : `<span style="font-family:Georgia,serif;font-size:11px;font-weight:800;letter-spacing:2.2px;color:${colors.headingDecor};text-transform:uppercase;flex-shrink:0;">SECTION</span>`
 
       return `
-        <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;">
-          <section style="display:flex;align-items:center;gap:10px;">
-            ${prefix}
-            <h2 style="margin:0;font-size:${fontSize + 2}px;font-weight:800;color:${colors.heading};line-height:1.38;font-family:'Songti SC','Noto Serif SC',Georgia,serif;flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
+        <section style="margin:${marginTop} 0 14px 0;padding:8px 0 6px;border-top:1.5px solid ${colors.heading};max-width:100%;overflow:hidden;box-sizing:border-box;">
+          <section style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            ${eyebrow}
             <section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>
           </section>
+          <h2 style="margin:0;font-size:${fontSize + 3}px;font-weight:900;color:${colors.heading};line-height:1.38;font-family:${SERIF_FONT};word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
           ${rail}
+        </section>
+      `
+    },
+
+    renderH3(content: string, h2Index: number, h3Index: number, ctx: RenderContext): string {
+      const { colors, fontSize, motion, animated, headingNumbering } = ctx
+      const prefix =
+        headingNumbering === 'numeric' && h2Index > 0
+          ? `<span style="flex-shrink:0;font-family:Georgia,serif;font-style:italic;font-size:${fontSize}px;font-weight:700;color:${colors.headingDecor};">${h2Index}.${h3Index}</span>`
+          : `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${motion.renderH3Marker(colors, animated)}</span>`
+      return `
+        <section style="margin:22px 0 10px 0;padding-bottom:4px;border-bottom:1px solid ${colors.divider};display:flex;align-items:center;gap:8px;max-width:100%;">
+          ${prefix}
+          <h3 style="margin:0;font-size:${fontSize + 1}px;line-height:1.45;font-weight:800;color:${colors.heading};font-family:${SERIF_FONT};flex:1;min-width:0;word-break:break-word;">${content}</h3>
+        </section>
+      `
+    },
+
+    renderH4(content: string, ctx: RenderContext): string {
+      const { colors, fontSize } = ctx
+      return `
+        <section style="margin:16px 0 6px 0;display:flex;align-items:center;gap:7px;max-width:100%;">
+          <span style="font-size:10px;font-weight:800;letter-spacing:1.5px;color:${colors.headingDecor};font-family:Georgia,serif;flex-shrink:0;">NOTE</span>
+          <h4 style="margin:0;font-size:${fontSize}px;font-weight:700;color:${colors.heading};font-family:${SERIF_FONT};line-height:1.45;flex:1;min-width:0;word-break:break-word;">${content}</h4>
         </section>
       `
     },
 
     renderStrong(content: string, ctx: RenderContext): string {
       const { colors } = ctx
-      return `<strong style="font-weight:700;color:${colors.strong};border-bottom:2px solid ${hexToRgba(colors.strong, 0.32)};">${content}</strong>`
+      return `<strong style="font-weight:700;color:${colors.strong};border-bottom:1.5px solid ${hexToRgba(colors.strong, 0.35)};">${content}</strong>`
+    },
+
+    renderInlineCode(text: string, ctx: RenderContext): string {
+      const { colors, fontSize } = ctx
+      return `<span style="padding:1px 5px;margin:0 2px;border-radius:0;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};border-bottom:1.5px solid ${hexToRgba(colors.headingDecor, 0.45)};font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
+    },
+
+    renderCodeBlock(linesHtml: string, lang: string, ctx: RenderContext): string {
+      const { colors, motion, animated } = ctx
+      const codeBadge = motion.renderCodeBadge(colors, animated)
+      return `
+        <section style="margin:18px 0;border-top:2px solid ${colors.heading};border-bottom:2px solid ${colors.heading};background:${colors.inlineCodeBg};">
+          <section style="display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:${colors.tableAccent};border-bottom:1px solid ${colors.divider};">
+            <span style="font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:${colors.headingDecor};font-family:Georgia,serif;text-transform:uppercase;">LISTING · ${escapeHtml(lang || 'TEXT')}</span>
+            <section style="flex-shrink:0;">${codeBadge}</section>
+          </section>
+          <section style="padding:12px 14px;">${linesHtml}</section>
+        </section>
+      `
+    },
+
+    renderList(items: string[], ordered: boolean, start: number, ctx: RenderContext): string {
+      const { theme, colors, fontSize } = ctx
+      const listHtml = items
+        .map((body, idx) => {
+          const marker = ordered
+            ? `<span style="flex-shrink:0;min-width:20px;font-family:Georgia,serif;font-weight:800;color:${colors.listMarker};margin-right:6px;">${start + idx}.</span>`
+            : `<span style="flex-shrink:0;min-width:14px;color:${colors.listMarker};font-size:11px;margin-top:3px;margin-right:6px;">◆</span>`
+          return `
+            <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.8;color:${theme.text};font-size:${fontSize}px;">
+              ${marker}
+              <section style="flex:1;min-width:0;">${body}</section>
+            </section>
+          `
+        })
+        .join('')
+      return `<section style="margin:0 0 16px 0;">${listHtml}</section>`
+    },
+
+    renderTable(
+      headers: { html: string; align: string }[],
+      rows: { html: string; align: string }[][],
+      ctx: RenderContext
+    ): string {
+      const { theme, colors, fontSize } = ctx
+      const headerCells = headers
+        .map(
+          (cell) =>
+            `<th style="padding:9px 12px;border-top:2px solid ${colors.heading};border-bottom:1px solid ${colors.heading};color:${colors.heading};font-family:${SERIF_FONT};font-weight:800;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
+        )
+        .join('')
+      const rowsHtml = rows
+        .map((row, rIdx) => {
+          const isLast = rIdx === rows.length - 1
+          const borderBottom = isLast ? `2px solid ${colors.heading}` : `1px solid ${colors.divider}`
+          const cells = row
+            .map(
+              (cell) =>
+                `<td style="padding:9px 12px;border-bottom:${borderBottom};color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
+            )
+            .join('')
+          return `<tr>${cells}</tr>`
+        })
+        .join('')
+
+      return `
+        <section style="margin:18px 0;overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;border-spacing:0;">
+            <thead><tr>${headerCells}</tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </section>
+      `
     },
 
     renderBlockquote(content: string, ctx: RenderContext): string {
       const { theme, colors, fontSize, motion, animated } = ctx
-      const bg = hexToRgba(colors.blockquoteAccent, 0.05)
       const decor = motion.renderBlockquoteDecor(colors, animated)
       return `
-        <blockquote style="margin:14px 0;padding:12px 16px;border-top:1px solid ${colors.divider};border-bottom:1px solid ${colors.divider};border-left:4px solid ${colors.blockquoteAccent};background:${bg};color:${theme.text};font-size:${Math.max(13, fontSize - 1)}px;line-height:1.68;">
+        <blockquote style="margin:16px 0;padding:12px 16px;border-top:1.5px solid ${colors.blockquoteAccent};border-bottom:1.5px solid ${colors.blockquoteAccent};background:${colors.tableAccent};color:${theme.text};font-size:${Math.max(13, fontSize - 1)}px;line-height:1.72;font-family:${SERIF_FONT};">
           <section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>
           ${content}
         </blockquote>
+      `
+    },
+
+    renderImage(href: string, text: string, ctx: RenderContext): string {
+      const { theme, colors, motion, animated } = ctx
+      const placeholderHtml = motion.renderImagePlaceholder(text, '16:9', colors, animated)
+      if (isPlaceholderImageSrc(href)) {
+        return placeholderHtml
+      }
+      return `
+        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
+          <section style="background:${colors.tableAccent};border:1px solid ${colors.divider};padding:8px;">
+            <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;display:block;margin:0 auto;" />
+          </section>
+          ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};font-style:italic;font-family:${SERIF_FONT};">${escapeHtml(text)}</figcaption>` : ''}
+        </figure>
       `
     },
 
@@ -155,7 +282,7 @@ export const editorialJournalTheme: LayoutTheme = {
             <span style="font-size:10px;font-weight:800;letter-spacing:2.2px;color:${colors.headingDecor};font-family:Georgia,serif;">EDITOR'S NOTE · 编者按</span>
             <section style="flex-shrink:0;">${endingDecor}</section>
           </section>
-          <p style="margin:0 0 12px 0;font-size:13.5px;line-height:1.85;color:${theme.text};font-family:'Songti SC','Noto Serif SC',Georgia,serif;">${bodyHtml}</p>
+          <p style="margin:0 0 12px 0;font-size:13.5px;line-height:1.85;color:${theme.text};font-family:${SERIF_FONT};">${bodyHtml}</p>
           <section style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:8px;border-top:1px dotted ${colors.divider};">
             ${avatarHtml}
             <span style="font-size:12px;font-weight:700;color:${colors.heading};font-family:Georgia,serif;">BY ${escapeHtml(authorName)}${dateStr ? ` · ${escapeHtml(dateStr)}` : ''}</span>

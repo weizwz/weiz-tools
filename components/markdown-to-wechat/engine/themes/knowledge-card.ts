@@ -1,4 +1,12 @@
-import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
+import { isPlaceholderImageSrc } from '../motions/helpers'
+import {
+  DEFAULT_ARTICLE_META,
+  escapeHtml,
+  formatEndingHtml,
+  getContrastTextColor,
+  hexToRgba,
+  resolveTagList
+} from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
 export const knowledgeCardTheme: LayoutTheme = {
@@ -8,34 +16,38 @@ export const knowledgeCardTheme: LayoutTheme = {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#ffffff',
-      heading: '#0F172A',
-      strong: '#2563EB',
-      headingDecor: '#2563EB',
-      divider: '#BFDBFE',
-      listMarker: '#2563EB',
-      tableAccent: '#EFF6FF',
-      inlineCodeText: '#1D4ED8',
-      inlineCodeBg: '#EFF6FF',
-      blockquoteAccent: '#2563EB'
+      bg: '#FFFFFF',
+      heading: '#1E1B4B',
+      strong: '#3B5BDB',
+      headingDecor: '#3B5BDB',
+      divider: '#C7D2FE',
+      listMarker: '#3B5BDB',
+      tableAccent: '#EEF2FF',
+      inlineCodeText: '#312E81',
+      inlineCodeBg: '#EEF2FF',
+      blockquoteAccent: '#4F46E5'
     }
   },
   text: '#334155',
-  textMuted: '#94A3B8',
-  borderColor: '#E2E8F0',
+  textMuted: '#64748B',
+  borderColor: '#E0E7FF',
+  codeBorder: '#C7D2FE',
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, dateStr, meta } = ctx
       const authorLabel = author.trim() || DEFAULT_ARTICLE_META.author
       const category = meta.category.trim() || 'FULL ARTICLE'
       const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
+      const barText = getContrastTextColor(colors.headingDecor)
+      const barMuted = barText === '#FFFFFF' ? 'rgba(255,255,255,0.22)' : 'rgba(17,24,39,0.1)'
+      const avatarBorder = barText === '#FFFFFF' ? 'rgba(255,255,255,0.6)' : 'rgba(17,24,39,0.28)'
       const avatarHtml = avatar
-        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorLabel)}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.6);flex-shrink:0;" />`
+        ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorLabel)}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid ${avatarBorder};flex-shrink:0;" />`
         : ''
       const badges = resolveTagList(meta.tags)
         .map(
           (t) =>
-            `<span style="background:rgba(255,255,255,0.22);padding:2px 8px;border-radius:4px;font-size:10px;color:#fff;font-weight:600;">${escapeHtml(t)}</span>`
+            `<span style="background:${barMuted};padding:2px 8px;border-radius:4px;font-size:10px;color:${barText};font-weight:600;">${escapeHtml(t)}</span>`
         )
         .join('')
 
@@ -57,7 +69,7 @@ export const knowledgeCardTheme: LayoutTheme = {
           <section style="background:${colors.headingDecor};padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <section style="display:flex;align-items:center;gap:7px;">
               ${avatarHtml}
-              <p style="font-size:12px;color:rgba(255,255,255,0.95);margin:0;font-weight:600;">${escapeHtml(authorLabel)} · ${escapeHtml(dateStr)}</p>
+              <p style="font-size:12px;color:${barText};margin:0;font-weight:600;">${escapeHtml(authorLabel)}${dateStr ? ` · ${escapeHtml(dateStr)}` : ''}</p>
             </section>
             <section style="display:flex;gap:5px;flex-wrap:wrap;">${badges}</section>
           </section>
@@ -67,19 +79,21 @@ export const knowledgeCardTheme: LayoutTheme = {
 
     renderToc(headings: string[], ctx: RenderContext): string {
       const { colors, headingNumbering } = ctx
+      const firstCardText = getContrastTextColor(colors.headingDecor)
+      const firstCardSub = firstCardText === '#FFFFFF' ? 'rgba(255,255,255,0.82)' : 'rgba(17,24,39,0.72)'
       const cards = headings
         .map((text, idx) => {
           const num = String(idx + 1).padStart(2, '0')
           const indicator =
             headingNumbering === 'numeric'
               ? `CARD ${num}`
-              : `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${idx === 0 ? '#fff' : colors.headingDecor};vertical-align:middle;margin-right:4px;"></span>SECTION`
-          const titleColor = idx === 0 ? '#fff' : colors.heading
+              : `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${idx === 0 ? firstCardText : colors.headingDecor};vertical-align:middle;margin-right:4px;"></span>SECTION`
+          const titleColor = idx === 0 ? firstCardText : colors.heading
           const titleHtml = `<p style="font-size:12.5px;font-weight:700;color:${titleColor};margin:0;line-height:1.4;max-height:52.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-word;overflow-wrap:anywhere;">${escapeHtml(text)}</p>`
           if (idx === 0) {
             return `
               <section style="display:inline-block;white-space:normal;vertical-align:top;width:116px;background:${colors.headingDecor};border-radius:10px;padding:12px;margin-right:8px;">
-                <p style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.8);letter-spacing:1px;margin:0 0 5px;">${indicator}</p>
+                <p style="font-size:9px;font-weight:700;color:${firstCardSub};letter-spacing:1px;margin:0 0 5px;">${indicator}</p>
                 ${titleHtml}
               </section>
             `
@@ -120,7 +134,7 @@ export const knowledgeCardTheme: LayoutTheme = {
           : `<span style="width:5px;height:20px;border-radius:3px;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
 
       return `
-        <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;">
+        <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;box-sizing:border-box;">
           <section style="display:flex;align-items:center;gap:10px;">
             ${prefix}
             <h2 style="margin:0;font-size:${fontSize + 2}px;font-weight:800;color:${colors.heading};line-height:1.38;flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
@@ -131,12 +145,111 @@ export const knowledgeCardTheme: LayoutTheme = {
       `
     },
 
+    renderH3(content: string, h2Index: number, h3Index: number, ctx: RenderContext): string {
+      const { colors, fontSize, motion, animated, headingNumbering } = ctx
+      const prefix =
+        headingNumbering === 'numeric' && h2Index > 0
+          ? `<span style="flex-shrink:0;padding:1px 7px;border-radius:5px;background:${colors.tableAccent};color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(11, fontSize - 2)}px;font-weight:700;">${h2Index}.${h3Index}</span>`
+          : `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${motion.renderH3Marker(colors, animated)}</span>`
+      return `
+        <section style="margin:22px 0 10px 0;display:flex;align-items:center;gap:8px;max-width:100%;">
+          ${prefix}
+          <h3 style="margin:0;font-size:${fontSize + 1}px;line-height:1.45;font-weight:700;color:${colors.heading};flex:1;min-width:0;word-break:break-word;">${content}</h3>
+        </section>
+      `
+    },
+
     renderH4(content: string, ctx: RenderContext): string {
       const { colors, fontSize } = ctx
       return `
-        <section style="margin:16px 0 6px 0;display:flex;align-items:center;gap:6px;">
+        <section style="margin:16px 0 6px 0;display:flex;align-items:center;gap:6px;max-width:100%;">
           <span style="display:inline-block;padding:1px 7px;border-radius:4px;background:${colors.tableAccent};color:${colors.headingDecor};font-size:${Math.max(11, fontSize - 2)}px;font-weight:700;flex-shrink:0;">要点</span>
           <h4 style="margin:0;font-size:${fontSize}px;font-weight:700;color:${colors.heading};line-height:1.45;flex:1;min-width:0;word-break:break-word;">${content}</h4>
+        </section>
+      `
+    },
+
+    renderStrong(content: string, ctx: RenderContext): string {
+      const { colors } = ctx
+      return `<strong style="font-weight:700;color:${colors.strong};background:${hexToRgba(colors.strong, 0.08)};padding:0 3px;border-radius:3px;">${content}</strong>`
+    },
+
+    renderInlineCode(text: string, ctx: RenderContext): string {
+      const { colors, fontSize } = ctx
+      return `<span style="padding:2px 6px;margin:0 2px;border-radius:5px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};border:1px solid ${hexToRgba(colors.headingDecor, 0.2)};font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
+    },
+
+    renderCodeBlock(linesHtml: string, lang: string, ctx: RenderContext): string {
+      const { colors, motion, animated } = ctx
+      const codeBadge = motion.renderCodeBadge(colors, animated)
+      const macHeader = `<section style="display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:${hexToRgba(colors.headingDecor, 0.08)};border-bottom:1px solid ${hexToRgba(colors.headingDecor, 0.14)};">
+        <section style="display:flex;align-items:center;">
+          <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF5F56;margin-right:6px;"></span>
+          <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FFBD2E;margin-right:6px;"></span>
+          <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#27C93F;margin-right:10px;"></span>
+          <span style="font-size:11px;color:${hexToRgba(colors.inlineCodeText, 0.85)};font-family:Consolas,Monaco,monospace;letter-spacing:1px;">${escapeHtml(lang || 'code')}</span>
+        </section>
+        <section style="flex-shrink:0;">${codeBadge}</section>
+      </section>`
+
+      return `
+        <section style="margin:18px 0;border-radius:10px;overflow:hidden;background:${colors.inlineCodeBg};border:1px solid ${hexToRgba(colors.headingDecor, 0.22)};box-shadow:0 4px 16px -8px ${hexToRgba(colors.inlineCodeText, 0.16)};">
+          ${macHeader}
+          <section style="padding:12px 14px;">${linesHtml}</section>
+        </section>
+      `
+    },
+
+    renderList(items: string[], ordered: boolean, start: number, ctx: RenderContext): string {
+      const { theme, colors, fontSize } = ctx
+      const listHtml = items
+        .map((body, idx) => {
+          const marker = ordered
+            ? `<span style="display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:5px;background:${colors.tableAccent};color:${colors.listMarker};font-size:11px;font-weight:800;font-family:Menlo,Monaco,Consolas,monospace;margin-right:8px;margin-top:3px;flex-shrink:0;">${start + idx}</span>`
+            : `<span style="width:6px;height:6px;border-radius:50%;background:${colors.listMarker};margin-right:10px;margin-top:10px;flex-shrink:0;display:inline-block;"></span>`
+          return `
+            <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.75;color:${theme.text};font-size:${fontSize}px;">
+              ${marker}
+              <section style="flex:1;min-width:0;">${body}</section>
+            </section>
+          `
+        })
+        .join('')
+      return `<section style="margin:0 0 16px 0;">${listHtml}</section>`
+    },
+
+    renderTable(
+      headers: { html: string; align: string }[],
+      rows: { html: string; align: string }[][],
+      ctx: RenderContext
+    ): string {
+      const { theme, colors, fontSize } = ctx
+      const borderCol = hexToRgba(colors.headingDecor, 0.16)
+      const headerCells = headers
+        .map(
+          (cell) =>
+            `<th style="padding:10px 12px;border-bottom:1.5px solid ${hexToRgba(colors.headingDecor, 0.28)};background:${colors.tableAccent};color:${colors.heading};font-weight:700;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
+        )
+        .join('')
+      const rowsHtml = rows
+        .map((row, rIdx) => {
+          const rowBg = rIdx % 2 === 1 ? hexToRgba(colors.tableAccent, 0.45) : 'transparent'
+          const cells = row
+            .map(
+              (cell) =>
+                `<td style="padding:9px 12px;border-bottom:1px solid ${borderCol};background:${rowBg};color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
+            )
+            .join('')
+          return `<tr>${cells}</tr>`
+        })
+        .join('')
+
+      return `
+        <section style="margin:18px 0;overflow-x:auto;border:1px solid ${borderCol};border-radius:10px;">
+          <table style="width:100%;border-collapse:collapse;border-spacing:0;">
+            <thead><tr>${headerCells}</tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
         </section>
       `
     },
@@ -150,6 +263,22 @@ export const knowledgeCardTheme: LayoutTheme = {
           <section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>
           ${content}
         </section>
+      `
+    },
+
+    renderImage(href: string, text: string, ctx: RenderContext): string {
+      const { theme, motion, colors, animated } = ctx
+      const placeholderHtml = motion.renderImagePlaceholder(text, '16:9', colors, animated)
+      if (isPlaceholderImageSrc(href)) {
+        return placeholderHtml
+      }
+      return `
+        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
+          <section style="background:${colors.tableAccent};border-radius:12px;padding:6px;border:1px solid ${hexToRgba(colors.headingDecor, 0.2)};box-shadow:0 4px 12px -2px ${hexToRgba(colors.headingDecor, 0.12)};">
+            <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;" />
+          </section>
+          ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};">— ${escapeHtml(text)}</figcaption>` : ''}
+        </figure>
       `
     },
 
@@ -171,7 +300,7 @@ export const knowledgeCardTheme: LayoutTheme = {
             <span style="font-size:10px;font-weight:800;letter-spacing:1.8px;color:${colors.headingDecor};text-transform:uppercase;">ABOUT · 作者</span>
             <section style="flex-shrink:0;">${endingDecor}</section>
           </section>
-          ${avatarHtml ? `<section style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">${avatarHtml}<section><p style="margin:0;font-size:13px;font-weight:800;color:${colors.heading};">${escapeHtml(authorName)}</p><p style="margin:2px 0 0;font-size:11px;color:${theme.textMuted};">${escapeHtml(dateStr)}</p></section></section>` : ''}
+          ${avatarHtml ? `<section style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">${avatarHtml}<section><p style="margin:0;font-size:13px;font-weight:800;color:${colors.heading};">${escapeHtml(authorName)}</p>${dateStr ? `<p style="margin:2px 0 0;font-size:11px;color:${theme.textMuted};">${escapeHtml(dateStr)}</p>` : ''}</section></section>` : ''}
           <p style="margin:0;font-size:13.5px;line-height:1.8;color:${theme.text};">${bodyHtml}</p>
         </section>
       `

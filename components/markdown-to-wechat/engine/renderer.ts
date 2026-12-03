@@ -3,10 +3,36 @@ import hljs from 'highlight.js'
 import { getMotionById } from './motions'
 import { getThemeById } from './themes'
 import { baseSlots } from './themes/base'
-import { escapeHtml, hexToRgba, resolvePaletteColors } from './tokens'
+import { hexToRgba, isDarkHex, resolvePaletteColors } from './tokens'
 import { ComplianceIssue, PaletteColors, RenderContext, RenderOptions, RenderResult } from './types'
 
-function buildHljsInlineColors(colors: PaletteColors): Record<string, string> {
+function buildHljsInlineColors(colors: PaletteColors, isDark: boolean): Record<string, string> {
+  if (isDark) {
+    return {
+      'hljs-comment': `color:${hexToRgba(colors.heading, 0.52)};font-style:italic;`,
+      'hljs-quote': `color:${hexToRgba(colors.heading, 0.52)};font-style:italic;`,
+      'hljs-keyword': `color:${colors.strong};font-weight:600;`,
+      'hljs-selector-tag': `color:${colors.strong};font-weight:600;`,
+      'hljs-literal': 'color:#f472b6;',
+      'hljs-number': 'color:#fb923c;',
+      'hljs-string': 'color:#4ade80;',
+      'hljs-regexp': 'color:#4ade80;',
+      'hljs-title': `color:${colors.headingDecor};font-weight:600;`,
+      'hljs-section': `color:${colors.headingDecor};font-weight:600;`,
+      'hljs-function': `color:${colors.headingDecor};`,
+      'hljs-built_in': `color:${colors.inlineCodeText};`,
+      'hljs-type': `color:${colors.inlineCodeText};`,
+      'hljs-attr': 'color:#fbbf24;',
+      'hljs-attribute': 'color:#fbbf24;',
+      'hljs-variable': 'color:#f87171;',
+      'hljs-params': `color:${colors.heading};`,
+      'hljs-meta': `color:${hexToRgba(colors.heading, 0.72)};`,
+      'hljs-tag': `color:${hexToRgba(colors.heading, 0.72)};`,
+      'hljs-name': 'color:#f472b6;',
+      'hljs-punctuation': `color:${hexToRgba(colors.heading, 0.72)};`
+    }
+  }
+
   return {
     'hljs-comment': `color:${hexToRgba(colors.heading, 0.5)};font-style:italic;`,
     'hljs-quote': `color:${hexToRgba(colors.heading, 0.5)};font-style:italic;`,
@@ -32,8 +58,8 @@ function buildHljsInlineColors(colors: PaletteColors): Record<string, string> {
   }
 }
 
-function inlineHighlightHtml(html: string, colors: PaletteColors): string {
-  const colorMap = buildHljsInlineColors(colors)
+function inlineHighlightHtml(html: string, colors: PaletteColors, isDark: boolean): string {
+  const colorMap = buildHljsInlineColors(colors, isDark)
   return html.replace(/<span class="([^"]+)">/g, (_, classNames: string) => {
     const styles = classNames
       .split(/\s+/)
@@ -44,35 +70,19 @@ function inlineHighlightHtml(html: string, colors: PaletteColors): string {
   })
 }
 
-function isDarkHex(hex: string): boolean {
-  const clean = hex.replace('#', '')
-  const normalized =
-    clean.length === 3
-      ? clean
-          .split('')
-          .map((c) => c + c)
-          .join('')
-      : clean
-  if (normalized.length !== 6) return false
-  const r = parseInt(normalized.slice(0, 2), 16)
-  const g = parseInt(normalized.slice(2, 4), 16)
-  const b = parseInt(normalized.slice(4, 6), 16)
-  if ([r, g, b].some(Number.isNaN)) return false
-  return (r * 299 + g * 587 + b * 114) / 1000 < 140
-}
-
 export function renderWechatArticle(markdown: string, options: RenderOptions): RenderResult {
   const rawTheme = getThemeById(options.themeId)
   const motion = getMotionById(options.motionId)
   const colors = resolvePaletteColors(rawTheme, options.paletteId, options.customColors)
   const bgDark = isDarkHex(colors.bg)
+  const defaultBgDark = isDarkHex(rawTheme.defaultPalette.colors.bg)
   const textDark = isDarkHex(rawTheme.text)
   const theme =
-    bgDark === textDark
+    bgDark !== defaultBgDark || bgDark === textDark
       ? {
           ...rawTheme,
           text: bgDark ? '#E4E4E7' : '#27272A',
-          textMuted: bgDark ? '#A1A1AA' : '#6B7280',
+          textMuted: bgDark ? '#A1A1AA' : '#64748B',
           borderColor: colors.divider,
           codeBorder: colors.divider
         }
@@ -86,6 +96,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     animated: options.animated,
     headingNumbering: options.headingNumbering || 'numeric',
     colors,
+    isDarkBg: bgDark,
     fontSize: options.fontSize,
     author: meta.author,
     dateStr,
@@ -150,9 +161,18 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     return slots.renderH4(content, ctx)
   }
 
+  const pStyle = theme.paragraphStyle || {}
+  const pMarginBottom = pStyle.marginBottom || '18px'
+  const pLineHeight = pStyle.lineHeight || '1.85'
+  const pLetterSpacing = pStyle.letterSpacing || '0.2px'
+  const pTextAlign = pStyle.textAlign || 'justify'
+  const bodyFont =
+    theme.bodyFontFamily ||
+    "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"
+
   renderer.paragraph = function ({ tokens: innerTokens }: Tokens.Paragraph) {
     const content = this.parser.parseInline(innerTokens)
-    return `<p style="margin:0 0 18px 0;font-size:${baseFont}px;line-height:1.85;color:${theme.text};letter-spacing:0.2px;text-align:justify;">${content}</p>`
+    return `<p style="margin:0 0 ${pMarginBottom} 0;font-size:${baseFont}px;line-height:${pLineHeight};color:${theme.text};letter-spacing:${pLetterSpacing};text-align:${pTextAlign};">${content}</p>`
   }
 
   renderer.strong = function ({ tokens: innerTokens }: Tokens.Strong) {
@@ -161,30 +181,26 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
 
   renderer.em = function ({ tokens: innerTokens }: Tokens.Em) {
     const content = this.parser.parseInline(innerTokens)
-    return `<em style="font-style:italic;color:${theme.textMuted};">${content}</em>`
+    return slots.renderEm(content, ctx)
   }
 
   renderer.blockquote = function ({ tokens: innerTokens }: Tokens.Blockquote) {
     const raw = this.parser.parse(innerTokens).trim()
     const compact = raw
-      .replace(/margin:0 0 18px 0;/g, 'margin:0 0 6px 0;')
-      .replace(/line-height:1\.85;/g, 'line-height:1.65;')
+      .replace(/margin:0 0 [^;]+;/g, 'margin:0 0 6px 0;')
+      .replace(/line-height:[^;]+;/g, 'line-height:1.65;')
       .replace(/(<p style="[^"]*margin:0 0 )6px( 0;[^"]*">)(?![\s\S]*<p )/i, '$10$2')
     return slots.renderBlockquote(compact, ctx)
   }
 
-  renderer.codespan = ({ text }: Tokens.Codespan) => {
-    const border = theme.codeBorder ? `border:1px solid ${theme.codeBorder};` : ''
-    const shadow = `box-shadow:0 1px 2px ${hexToRgba(colors.inlineCodeText, 0.08)};`
-    return `<span style="padding:2px 6px;margin:0 2px;border-radius:4px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};${border}${shadow}font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, baseFont - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
-  }
+  renderer.codespan = ({ text }: Tokens.Codespan) => slots.renderInlineCode(text, ctx)
 
   renderer.code = ({ text, lang }: Tokens.Code) => {
     const language = lang && hljs.getLanguage(lang) ? lang : ''
     const highlighted = language ? hljs.highlight(text, { language }).value : hljs.highlightAuto(text).value
-    const inlined = inlineHighlightHtml(highlighted, colors)
+    const inlined = inlineHighlightHtml(highlighted, colors, isDarkHex(colors.inlineCodeBg))
 
-    const lines = inlined
+    const linesHtml = inlined
       .split('\n')
       .map((line) => {
         const safeLine = line.replace(/^ +/g, (spaces) => '　'.repeat(Math.ceil(spaces.length / 2))) || '&nbsp;'
@@ -192,71 +208,29 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
       })
       .join('')
 
-    const codeBadge = motion.renderCodeBadge(colors, options.animated)
-    const macHeader = `<section style="display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:${hexToRgba(colors.headingDecor, 0.08)};border-bottom:1px solid ${hexToRgba(colors.headingDecor, 0.14)};">
-          <section style="display:flex;align-items:center;">
-            <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF5F56;margin-right:6px;"></span>
-            <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FFBD2E;margin-right:6px;"></span>
-            <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#27C93F;margin-right:10px;"></span>
-            <span style="font-size:11px;color:${hexToRgba(colors.inlineCodeText, 0.85)};font-family:Consolas,Monaco,monospace;letter-spacing:1px;">${escapeHtml(lang || 'code')}</span>
-          </section>
-          <section style="flex-shrink:0;">${codeBadge}</section>
-        </section>`
-
-    return `
-      <section style="margin:18px 0;border-radius:8px;overflow:hidden;background:${colors.inlineCodeBg};border:1px solid ${hexToRgba(colors.headingDecor, 0.2)};box-shadow:0 4px 16px -8px ${hexToRgba(colors.inlineCodeText, 0.16)};">
-        ${macHeader}
-        <section style="padding:12px 14px;">${lines}</section>
-      </section>
-    `
+    return slots.renderCodeBlock(linesHtml, lang || '', ctx)
   }
 
   renderer.list = function (token: Tokens.List) {
     const start = typeof token.start === 'number' ? token.start : 1
-    const items = token.items
-      .map((item, idx) => {
-        const body = this.parser.parse(item.tokens).replace(/^<p[^>]*>([\s\S]*?)<\/p>\s*$/i, '$1')
-        const marker = token.ordered ? `${start + idx}.` : '•'
-        return `
-          <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.75;color:${theme.text};font-size:${baseFont}px;">
-            <span style="flex-shrink:0;min-width:18px;font-weight:700;color:${colors.listMarker};margin-right:4px;">${marker}</span>
-            <section style="flex:1;min-width:0;">${body}</section>
-          </section>
-        `
-      })
-      .join('')
-    return `<section style="margin:0 0 16px 0;">${items}</section>`
+    const items = token.items.map((item) =>
+      this.parser.parse(item.tokens).replace(/^<p[^>]*>([\s\S]*?)<\/p>\s*$/i, '$1')
+    )
+    return slots.renderList(items, Boolean(token.ordered), start, ctx)
   }
 
   renderer.table = function (token: Tokens.Table) {
-    const borderCol = hexToRgba(colors.headingDecor, 0.22)
-    const headerCells = token.header
-      .map(
-        (cell) =>
-          `<th style="padding:10px 12px;border:1px solid ${borderCol};background:${colors.tableAccent};color:${colors.heading};font-weight:700;text-align:${cell.align || 'left'};font-size:${baseFont - 1}px;">${this.parser.parseInline(cell.tokens)}</th>`
-      )
-      .join('')
-    const rows = token.rows
-      .map((row, rIdx) => {
-        const rowBg = rIdx % 2 === 1 ? hexToRgba(colors.tableAccent, 0.5) : 'transparent'
-        const cells = row
-          .map(
-            (cell) =>
-              `<td style="padding:9px 12px;border:1px solid ${borderCol};background:${rowBg};color:${theme.text};text-align:${cell.align || 'left'};font-size:${baseFont - 1}px;">${this.parser.parseInline(cell.tokens)}</td>`
-          )
-          .join('')
-        return `<tr>${cells}</tr>`
-      })
-      .join('')
-
-    return `
-      <section style="margin:18px 0;overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;border-spacing:0;">
-          <thead><tr>${headerCells}</tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </section>
-    `
+    const headers = token.header.map((cell) => ({
+      html: this.parser.parseInline(cell.tokens),
+      align: cell.align || 'left'
+    }))
+    const rows = token.rows.map((row) =>
+      row.map((cell) => ({
+        html: this.parser.parseInline(cell.tokens),
+        align: cell.align || 'left'
+      }))
+    )
+    return slots.renderTable(headers, rows, ctx)
   }
 
   renderer.link = function ({ href, tokens: innerTokens }: Tokens.Link) {
@@ -264,7 +238,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     if (/^https?:\/\//i.test(href) && !href.includes('mp.weixin.qq.com')) {
       externalLinkCount++
     }
-    return `<a href="${escapeHtml(href)}" style="color:${colors.headingDecor};text-decoration:underline;word-break:break-all;">${text}</a>`
+    return slots.renderLink(href, text, ctx)
   }
 
   renderer.image = ({ href, text }: Tokens.Image) => {
@@ -299,7 +273,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
   const tailHtml = slots.renderTail(ctx)
 
   const fullHtml = `
-    <section id="wechat-article-root" style="padding:20px 12px;background-color:${colors.bg};font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;word-wrap:break-word;max-width:100%;overflow:hidden;box-sizing:border-box;">
+    <section id="wechat-article-root" style="padding:20px 12px;background-color:${colors.bg};font-family:${bodyFont};word-wrap:break-word;max-width:100%;overflow:hidden;box-sizing:border-box;">
       ${bannerHtml}
       ${tocHtml}
       ${bodyHtml}

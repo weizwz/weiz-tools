@@ -55,6 +55,94 @@ export const baseSlots = {
     return `<strong style="font-weight:700;color:${ctx.colors.strong};">${content}</strong>`
   },
 
+  renderEm(content: string, ctx: RenderContext): string {
+    return `<em style="font-style:italic;color:${ctx.theme.textMuted};">${content}</em>`
+  },
+
+  renderInlineCode(text: string, ctx: RenderContext): string {
+    const { theme, colors, fontSize } = ctx
+    const border = theme.codeBorder ? `border:1px solid ${theme.codeBorder};` : ''
+    const shadow = `box-shadow:0 1px 2px ${hexToRgba(colors.inlineCodeText, 0.08)};`
+    return `<span style="padding:2px 6px;margin:0 2px;border-radius:4px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};${border}${shadow}font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
+  },
+
+  renderCodeBlock(linesHtml: string, lang: string, ctx: RenderContext): string {
+    const { colors, motion, animated } = ctx
+    const codeBadge = motion.renderCodeBadge(colors, animated)
+    const macHeader = `<section style="display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:${hexToRgba(colors.headingDecor, 0.08)};border-bottom:1px solid ${hexToRgba(colors.headingDecor, 0.14)};">
+      <section style="display:flex;align-items:center;">
+        <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF5F56;margin-right:6px;"></span>
+        <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FFBD2E;margin-right:6px;"></span>
+        <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#27C93F;margin-right:10px;"></span>
+        <span style="font-size:11px;color:${hexToRgba(colors.inlineCodeText, 0.85)};font-family:Consolas,Monaco,monospace;letter-spacing:1px;">${escapeHtml(lang || 'code')}</span>
+      </section>
+      <section style="flex-shrink:0;">${codeBadge}</section>
+    </section>`
+
+    return `
+      <section style="margin:18px 0;border-radius:8px;overflow:hidden;background:${colors.inlineCodeBg};border:1px solid ${hexToRgba(colors.headingDecor, 0.2)};box-shadow:0 4px 16px -8px ${hexToRgba(colors.inlineCodeText, 0.16)};">
+        ${macHeader}
+        <section style="padding:12px 14px;">${linesHtml}</section>
+      </section>
+    `
+  },
+
+  renderList(items: string[], ordered: boolean, start: number, ctx: RenderContext): string {
+    const { theme, colors, fontSize } = ctx
+    const listHtml = items
+      .map((body, idx) => {
+        const marker = ordered ? `${start + idx}.` : '•'
+        return `
+          <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.75;color:${theme.text};font-size:${fontSize}px;">
+            <span style="flex-shrink:0;min-width:18px;font-weight:700;color:${colors.listMarker};margin-right:4px;">${marker}</span>
+            <section style="flex:1;min-width:0;">${body}</section>
+          </section>
+        `
+      })
+      .join('')
+    return `<section style="margin:0 0 16px 0;">${listHtml}</section>`
+  },
+
+  renderTable(
+    headers: { html: string; align: string }[],
+    rows: { html: string; align: string }[][],
+    ctx: RenderContext
+  ): string {
+    const { theme, colors, fontSize } = ctx
+    const borderCol = hexToRgba(colors.headingDecor, 0.22)
+    const headerCells = headers
+      .map(
+        (cell) =>
+          `<th style="padding:10px 12px;border:1px solid ${borderCol};background:${colors.tableAccent};color:${colors.heading};font-weight:700;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
+      )
+      .join('')
+    const rowsHtml = rows
+      .map((row, rIdx) => {
+        const rowBg = rIdx % 2 === 1 ? hexToRgba(colors.tableAccent, 0.5) : 'transparent'
+        const cells = row
+          .map(
+            (cell) =>
+              `<td style="padding:9px 12px;border:1px solid ${borderCol};background:${rowBg};color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
+          )
+          .join('')
+        return `<tr>${cells}</tr>`
+      })
+      .join('')
+
+    return `
+      <section style="margin:18px 0;overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;border-spacing:0;">
+          <thead><tr>${headerCells}</tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </section>
+    `
+  },
+
+  renderLink(href: string, text: string, ctx: RenderContext): string {
+    return `<a href="${escapeHtml(href)}" style="color:${ctx.colors.headingDecor};text-decoration:underline;word-break:break-all;">${text}</a>`
+  },
+
   renderBlockquote(content: string, ctx: RenderContext): string {
     const { theme, colors, fontSize, motion, animated } = ctx
     const bg = hexToRgba(colors.blockquoteAccent, 0.06)
@@ -83,7 +171,7 @@ export const baseSlots = {
     }
     return `
       <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
-        <section style="background:#FFF;border-radius:12px;padding:6px;border:1px solid #E5E7EB;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);">
+        <section style="background:${colors.tableAccent};border-radius:12px;padding:6px;border:1px solid ${theme.borderColor};box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);">
           <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto;" />
         </section>
         ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};">— ${escapeHtml(text)}</figcaption>` : ''}

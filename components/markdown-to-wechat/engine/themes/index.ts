@@ -1,5 +1,4 @@
 import { LayoutTheme, ThemeId } from '../types'
-import { bookNotesTheme } from './book-notes'
 import { editorialJournalTheme } from './editorial-journal'
 import { filmStripTheme } from './film-strip'
 import { cyberpunkTheme } from './cyberpunk'
@@ -12,7 +11,6 @@ import { travelPostcardTheme } from './travel-postcard'
 
 export const WECHAT_THEMES: LayoutTheme[] = [
   knowledgeCardTheme,
-  bookNotesTheme,
   swimmingPoolTheme,
   socialFeedTheme,
   editorialJournalTheme,

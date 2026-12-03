@@ -1,5 +1,12 @@
 import { isPlaceholderImageSrc } from '../motions/helpers'
-import { DEFAULT_ARTICLE_META, escapeHtml, formatEndingHtml, hexToRgba, resolveTagList } from '../tokens'
+import {
+  DEFAULT_ARTICLE_META,
+  escapeHtml,
+  formatEndingHtml,
+  getContrastTextColor,
+  hexToRgba,
+  resolveTagList
+} from '../tokens'
 import { LayoutTheme, RenderContext } from '../types'
 
 export const swimmingPoolTheme: LayoutTheme = {
@@ -9,22 +16,22 @@ export const swimmingPoolTheme: LayoutTheme = {
     id: 'default',
     name: '默认',
     colors: {
-      bg: '#F0FAFC',
-      heading: '#144D5C',
-      strong: '#357F91',
-      headingDecor: '#357F91',
-      divider: '#B9E4EC',
-      listMarker: '#6FC0D1',
-      tableAccent: '#DCF3F7',
-      inlineCodeText: '#144D5C',
-      inlineCodeBg: '#B9E4EC',
-      blockquoteAccent: '#6FC0D1'
+      bg: '#F2FAFD',
+      heading: '#0C4A6E',
+      strong: '#0284C7',
+      headingDecor: '#0284C7',
+      divider: '#BAE6FD',
+      listMarker: '#0EA5E9',
+      tableAccent: '#E0F4FC',
+      inlineCodeText: '#0369A1',
+      inlineCodeBg: '#E0F4FC',
+      blockquoteAccent: '#38BDF8'
     }
   },
-  text: '#1E4E5A',
-  textMuted: '#4F8A99',
-  borderColor: '#B9E4EC',
-  codeBorder: '#6FC0D1',
+  text: '#164E63',
+  textMuted: '#4B8AA3',
+  borderColor: '#BAE6FD',
+  codeBorder: '#7DD3FC',
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
       const { colors, fontSize, author, theme, dateStr, meta } = ctx
@@ -55,12 +62,12 @@ export const swimmingPoolTheme: LayoutTheme = {
       const bannerFrame = ctx.motion.renderBannerFrame(titleCore, colors, ctx.animated)
 
       return `
-        <section style="margin:0 0 24px 0;background:linear-gradient(155deg,#FFFFFF 0%,${colors.tableAccent} 100%);border:2px solid ${colors.divider};border-radius:28px 18px 32px 20px;padding:14px 14px 12px;box-shadow:0 6px 20px -8px ${hexToRgba(colors.headingDecor, 0.25)};max-width:100%;overflow:hidden;box-sizing:border-box;">
+        <section style="margin:0 0 24px 0;background:linear-gradient(155deg,${colors.bg} 0%,${colors.tableAccent} 100%);border:2px solid ${colors.divider};border-radius:28px 18px 32px 20px;padding:14px 14px 12px;box-shadow:0 6px 20px -8px ${hexToRgba(colors.headingDecor, 0.22)};max-width:100%;overflow:hidden;box-sizing:border-box;">
           ${bannerFrame}
-          <section style="margin-top:12px;padding:10px 12px;background:${hexToRgba(colors.inlineCodeBg, 0.5)};border-radius:16px 22px 14px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <section style="margin-top:12px;padding:10px 12px;background:${hexToRgba(colors.inlineCodeBg, 0.65)};border-radius:16px 22px 14px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <section style="display:flex;align-items:center;gap:7px;">
               ${avatarHtml}
-              <span style="font-size:12px;color:${theme.text};font-weight:600;">${escapeHtml(authorLabel)} · ${escapeHtml(dateStr)}</span>
+              <span style="font-size:12px;color:${theme.text};font-weight:600;">${escapeHtml(authorLabel)}${dateStr ? ` · ${escapeHtml(dateStr)}` : ''}</span>
             </section>
             <section style="display:flex;gap:5px;flex-wrap:wrap;">${badges}</section>
           </section>
@@ -70,12 +77,13 @@ export const swimmingPoolTheme: LayoutTheme = {
 
     renderToc(headings: string[], ctx: RenderContext): string {
       const { colors, theme, headingNumbering } = ctx
+      const bubbleText = getContrastTextColor(colors.headingDecor)
       const rows = headings
         .map((text, idx) => {
           const num = String(idx + 1).padStart(2, '0')
           const prefix =
             headingNumbering === 'numeric'
-              ? `<span style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:58% 42% 48% 52% / 46% 56% 44% 54%;background:${colors.headingDecor};color:#FFFFFF;font-size:10px;font-weight:800;margin-right:8px;">${num}</span>`
+              ? `<span style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:58% 42% 48% 52% / 46% 56% 44% 54%;background:${colors.headingDecor};color:${bubbleText};font-size:10px;font-weight:800;margin-right:8px;">${num}</span>`
               : `<span style="display:inline-block;width:9px;height:8px;border-radius:60% 40% 55% 45%;background:${colors.blockquoteAccent};margin-right:8px;vertical-align:middle;"></span>`
           return `
             <p style="margin:0 0 8px 0;font-size:13px;line-height:1.55;color:${theme.text};display:flex;align-items:center;">
@@ -88,7 +96,7 @@ export const swimmingPoolTheme: LayoutTheme = {
       const tocDecor = `<section style="width:70px;flex-shrink:0;">${ctx.motion.renderTocDecor(colors, ctx.animated)}</section>`
 
       return `
-        <section style="margin:0 0 24px 0;padding:14px 16px;background:#FFFFFF;border:1.5px solid ${colors.divider};border-radius:20px 28px 18px 26px;">
+        <section style="margin:0 0 24px 0;padding:14px 16px;background:${colors.tableAccent};border:1.5px solid ${colors.divider};border-radius:20px 28px 18px 26px;">
           <section style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed ${colors.divider};">
             <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:1.6px;color:${colors.headingDecor};">POOL MAP · 水域导览</p>
             ${tocDecor}
@@ -103,20 +111,47 @@ export const swimmingPoolTheme: LayoutTheme = {
       const num = String(index).padStart(2, '0')
       const marginTop = index === 1 ? '18px' : '28px'
       const badge = motion.renderSectionBadge(colors, animated, index)
-      const rail = `<section style="margin-top:2px;">${motion.renderSectionRail(colors, animated, index)}</section>`
+      const rail = `<section style="margin-top:4px;">${motion.renderSectionRail(colors, animated, index)}</section>`
+      const bubbleText = getContrastTextColor(colors.headingDecor)
       const prefix =
         headingNumbering === 'numeric'
-          ? `<span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:54% 46% 60% 40% / 44% 58% 42% 56%;background:${colors.headingDecor};color:#FFFFFF;font-size:12px;font-weight:800;flex-shrink:0;">${num}</span>`
+          ? `<span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:54% 46% 60% 40% / 44% 58% 42% 56%;background:${colors.headingDecor};color:${bubbleText};font-size:12px;font-weight:800;flex-shrink:0;">${num}</span>`
           : `<span style="width:12px;height:12px;border-radius:62% 38% 45% 55% / 48% 60% 40% 52%;background:${colors.blockquoteAccent};border:2px solid ${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
 
       return `
-        <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;">
-          <section style="display:flex;align-items:center;gap:9px;">
-            ${prefix}
-            <h2 style="margin:0;font-size:${fontSize + 2}px;font-weight:800;color:${colors.heading};line-height:1.38;flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
-            <section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>
+        <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;box-sizing:border-box;">
+          <section style="padding:8px 12px;background:${hexToRgba(colors.tableAccent, 0.72)};border:1.5px solid ${colors.divider};border-radius:20px 14px 22px 16px;">
+            <section style="display:flex;align-items:center;gap:9px;">
+              ${prefix}
+              <h2 style="margin:0;font-size:${fontSize + 2}px;font-weight:800;color:${colors.heading};line-height:1.38;flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
+              <section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>
+            </section>
+            ${rail}
           </section>
-          ${rail}
+        </section>
+      `
+    },
+
+    renderH3(content: string, h2Index: number, h3Index: number, ctx: RenderContext): string {
+      const { colors, fontSize, motion, animated, headingNumbering } = ctx
+      const prefix =
+        headingNumbering === 'numeric' && h2Index > 0
+          ? `<span style="flex-shrink:0;padding:2px 8px;border-radius:14px 10px 16px 8px;background:${colors.tableAccent};border:1px solid ${colors.divider};color:${colors.headingDecor};font-size:${Math.max(11, fontSize - 2)}px;font-weight:800;">${h2Index}.${h3Index}</span>`
+          : `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${motion.renderH3Marker(colors, animated)}</span>`
+      return `
+        <section style="margin:22px 0 10px 0;display:flex;align-items:center;gap:8px;max-width:100%;">
+          ${prefix}
+          <h3 style="margin:0;font-size:${fontSize + 1}px;line-height:1.45;font-weight:700;color:${colors.heading};flex:1;min-width:0;word-break:break-word;">${content}</h3>
+        </section>
+      `
+    },
+
+    renderH4(content: string, ctx: RenderContext): string {
+      const { colors, fontSize } = ctx
+      return `
+        <section style="margin:16px 0 6px 0;display:flex;align-items:center;gap:6px;max-width:100%;">
+          <span style="display:inline-block;padding:1px 8px;border-radius:12px 8px 14px 8px;background:${hexToRgba(colors.blockquoteAccent, 0.2)};color:${colors.headingDecor};font-size:${Math.max(11, fontSize - 2)}px;font-weight:800;flex-shrink:0;">〰</span>
+          <h4 style="margin:0;font-size:${fontSize}px;font-weight:700;color:${colors.heading};line-height:1.45;flex:1;min-width:0;word-break:break-word;">${content}</h4>
         </section>
       `
     },
@@ -124,6 +159,86 @@ export const swimmingPoolTheme: LayoutTheme = {
     renderStrong(content: string, ctx: RenderContext): string {
       const { colors } = ctx
       return `<strong style="font-weight:700;color:${colors.strong};background:${hexToRgba(colors.blockquoteAccent, 0.16)};padding:1px 6px;border-radius:10px 6px 12px 6px;">${content}</strong>`
+    },
+
+    renderInlineCode(text: string, ctx: RenderContext): string {
+      const { colors, fontSize } = ctx
+      return `<span style="padding:2px 8px;margin:0 2px;border-radius:999px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};border:1px solid ${colors.divider};font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
+    },
+
+    renderCodeBlock(linesHtml: string, lang: string, ctx: RenderContext): string {
+      const { colors, motion, animated } = ctx
+      const codeBadge = motion.renderCodeBadge(colors, animated)
+      const headerHtml = `<section style="display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:${colors.tableAccent};border-bottom:1px dashed ${colors.divider};">
+        <section style="display:flex;align-items:center;gap:6px;">
+          <span style="display:inline-block;width:9px;height:9px;border-radius:60% 40% 55% 45%;background:${colors.headingDecor};"></span>
+          <span style="display:inline-block;width:7px;height:7px;border-radius:45% 55% 40% 60%;background:${colors.listMarker};"></span>
+          <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${colors.blockquoteAccent};margin-right:4px;"></span>
+          <span style="font-size:10.5px;font-weight:800;color:${colors.inlineCodeText};font-family:Menlo,Monaco,Consolas,monospace;letter-spacing:1px;">POOL LOG · ${escapeHtml(lang || 'code')}</span>
+        </section>
+        <section style="flex-shrink:0;">${codeBadge}</section>
+      </section>`
+
+      return `
+        <section style="margin:18px 0;border-radius:20px 14px 22px 16px;overflow:hidden;background:${colors.inlineCodeBg};border:1.5px solid ${colors.divider};box-shadow:0 4px 14px -8px ${hexToRgba(colors.headingDecor, 0.22)};">
+          ${headerHtml}
+          <section style="padding:12px 14px;">${linesHtml}</section>
+        </section>
+      `
+    },
+
+    renderList(items: string[], ordered: boolean, start: number, ctx: RenderContext): string {
+      const { theme, colors, fontSize } = ctx
+      const numText = getContrastTextColor(colors.listMarker)
+      const listHtml = items
+        .map((body, idx) => {
+          const marker = ordered
+            ? `<span style="display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:56% 44% 52% 48% / 44% 58% 42% 56%;background:${colors.listMarker};color:${numText};font-size:10.5px;font-weight:800;margin-right:8px;margin-top:2px;flex-shrink:0;">${start + idx}</span>`
+            : `<span style="width:8px;height:8px;border-radius:62% 38% 45% 55% / 48% 60% 40% 52%;background:${colors.listMarker};margin-right:10px;margin-top:9px;flex-shrink:0;display:inline-block;"></span>`
+          return `
+            <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.75;color:${theme.text};font-size:${fontSize}px;">
+              ${marker}
+              <section style="flex:1;min-width:0;">${body}</section>
+            </section>
+          `
+        })
+        .join('')
+      return `<section style="margin:0 0 16px 0;">${listHtml}</section>`
+    },
+
+    renderTable(
+      headers: { html: string; align: string }[],
+      rows: { html: string; align: string }[][],
+      ctx: RenderContext
+    ): string {
+      const { theme, colors, fontSize } = ctx
+      const headerCells = headers
+        .map(
+          (cell) =>
+            `<th style="padding:10px 12px;border-bottom:1.5px dashed ${colors.divider};background:${colors.tableAccent};color:${colors.heading};font-weight:800;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
+        )
+        .join('')
+      const rowsHtml = rows
+        .map((row, rIdx) => {
+          const rowBg = rIdx % 2 === 1 ? hexToRgba(colors.tableAccent, 0.5) : 'transparent'
+          const cells = row
+            .map(
+              (cell) =>
+                `<td style="padding:9px 12px;border-bottom:1px dashed ${colors.divider};background:${rowBg};color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
+            )
+            .join('')
+          return `<tr>${cells}</tr>`
+        })
+        .join('')
+
+      return `
+        <section style="margin:18px 0;overflow-x:auto;border:1.5px solid ${colors.divider};border-radius:18px 12px 20px 14px;">
+          <table style="width:100%;border-collapse:collapse;border-spacing:0;">
+            <thead><tr>${headerCells}</tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </section>
+      `
     },
 
     renderBlockquote(content: string, ctx: RenderContext): string {
@@ -145,7 +260,7 @@ export const swimmingPoolTheme: LayoutTheme = {
       }
       return `
         <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
-          <section style="background:#FFFFFF;border-radius:22px 14px 26px 16px;padding:8px;border:1.5px solid ${colors.divider};box-shadow:0 4px 14px -6px ${hexToRgba(colors.headingDecor, 0.22)};">
+          <section style="background:${colors.tableAccent};border-radius:22px 14px 26px 16px;padding:8px;border:1.5px solid ${colors.divider};box-shadow:0 4px 14px -6px ${hexToRgba(colors.headingDecor, 0.22)};">
             <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;border-radius:16px 10px 18px 12px;display:block;margin:0 auto;" />
           </section>
           ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};">〰 ${escapeHtml(text)}</figcaption>` : ''}
@@ -166,9 +281,9 @@ export const swimmingPoolTheme: LayoutTheme = {
       const bodyHtml = formatEndingHtml(ending, authorName, colors.headingDecor)
 
       return `
-        <section style="margin:28px 0 8px 0;padding:16px 18px;background:#FFFFFF;border:1.5px solid ${colors.divider};border-top:3px solid ${colors.headingDecor};border-radius:26px 16px 28px 18px;box-shadow:0 4px 16px -8px ${hexToRgba(colors.headingDecor, 0.25)};">
+        <section style="margin:28px 0 8px 0;padding:16px 18px;background:${colors.tableAccent};border:1.5px solid ${colors.divider};border-top:3px solid ${colors.headingDecor};border-radius:26px 16px 28px 18px;box-shadow:0 4px 16px -8px ${hexToRgba(colors.headingDecor, 0.22)};">
           <section style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-            <span style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:1.6px;color:${colors.headingDecor};background:${colors.tableAccent};padding:3px 10px;border-radius:14px 10px 16px 8px;">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:1.6px;color:${colors.headingDecor};background:${colors.bg};padding:3px 10px;border-radius:14px 10px 16px 8px;">
               <span style="width:6px;height:6px;border-radius:50%;background:${colors.blockquoteAccent};display:inline-block;"></span>
               SPLASH · 泳池小记
             </span>

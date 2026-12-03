@@ -1,6 +1,5 @@
 export type ThemeId =
   | 'knowledge-card'
-  | 'book-notes'
   | 'swimming-pool'
   | 'social-feed'
   | 'editorial-journal'
@@ -65,6 +64,7 @@ export interface RenderContext {
   animated: boolean
   headingNumbering: HeadingNumbering
   colors: PaletteColors
+  isDarkBg: boolean
   fontSize: FontSizeOption
   author: string
   dateStr: string
@@ -109,6 +109,14 @@ export interface LayoutTheme {
   textMuted: string
   borderColor: string
   codeBorder?: string
+  bodyFontFamily?: string
+  headingFontFamily?: string
+  paragraphStyle?: {
+    lineHeight?: string
+    letterSpacing?: string
+    textAlign?: 'justify' | 'left'
+    marginBottom?: string
+  }
   slots: {
     renderBanner?: (title: string, ctx: RenderContext) => string
     renderToc?: (headings: string[], ctx: RenderContext) => string
@@ -116,6 +124,16 @@ export interface LayoutTheme {
     renderH3?: (content: string, h2Index: number, h3Index: number, ctx: RenderContext) => string
     renderH4?: (content: string, ctx: RenderContext) => string
     renderStrong?: (content: string, ctx: RenderContext) => string
+    renderEm?: (content: string, ctx: RenderContext) => string
+    renderInlineCode?: (text: string, ctx: RenderContext) => string
+    renderCodeBlock?: (linesHtml: string, lang: string, ctx: RenderContext) => string
+    renderList?: (items: string[], ordered: boolean, start: number, ctx: RenderContext) => string
+    renderTable?: (
+      headers: { html: string; align: string }[],
+      rows: { html: string; align: string }[][],
+      ctx: RenderContext
+    ) => string
+    renderLink?: (href: string, text: string, ctx: RenderContext) => string
     renderBlockquote?: (content: string, ctx: RenderContext) => string
     renderDivider?: (ctx: RenderContext) => string
     renderImage?: (href: string, text: string, ctx: RenderContext) => string

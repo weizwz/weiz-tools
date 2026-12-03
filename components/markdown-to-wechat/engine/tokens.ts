@@ -158,6 +158,31 @@ export function hexToRgba(hex: string, alpha: number): string {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
+export function isDarkHex(hex: string): boolean {
+  const clean = hex.replace('#', '')
+  const normalized =
+    clean.length === 3
+      ? clean
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : clean
+  if (normalized.length !== 6) return false
+  const r = parseInt(normalized.slice(0, 2), 16)
+  const g = parseInt(normalized.slice(2, 4), 16)
+  const b = parseInt(normalized.slice(4, 6), 16)
+  if ([r, g, b].some(Number.isNaN)) return false
+  return (r * 299 + g * 587 + b * 114) / 1000 < 140
+}
+
+export function getContrastTextColor(
+  bgHex: string,
+  lightText = '#FFFFFF',
+  darkText = '#111827'
+): string {
+  return isDarkHex(bgHex) ? lightText : darkText
+}
+
 export function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
 }

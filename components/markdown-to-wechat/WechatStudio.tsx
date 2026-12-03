@@ -58,7 +58,9 @@ export function WechatStudio() {
               ? 'swimming-pool'
               : (parsed.themeId as string) === 'ink-scroll'
                 ? 'ink-landscape'
-                : parsed.themeId
+                : (parsed.themeId as string) === 'book-notes'
+                  ? 'travel-postcard'
+                  : parsed.themeId
         const validThemeId = WECHAT_THEMES.some((t) => t.id === migratedThemeId)
           ? migratedThemeId
           : DEFAULT_DRAFT.themeId
