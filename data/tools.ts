@@ -25,7 +25,8 @@ export const tools: Tool[] = [
     category: 'Markdown',
     color: 'yellow',
     href: '/tools/markdown-to-wechat',
-    tags: ['Markdown', 'WeChat', '排版']
+    tags: ['Markdown', 'WeChat', '排版'],
+    previewImage: '/preview/md-to-wechat.png'
   },
   {
     id: 'oppo-widget-cover',
