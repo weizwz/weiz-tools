@@ -15,7 +15,7 @@ function renderSprocketRow(stripBg: string, holeBg: string, borderCol: string, c
   const holes = Array.from({ length: count })
     .map(
       () =>
-        `<span style="width:10px;height:6px;border-radius:1.5px;background:${holeBg};border:1px solid ${hexToRgba(borderCol, 0.55)};display:inline-block;"></span>`
+        `<span style="width:10px;height:6px;border-radius:1.5px;background:${holeBg};border:1px solid ${hexToRgba(borderCol, 0.7)};display:inline-block;"></span>`
     )
     .join('')
   return `<section style="background:${stripBg};padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:4px;">${holes}</section>`
@@ -50,16 +50,16 @@ export const filmStripTheme: LayoutTheme = {
       const authorLabel = author.trim() || DEFAULT_ARTICLE_META.author
       const category = meta.category.trim() || '35MM FILM'
       const avatar = meta.avatar.trim() || DEFAULT_ARTICLE_META.avatar
-      const barText = getContrastTextColor(colors.heading)
-      const tagBg = barText === '#FFFFFF' ? 'rgba(255,255,255,0.14)' : 'rgba(17,24,39,0.08)'
-      const tagBorder = barText === '#FFFFFF' ? 'rgba(255,255,255,0.24)' : 'rgba(17,24,39,0.22)'
+      const holeColor = hexToRgba(colors.heading, 0.7)
+      const tagBg = hexToRgba(colors.headingDecor, 0.14)
+      const tagBorder = hexToRgba(colors.headingDecor, 0.36)
       const avatarHtml = avatar
         ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorLabel)}" style="width:20px;height:20px;border-radius:2px;object-fit:cover;border:1px solid ${tagBorder};flex-shrink:0;" />`
         : ''
       const badges = resolveTagList(meta.tags)
         .map(
           (t) =>
-            `<span style="background:${tagBg};color:${barText};padding:2px 7px;border-radius:2px;font-size:9px;font-weight:600;font-family:${FILM_MONO_FONT};border:1px solid ${tagBorder};">${escapeHtml(t)}</span>`
+            `<span style="background:${tagBg};color:${colors.headingDecor};padding:2px 7px;border-radius:2px;font-size:9px;font-weight:600;font-family:${FILM_MONO_FONT};border:1px solid ${tagBorder};">${escapeHtml(t)}</span>`
         )
         .join('')
 
@@ -75,15 +75,15 @@ export const filmStripTheme: LayoutTheme = {
 
       return `
         <section style="margin:0 0 24px 0;background:${colors.bg};border:1.5px solid ${theme.borderColor};border-radius:4px;overflow:hidden;max-width:100%;box-sizing:border-box;">
-          ${renderSprocketRow(colors.tableAccent, colors.bg, colors.divider)}
+          ${renderSprocketRow(colors.tableAccent, holeColor, colors.bg)}
           <section style="padding:14px 14px 10px;">
             ${bannerFrame}
           </section>
-          ${renderSprocketRow(colors.tableAccent, colors.bg, colors.divider)}
-          <section style="background:${colors.heading};padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          ${renderSprocketRow(colors.tableAccent, holeColor, colors.bg)}
+          <section style="background:${colors.tableAccent};border-top:1px solid ${theme.borderColor};padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <section style="display:flex;align-items:center;gap:7px;">
               ${avatarHtml}
-              <p style="font-size:11.5px;color:${barText};margin:0;font-family:${FILM_MONO_FONT};">DIR. ${escapeHtml(authorLabel)}${dateStr ? ` · ${escapeHtml(dateStr)}` : ''}</p>
+              <p style="font-size:11.5px;color:${colors.heading};margin:0;font-family:${FILM_MONO_FONT};">DIR. ${escapeHtml(authorLabel)}${dateStr ? ` · ${escapeHtml(dateStr)}` : ''}</p>
             </section>
             <section style="display:flex;gap:5px;flex-wrap:wrap;">${badges}</section>
           </section>
@@ -190,13 +190,13 @@ export const filmStripTheme: LayoutTheme = {
       const codeBadge = motion.renderCodeBadge(colors, animated)
       return `
         <section style="margin:18px 0;border-radius:4px;overflow:hidden;background:${colors.inlineCodeBg};border:1px solid ${theme.borderColor};">
-          ${renderSprocketRow(colors.tableAccent, colors.bg, colors.divider, 12)}
+          ${renderSprocketRow(colors.tableAccent, hexToRgba(colors.heading, 0.7), colors.bg, 12)}
           <section style="display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:${colors.tableAccent};border-top:1px solid ${theme.borderColor};border-bottom:1px solid ${theme.borderColor};">
             <span style="font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:${colors.headingDecor};font-family:${FILM_MONO_FONT};">REEL · ${escapeHtml(lang || 'SCRIPT')}</span>
             <section style="flex-shrink:0;">${codeBadge}</section>
           </section>
           <section style="padding:12px 14px;">${linesHtml}</section>
-          ${renderSprocketRow(colors.tableAccent, colors.bg, colors.divider, 12)}
+          ${renderSprocketRow(colors.tableAccent, hexToRgba(colors.heading, 0.7), colors.bg, 12)}
         </section>
       `
     },
@@ -274,11 +274,11 @@ export const filmStripTheme: LayoutTheme = {
       return `
         <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
           <section style="background:${colors.tableAccent};border-radius:4px;overflow:hidden;border:1px solid ${theme.borderColor};">
-            ${renderSprocketRow(colors.tableAccent, colors.bg, colors.divider)}
+            ${renderSprocketRow(colors.tableAccent, hexToRgba(colors.heading, 0.7), colors.bg)}
             <section style="padding:4px 8px;">
               <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;border-radius:2px;display:block;margin:0 auto;" />
             </section>
-            ${renderSprocketRow(colors.tableAccent, colors.bg, colors.divider)}
+            ${renderSprocketRow(colors.tableAccent, hexToRgba(colors.heading, 0.7), colors.bg)}
           </section>
           ${text ? `<figcaption style="margin-top:8px;font-size:12px;color:${theme.textMuted};font-family:${FILM_MONO_FONT};">[ ${escapeHtml(text)} ]</figcaption>` : ''}
         </figure>
@@ -299,7 +299,7 @@ export const filmStripTheme: LayoutTheme = {
 
       return `
         <section style="margin:28px 0 8px 0;background:${colors.tableAccent};border:1.5px solid ${theme.borderColor};border-radius:4px;overflow:hidden;">
-          ${renderSprocketRow(colors.tableAccent, colors.bg, colors.divider)}
+          ${renderSprocketRow(colors.tableAccent, hexToRgba(colors.heading, 0.7), colors.bg)}
           <section style="padding:14px 16px;">
             <section style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid ${theme.borderColor};">
               <span style="font-size:10px;font-weight:800;letter-spacing:1.8px;color:${colors.headingDecor};font-family:${FILM_MONO_FONT};">END CREDITS · 演职员表</span>

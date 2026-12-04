@@ -307,10 +307,10 @@ function buildSquareBody(
     }
 
     case 'film-strip': {
-      const filmBarText = getContrastTextColor(colors.heading)
+      const holeColor = hexToRgba(colors.heading, 0.7)
       return `
         <section style="width:100%;height:100%;background:${colors.bg};display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">
-          ${renderFilmSprocket(colors.tableAccent, colors.bg, colors.divider)}
+          ${renderFilmSprocket(colors.tableAccent, holeColor, colors.divider)}
           <section style="flex:1;min-height:0;padding:6px 0 4px;display:flex;flex-direction:column;justify-content:space-between;">
             ${renderSquareTopDecor(colors)}
             <section style="flex:1;padding:4px 16px;display:flex;flex-direction:column;justify-content:center;text-align:center;">
@@ -319,10 +319,10 @@ function buildSquareBody(
             </section>
             ${renderSquareBottomDecor(ctx)}
           </section>
-          ${renderFilmSprocket(colors.tableAccent, colors.bg, colors.divider)}
-          <section style="background:${colors.heading};padding:9px 16px;min-height:38px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
-            <span style="font-size:11px;color:${filmBarText};font-family:${MONO_FONT};">DIR. ${escapeHtml(authorLabel)}</span>
-            ${dateStr ? `<span style="font-size:10px;color:${filmBarText};opacity:0.8;font-family:${MONO_FONT};">${escapeHtml(dateStr)}</span>` : ''}
+          ${renderFilmSprocket(colors.tableAccent, holeColor, colors.divider)}
+          <section style="background:${colors.tableAccent};border-top:1px solid ${theme.borderColor};padding:9px 16px;min-height:38px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+            <span style="font-size:11px;color:${colors.heading};font-family:${MONO_FONT};">DIR. ${escapeHtml(authorLabel)}</span>
+            ${dateStr ? `<span style="font-size:10px;color:${theme.textMuted};font-family:${MONO_FONT};">${escapeHtml(dateStr)}</span>` : ''}
           </section>
         </section>
       `

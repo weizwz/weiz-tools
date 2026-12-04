@@ -119,6 +119,22 @@ export const POPULAR_PALETTES: ColorPalette[] = [
       inlineCodeBg: '#f2ecf6',
       blockquoteAccent: '#7339A3'
     }
+  },
+  {
+    id: 'midnight-black',
+    name: '午夜黑',
+    colors: {
+      bg: '#0B0F17',
+      heading: '#E6EDF3',
+      strong: '#E06C75',
+      headingDecor: '#3872D9',
+      divider: '#1E293B',
+      listMarker: '#5C93E8',
+      tableAccent: '#131A26',
+      inlineCodeText: '#93C5FD',
+      inlineCodeBg: '#162032',
+      blockquoteAccent: '#4E80DB'
+    }
   }
 ]
 
