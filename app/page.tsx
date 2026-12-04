@@ -291,13 +291,13 @@ export default function Home() {
                         </div>
 
                         {/* Row 2: Middle Preview Image Box */}
-                        <div className='relative h-28 w-full rounded-lg border border-border bg-secondary/70 group-hover:border-main/25 group-hover:bg-accent/40 overflow-hidden flex items-center justify-center select-none transition-colors duration-200'>
+                        <div className='p-1 relative h-28 w-full rounded-lg border border-border bg-secondary/70 group-hover:border-main/25 group-hover:bg-accent/40 overflow-hidden flex items-center justify-center select-none transition-colors duration-200'>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={previewSrc}
                             alt={toolName}
                             loading='lazy'
-                            className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.08] ${
+                            className={`w-full h-full rounded-lg transition-transform duration-500 group-hover:scale-[1.08] ${
                               isDefaultPreview ? 'object-contain p-2.5' : 'object-cover'
                             }`}
                           />
