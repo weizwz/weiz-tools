@@ -138,7 +138,7 @@ export const filmStripTheme: LayoutTheme = {
       const prefix =
         headingNumbering === 'numeric'
           ? `<span style="background:${colors.headingDecor};color:${frameText};font-family:${FILM_MONO_FONT};font-size:11px;font-weight:800;padding:3px 8px;border-radius:2px;flex-shrink:0;">SCENE ${num}</span>`
-          : `<span style="width:5px;height:18px;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
+          : `<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;"><rect x="3" y="10" width="18" height="10.5" rx="2" fill="${hexToRgba(colors.headingDecor, 0.16)}" stroke="${colors.headingDecor}" stroke-width="1.8"/><line x1="6.5" y1="14" x2="17.5" y2="14" stroke="${colors.headingDecor}" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/><line x1="6.5" y1="17" x2="13" y2="17" stroke="${colors.headingDecor}" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/><g transform="rotate(-14 3.5 9.5)"><rect x="3" y="5.5" width="18" height="3.8" rx="1" fill="${colors.headingDecor}" stroke="${colors.headingDecor}" stroke-width="1.2"/><path d="M6.5 5.5L8.5 9.3M11.5 5.5L13.5 9.3M16.5 5.5L18.5 9.3" stroke="${frameText}" stroke-width="1.6" stroke-linecap="round"/></g></svg></span>`
 
       return `
         <section style="margin:${marginTop} 0 14px 0;padding:9px 12px;background:${colors.tableAccent};border:1px solid ${theme.borderColor};border-radius:4px;max-width:100%;overflow:hidden;box-sizing:border-box;">

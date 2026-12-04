@@ -118,10 +118,21 @@ export const editorialJournalTheme: LayoutTheme = {
       const marginTop = index === 1 ? '20px' : '30px'
       const badge = motion.renderSectionBadge(colors, animated, index)
       const rail = `<section style="margin-top:4px;">${motion.renderSectionRail(colors, animated, index)}</section>`
-      const eyebrow =
-        headingNumbering === 'numeric'
-          ? `<span style="font-family:Georgia,serif;font-size:11px;font-weight:800;letter-spacing:2.2px;color:${colors.headingDecor};text-transform:uppercase;flex-shrink:0;">CHAPTER ${num}</span>`
-          : `<span style="font-family:Georgia,serif;font-size:11px;font-weight:800;letter-spacing:2.2px;color:${colors.headingDecor};text-transform:uppercase;flex-shrink:0;">SECTION</span>`
+      const eyebrow = `<span style="font-family:Georgia,serif;font-size:11px;font-weight:800;letter-spacing:2.2px;color:${colors.headingDecor};text-transform:uppercase;flex-shrink:0;">CHAPTER ${num}</span>`
+
+      if (headingNumbering !== 'numeric') {
+        const bookIcon = `<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;"><path d="M5 4.5C5 3.67 5.67 3 6.5 3H18.5C19.05 3 19.5 3.45 19.5 4V17.5H7C5.9 17.5 5 18.4 5 19.5V4.5Z" fill="${colors.tableAccent}" stroke="${colors.headingDecor}" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 19.5C5 20.33 5.67 21 6.5 21H19.5V17.5" stroke="${colors.headingDecor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="8.5" y1="3.5" x2="8.5" y2="17.5" stroke="${colors.headingDecor}" stroke-width="1.4"/><line x1="11.5" y1="8" x2="16" y2="8" stroke="${colors.headingDecor}" stroke-width="1.6" stroke-linecap="round"/><line x1="11.5" y1="11.5" x2="15" y2="11.5" stroke="${colors.headingDecor}" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/></svg></span>`
+        return `
+        <section style="margin:${marginTop} 0 14px 0;padding:8px 0 6px;border-top:1.5px solid ${colors.heading};max-width:100%;overflow:hidden;box-sizing:border-box;">
+          <section style="display:flex;align-items:center;gap:9px;">
+            ${bookIcon}
+            <h2 style="margin:0;font-size:${fontSize + 3}px;font-weight:900;color:${colors.heading};line-height:1.38;font-family:${SERIF_FONT};flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
+            <section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>
+          </section>
+          ${rail}
+        </section>
+      `
+      }
 
       return `
         <section style="margin:${marginTop} 0 14px 0;padding:8px 0 6px;border-top:1.5px solid ${colors.heading};max-width:100%;overflow:hidden;box-sizing:border-box;">

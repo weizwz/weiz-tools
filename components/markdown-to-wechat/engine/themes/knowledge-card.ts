@@ -131,7 +131,7 @@ export const knowledgeCardTheme: LayoutTheme = {
       const prefix =
         headingNumbering === 'numeric'
           ? `<span style="display:inline-flex;align-items:center;justify-content:center;background:${colors.tableAccent};color:${colors.headingDecor};border:1px solid ${hexToRgba(colors.headingDecor, 0.28)};font-size:13px;font-weight:800;font-family:Menlo,Monaco,Consolas,monospace;padding:3px 8px;border-radius:6px;flex-shrink:0;">${num}</span>`
-          : `<span style="width:5px;height:20px;border-radius:3px;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
+          : `<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;"><g transform="rotate(-10 12 12)"><rect x="4" y="5" width="16" height="14" rx="2.5" fill="${colors.tableAccent}" stroke="${colors.headingDecor}" stroke-width="1.8"/><line x1="7" y1="9.5" x2="14" y2="9.5" stroke="${colors.headingDecor}" stroke-width="1.8" stroke-linecap="round"/><line x1="7" y1="13" x2="17" y2="13" stroke="${colors.headingDecor}" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/><line x1="7" y1="16" x2="13" y2="16" stroke="${colors.headingDecor}" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/><circle cx="17" cy="9.5" r="1.2" fill="${colors.headingDecor}"/></g></svg></span>`
 
       return `
         <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;box-sizing:border-box;">

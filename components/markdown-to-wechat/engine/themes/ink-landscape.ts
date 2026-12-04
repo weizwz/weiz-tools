@@ -126,7 +126,7 @@ export const inkLandscapeTheme: LayoutTheme = {
       const prefix =
         headingNumbering === 'numeric'
           ? `<span style="background:${colors.strong};color:${sealText};font-size:12px;font-weight:800;padding:2px 6px;border-radius:2px;font-family:${INK_SERIF_FONT};flex-shrink:0;border:1px solid ${hexToRgba(colors.strong, 0.7)};">${num}</span>`
-          : `<span style="width:3px;height:18px;background:${colors.strong};flex-shrink:0;display:inline-block;"></span>`
+          : `<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;"><g transform="rotate(35 12 12)"><rect x="10.4" y="2" width="3.2" height="10.5" rx="1.4" fill="${colors.headingDecor}"/><rect x="10" y="12.2" width="4" height="1.8" rx="0.6" fill="${colors.strong}"/><path d="M10.1 14C9.5 16.5 10.2 19.6 12 22C13.8 19.6 14.5 16.5 13.9 14H10.1Z" fill="${colors.strong}"/></g></svg></span>`
 
       return `
         <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;box-sizing:border-box;">
