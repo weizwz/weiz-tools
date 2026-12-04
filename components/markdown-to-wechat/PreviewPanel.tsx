@@ -24,16 +24,7 @@ const WIDTH_OPTIONS: { label: string; value: PreviewWidth }[] = [
   { label: '大屏 440', value: 440 }
 ]
 
-export function PreviewPanel({
-  html,
-  bgColor,
-  issues,
-  previewWidth,
-  onPreviewWidthChange,
-  markdown,
-  articleTitle,
-  renderOptions
-}: PreviewPanelProps) {
+export function PreviewPanel({ html, bgColor, issues, previewWidth, onPreviewWidthChange, markdown, articleTitle, renderOptions }: PreviewPanelProps) {
   const [copied, setCopied] = useState(false)
   const [coverModalOpen, setCoverModalOpen] = useState(false)
   const previewRef = useRef<HTMLDivElement>(null)
@@ -130,9 +121,7 @@ export function PreviewPanel({
                 type='button'
                 onClick={() => onPreviewWidthChange(opt.value)}
                 className={`rounded-md px-2 py-0.5 text-xs transition-colors cursor-pointer ${
-                  previewWidth === opt.value
-                    ? 'bg-main text-white font-medium'
-                    : 'text-muted-foreground hover:text-foreground'
+                  previewWidth === opt.value ? 'bg-main text-white font-medium' : 'text-muted-foreground hover:text-foreground'
                 }`}>
                 {opt.label}
               </button>
@@ -156,14 +145,13 @@ export function PreviewPanel({
       {/* 居中手机预览画布 */}
       <div className='flex-1 min-h-0 overflow-y-auto px-4 py-6 sm:px-8'>
         <div
-          className='mx-auto border border-border shadow-sm overflow-hidden transition-[width,padding,background-color] duration-200'
+          className='mx-auto border border-border rounded-2xl shadow-sm overflow-hidden transition-[width,padding,background-color] duration-200'
           style={
             previewWidth === 'auto'
               ? { width: '520px', maxWidth: '100%', paddingLeft: '52px', paddingRight: '52px', backgroundColor: bgColor }
               : { width: `${previewWidth}px`, maxWidth: '100%', paddingLeft: '0px', paddingRight: '0px', backgroundColor: bgColor }
-          }
-        >
-          <div ref={previewRef} dangerouslySetInnerHTML={{ __html: html }} />
+          }>
+          <div ref={previewRef} dangerouslySetInnerHTML={{ __html: html }} className='p-4' />
         </div>
       </div>
 

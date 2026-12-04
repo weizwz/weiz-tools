@@ -171,9 +171,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
   const pLineHeight = pStyle.lineHeight || '1.85'
   const pLetterSpacing = pStyle.letterSpacing || '0.2px'
   const pTextAlign = pStyle.textAlign || 'justify'
-  const bodyFont =
-    theme.bodyFontFamily ||
-    "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"
+  const bodyFont = theme.bodyFontFamily || "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"
 
   renderer.paragraph = function ({ tokens: innerTokens }: Tokens.Paragraph) {
     const content = this.parser.parseInline(innerTokens)
@@ -218,9 +216,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
 
   renderer.list = function (token: Tokens.List) {
     const start = typeof token.start === 'number' ? token.start : 1
-    const items = token.items.map((item) =>
-      this.parser.parse(item.tokens).replace(/^<p[^>]*>([\s\S]*?)<\/p>\s*$/i, '$1')
-    )
+    const items = token.items.map((item) => this.parser.parse(item.tokens).replace(/^<p[^>]*>([\s\S]*?)<\/p>\s*$/i, '$1'))
     return slots.renderList(items, Boolean(token.ordered), start, ctx)
   }
 
@@ -278,7 +274,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
   const tailHtml = slots.renderTail(ctx)
 
   const fullHtml = `
-    <section id="wechat-article-root" style="padding:20px 12px;background-color:${colors.bg};font-family:${bodyFont};word-wrap:break-word;max-width:100%;overflow:hidden;box-sizing:border-box;">
+    <section id="wechat-article-root" style="background-color:${colors.bg};font-family:${bodyFont};word-wrap:break-word;max-width:100%;overflow:hidden;box-sizing:border-box;">
       ${bannerHtml}
       ${tocHtml}
       ${bodyHtml}
