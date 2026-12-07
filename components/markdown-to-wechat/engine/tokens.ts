@@ -191,11 +191,7 @@ export function isDarkHex(hex: string): boolean {
   return (r * 299 + g * 587 + b * 114) / 1000 < 140
 }
 
-export function getContrastTextColor(
-  bgHex: string,
-  lightText = '#FFFFFF',
-  darkText = '#111827'
-): string {
+export function getContrastTextColor(bgHex: string, lightText = '#FFFFFF', darkText = '#111827'): string {
   return isDarkHex(bgHex) ? lightText : darkText
 }
 
@@ -242,6 +238,9 @@ export const SAMPLE_MARKDOWN = `# AI 时代，如何打造一款好看的公众�
 ## 合理利用 AI 工具
 
 借助 \`Codex\`、\`Antigravity\` 等 AI 编程助手，可以把*重复的样式适配*和*微信内联 CSS 兼容*交给模型快速生成与迭代。
+
+> [!TIP] 建议
+> 在 Angent 里装合适的 SKILL 能有效提高 AI 帮你完成任务的效率，包括去 AI 味的 SKILL 等。
 
 ## 安装优秀的 Skill，参考项目架构排版
 

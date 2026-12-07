@@ -221,7 +221,7 @@ export const editorialJournalTheme: LayoutTheme = {
       const headerCells = headers
         .map(
           (cell) =>
-            `<th style="padding:9px 12px;border-top:2px solid ${colors.heading};border-bottom:1px solid ${colors.heading};color:${colors.heading};font-family:${SERIF_FONT};font-weight:800;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
+            `<th style="padding:9px 12px;border:none;border-top:2px solid ${colors.heading};border-bottom:1px solid ${colors.heading};color:${colors.heading};font-family:${SERIF_FONT};font-weight:800;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
         )
         .join('')
       const rowsHtml = rows
@@ -231,21 +231,14 @@ export const editorialJournalTheme: LayoutTheme = {
           const cells = row
             .map(
               (cell) =>
-                `<td style="padding:9px 12px;border-bottom:${borderBottom};color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
+                `<td style="padding:9px 12px;border:none;border-bottom:${borderBottom};color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
             )
             .join('')
           return `<tr>${cells}</tr>`
         })
         .join('')
 
-      return `
-        <section style="margin:18px 0;overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;border-spacing:0;">
-            <thead><tr>${headerCells}</tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </section>
-      `
+      return `<section style="margin:18px 0;overflow-x:auto;"><table style="width:100%;margin:0;border-collapse:collapse;border-spacing:0;"><thead><tr>${headerCells}</tr></thead><tbody>${rowsHtml}</tbody></table></section>`
     },
 
     renderBlockquote(content: string, ctx: RenderContext): string {

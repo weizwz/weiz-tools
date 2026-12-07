@@ -1,6 +1,14 @@
 import { isPlaceholderImageSrc } from '../motions/helpers'
 import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba } from '../tokens'
-import { RenderContext } from '../types'
+import { CalloutType, RenderContext } from '../types'
+
+const CALLOUT_ICON_PATHS: Record<CalloutType, string> = {
+  note: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  tip: '<path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>',
+  important: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v3M12 13h.01"/>',
+  warning: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+  caution: '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><path d="M12 8v4M12 16h.01"/>'
+}
 
 export const baseSlots = {
   renderH2(content: string, index: number, ctx: RenderContext): string {
@@ -129,14 +137,7 @@ export const baseSlots = {
       })
       .join('')
 
-    return `
-      <section style="margin:18px 0;overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;border-spacing:0;">
-          <thead><tr>${headerCells}</tr></thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      </section>
-    `
+    return `<section style="margin:18px 0;overflow-x:auto;"><table style="width:100%;margin:0;border-collapse:collapse;border-spacing:0;"><thead><tr>${headerCells}</tr></thead><tbody>${rowsHtml}</tbody></table></section>`
   },
 
   renderLink(href: string, text: string, ctx: RenderContext): string {
@@ -153,6 +154,15 @@ export const baseSlots = {
         ${content}
       </blockquote>
     `
+  },
+
+  renderCallout(type: CalloutType, title: string, content: string, ctx: RenderContext): string {
+    const { theme, colors, fontSize } = ctx
+    const accent = type === 'important' || type === 'warning' || type === 'caution' ? colors.strong : colors.blockquoteAccent
+    const bg = hexToRgba(accent, 0.06)
+    const border = hexToRgba(accent, 0.22)
+    const iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex-shrink:0;">${CALLOUT_ICON_PATHS[type]}</svg>`
+    return `<section style="margin:14px 0;padding:12px 16px;background:${bg};border:1px solid ${border};border-left:4px solid ${accent};border-radius:8px;color:${theme.text};font-size:${Math.max(13, fontSize - 1)}px;line-height:1.65;"><section style="display:flex;align-items:center;gap:6px;margin-bottom:${content ? '6px' : '0'};color:${accent};font-weight:700;font-size:${Math.max(13, fontSize - 1)}px;line-height:1.4;">${iconSvg}<span>${escapeHtml(title)}</span></section>${content}</section>`
   },
 
   renderDivider(ctx: RenderContext): string {

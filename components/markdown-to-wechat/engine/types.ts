@@ -11,6 +11,8 @@ export type ThemeId =
 
 export type HeadingNumbering = 'numeric' | 'none'
 
+export type CalloutType = 'note' | 'tip' | 'important' | 'warning' | 'caution'
+
 export type MotionId =
   | 'meridian-grid'
   | 'lotus-leap'
@@ -135,6 +137,7 @@ export interface LayoutTheme {
     ) => string
     renderLink?: (href: string, text: string, ctx: RenderContext) => string
     renderBlockquote?: (content: string, ctx: RenderContext) => string
+    renderCallout?: (type: CalloutType, title: string, content: string, ctx: RenderContext) => string
     renderDivider?: (ctx: RenderContext) => string
     renderImage?: (href: string, text: string, ctx: RenderContext) => string
     renderEnding?: (ctx: RenderContext) => string

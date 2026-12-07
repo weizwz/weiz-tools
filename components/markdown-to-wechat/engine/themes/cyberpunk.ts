@@ -226,14 +226,7 @@ export const cyberpunkTheme: LayoutTheme = {
         })
         .join('')
 
-      return `
-        <section style="margin:18px 0;overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;border-spacing:0;">
-            <thead><tr>${headerCells}</tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </section>
-      `
+      return `<section style="margin:18px 0;overflow-x:auto;"><table style="width:100%;margin:0;border-collapse:collapse;border-spacing:0;"><thead><tr>${headerCells}</tr></thead><tbody>${rowsHtml}</tbody></table></section>`
     },
 
     renderBlockquote(content: string, ctx: RenderContext): string {

@@ -4,7 +4,22 @@ import { getMotionById } from './motions'
 import { getThemeById } from './themes'
 import { baseSlots } from './themes/base'
 import { hexToRgba, isDarkHex, resolvePaletteColors } from './tokens'
-import { ComplianceIssue, PaletteColors, RenderContext, RenderOptions, RenderResult } from './types'
+import { CalloutType, ComplianceIssue, PaletteColors, RenderContext, RenderOptions, RenderResult } from './types'
+
+const CALLOUT_DEFAULT_TITLES: Record<CalloutType, string> = {
+  note: '提示',
+  tip: '建议',
+  important: '重要',
+  warning: '警告',
+  caution: '危险'
+}
+
+function compactBlockquoteHtml(html: string): string {
+  return html
+    .replace(/margin:0 0 [^;]+;/g, 'margin:0 0 6px 0;')
+    .replace(/line-height:[^;]+;/g, 'line-height:1.65;')
+    .replace(/(<p style="[^"]*margin:0 0 )6px( 0;[^"]*">)(?![\s\S]*<p )/i, '$10$2')
+}
 
 function buildHljsInlineColors(colors: PaletteColors, isDark: boolean): Record<string, string> {
   if (isDark) {
@@ -189,11 +204,19 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
 
   renderer.blockquote = function ({ tokens: innerTokens }: Tokens.Blockquote) {
     const raw = this.parser.parse(innerTokens).trim()
-    const compact = raw
-      .replace(/margin:0 0 [^;]+;/g, 'margin:0 0 6px 0;')
-      .replace(/line-height:[^;]+;/g, 'line-height:1.65;')
-      .replace(/(<p style="[^"]*margin:0 0 )6px( 0;[^"]*">)(?![\s\S]*<p )/i, '$10$2')
-    return slots.renderBlockquote(compact, ctx)
+    const calloutMatch = raw.match(
+      /^<p([^>]*)>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:[ \t]*([^\n<]*))?(?:<br\s*\/?>|\n)?([\s\S]*?)<\/p>([\s\S]*)$/i
+    )
+    if (calloutMatch) {
+      const type = calloutMatch[2].toLowerCase() as CalloutType
+      const title = calloutMatch[3]?.trim() || CALLOUT_DEFAULT_TITLES[type]
+      const firstBody = calloutMatch[4]?.trim()
+      const restHtml = calloutMatch[5]?.trim() || ''
+      const bodyRaw = `${firstBody ? `<p${calloutMatch[1]}>${firstBody}</p>` : ''}${restHtml}`
+      return slots.renderCallout(type, title, compactBlockquoteHtml(bodyRaw), ctx)
+    }
+
+    return slots.renderBlockquote(compactBlockquoteHtml(raw), ctx)
   }
 
   renderer.codespan = ({ text }: Tokens.Codespan) => slots.renderInlineCode(text, ctx)

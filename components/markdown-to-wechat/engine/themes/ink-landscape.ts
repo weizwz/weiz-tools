@@ -213,30 +213,23 @@ export const inkLandscapeTheme: LayoutTheme = {
       const { theme, colors, fontSize } = ctx
       const headerCells = headers
         .map(
-          (cell) =>
-            `<th style="padding:9px 12px;border:1px solid ${theme.borderColor};background:${colors.tableAccent};color:${colors.heading};font-family:${INK_SERIF_FONT};font-weight:800;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
+          (cell, cIdx) =>
+            `<th style="padding:9px 12px;border:none;${cIdx > 0 ? `border-left:1px solid ${theme.borderColor};` : ''}background:${colors.tableAccent};color:${colors.heading};font-family:${INK_SERIF_FONT};font-weight:800;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
         )
         .join('')
       const rowsHtml = rows
         .map((row) => {
           const cells = row
             .map(
-              (cell) =>
-                `<td style="padding:9px 12px;border:1px solid ${theme.borderColor};color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
+              (cell, cIdx) =>
+                `<td style="padding:9px 12px;border:none;border-top:1px solid ${theme.borderColor};${cIdx > 0 ? `border-left:1px solid ${theme.borderColor};` : ''}color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
             )
             .join('')
           return `<tr>${cells}</tr>`
         })
         .join('')
 
-      return `
-        <section style="margin:18px 0;overflow-x:auto;border:1px solid ${colors.heading};">
-          <table style="width:100%;border-collapse:collapse;border-spacing:0;">
-            <thead><tr>${headerCells}</tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </section>
-      `
+      return `<section style="margin:18px 0;border:1px solid ${colors.heading};overflow:hidden;"><section style="overflow-x:auto;"><table style="width:100%;margin:0;border-collapse:collapse;border-spacing:0;"><thead><tr>${headerCells}</tr></thead><tbody>${rowsHtml}</tbody></table></section></section>`
     },
 
     renderBlockquote(content: string, ctx: RenderContext): string {

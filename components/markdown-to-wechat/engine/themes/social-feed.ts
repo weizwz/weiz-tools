@@ -223,29 +223,23 @@ export const socialFeedTheme: LayoutTheme = {
       const headerCells = headers
         .map(
           (cell) =>
-            `<th style="padding:10px 12px;border-bottom:1px solid ${theme.borderColor};background:${colors.tableAccent};color:${colors.heading};font-weight:700;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
+            `<th style="padding:10px 12px;border:none;border-bottom:1px solid ${theme.borderColor};background:${colors.tableAccent};color:${colors.heading};font-weight:700;text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</th>`
         )
         .join('')
       const rowsHtml = rows
-        .map((row) => {
+        .map((row, rIdx) => {
+          const borderBottom = rIdx === rows.length - 1 ? 'none' : `1px solid ${theme.borderColor}`
           const cells = row
             .map(
               (cell) =>
-                `<td style="padding:9px 12px;border-bottom:1px solid ${theme.borderColor};color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
+                `<td style="padding:9px 12px;border:none;border-bottom:${borderBottom};color:${theme.text};text-align:${cell.align || 'left'};font-size:${fontSize - 1}px;">${cell.html}</td>`
             )
             .join('')
           return `<tr>${cells}</tr>`
         })
         .join('')
 
-      return `
-        <section style="margin:18px 0;overflow-x:auto;border:1px solid ${theme.borderColor};border-radius:14px;">
-          <table style="width:100%;border-collapse:collapse;border-spacing:0;">
-            <thead><tr>${headerCells}</tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </section>
-      `
+      return `<section style="margin:18px 0;border:1px solid ${theme.borderColor};border-radius:14px;overflow:hidden;"><section style="overflow-x:auto;"><table style="width:100%;margin:0;border-collapse:collapse;border-spacing:0;"><thead><tr>${headerCells}</tr></thead><tbody>${rowsHtml}</tbody></table></section></section>`
     },
 
     renderBlockquote(content: string, ctx: RenderContext): string {
