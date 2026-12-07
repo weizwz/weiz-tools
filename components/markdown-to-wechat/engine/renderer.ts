@@ -189,6 +189,10 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
   const bodyFont = theme.bodyFontFamily || "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"
 
   renderer.paragraph = function ({ tokens: innerTokens }: Tokens.Paragraph) {
+    const nonEmptyTokens = innerTokens.filter((t) => !(t.type === 'text' && !t.text.trim()))
+    if (nonEmptyTokens.length === 1 && nonEmptyTokens[0].type === 'image') {
+      return this.parser.parseInline(nonEmptyTokens)
+    }
     const content = this.parser.parseInline(innerTokens)
     return `<p style="margin:0 0 ${pMarginBottom} 0;font-size:${baseFont}px;line-height:${pLineHeight};color:${theme.text};letter-spacing:${pLetterSpacing};text-align:${pTextAlign};">${content}</p>`
   }
