@@ -4,14 +4,14 @@ import { Button } from '@/components/ui/button'
 import { Download, FileText, Trash2 } from 'lucide-react'
 import { ArticleMetaPopover } from './ArticleMetaPopover'
 import { ThemeSelector } from './ThemeSelector'
-import { ArticleMeta, CustomColors, FontSizeOption, HeadingNumbering, MotionId, ThemeId } from './engine/types'
+import { ArticleMeta, CustomColors, FontSizeOption, HeadingNumbering, MotionId, MotionLevel, ThemeId } from './engine/types'
 
 interface EditorPanelProps {
   markdown: string
   meta: ArticleMeta
   themeId: ThemeId
   motionId: MotionId
-  animated: boolean
+  motionLevel: MotionLevel
   headingNumbering: HeadingNumbering
   paletteId: string
   customColors: CustomColors
@@ -22,7 +22,7 @@ interface EditorPanelProps {
   onMetaChange: (meta: ArticleMeta) => void
   onThemeChange: (id: ThemeId) => void
   onMotionChange: (id: MotionId) => void
-  onAnimatedChange: (animated: boolean) => void
+  onMotionLevelChange: (level: MotionLevel) => void
   onHeadingNumberingChange: (mode: HeadingNumbering) => void
   onPaletteChange: (paletteId: string) => void
   onCustomColorsChange: (colors: CustomColors) => void
@@ -37,7 +37,7 @@ export function EditorPanel({
   meta,
   themeId,
   motionId,
-  animated,
+  motionLevel,
   headingNumbering,
   paletteId,
   customColors,
@@ -48,7 +48,7 @@ export function EditorPanel({
   onMetaChange,
   onThemeChange,
   onMotionChange,
-  onAnimatedChange,
+  onMotionLevelChange,
   onHeadingNumberingChange,
   onPaletteChange,
   onCustomColorsChange,
@@ -68,14 +68,14 @@ export function EditorPanel({
           <ThemeSelector
             themeId={themeId}
             motionId={motionId}
-            animated={animated}
+            motionLevel={motionLevel}
             headingNumbering={headingNumbering}
             paletteId={paletteId}
             customColors={customColors}
             fontSize={fontSize}
             onThemeChange={onThemeChange}
             onMotionChange={onMotionChange}
-            onAnimatedChange={onAnimatedChange}
+            onMotionLevelChange={onMotionLevelChange}
             onHeadingNumberingChange={onHeadingNumberingChange}
             onPaletteChange={onPaletteChange}
             onCustomColorsChange={onCustomColorsChange}

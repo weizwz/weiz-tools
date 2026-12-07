@@ -16,16 +16,7 @@ interface PaletteMenuProps {
   onCustomColorsChange: (colors: CustomColors) => void
 }
 
-export function PaletteMenu({
-  activeTheme,
-  paletteId,
-  customColors,
-  isOpen,
-  onToggle,
-  onClose,
-  onPaletteChange,
-  onCustomColorsChange
-}: PaletteMenuProps) {
+export function PaletteMenu({ activeTheme, paletteId, customColors, isOpen, onToggle, onClose, onPaletteChange, onCustomColorsChange }: PaletteMenuProps) {
   const [showCustomEditor, setShowCustomEditor] = useState(false)
 
   const themePalettes = getThemePalettes(activeTheme)
@@ -52,15 +43,17 @@ export function PaletteMenu({
       <button
         type='button'
         onClick={onToggle}
-        className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
-        <span className='text-muted-foreground'>配色</span>
-        <span className='flex items-center -space-x-1'>
-          {[resolvedColors.bg, resolvedColors.headingDecor, resolvedColors.strong, resolvedColors.tableAccent].map((c, idx) => (
-            <span key={idx} className='h-3 w-3 rounded-full border border-background' style={{ backgroundColor: c }} />
-          ))}
+        className='inline-flex w-42 items-center justify-between gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
+        <span className='flex min-w-0 items-center gap-1.5'>
+          <span className='shrink-0 text-muted-foreground'>配色</span>
+          <span className='flex shrink-0 items-center -space-x-1'>
+            {[resolvedColors.bg, resolvedColors.headingDecor, resolvedColors.strong, resolvedColors.tableAccent].map((c, idx) => (
+              <span key={idx} className='h-3 w-3 rounded-full border border-background' style={{ backgroundColor: c }} />
+            ))}
+          </span>
+          <span className='truncate font-medium text-foreground'>{activePaletteName}</span>
         </span>
-        <span className='font-medium text-foreground'>{activePaletteName}</span>
-        <ChevronDown className='h-3 w-3 text-muted-foreground' />
+        <ChevronDown className='h-3 w-3 shrink-0 text-muted-foreground' />
       </button>
 
       {isOpen && (
@@ -83,9 +76,7 @@ export function PaletteMenu({
                     onClose()
                   }}
                   className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'border-main bg-accent/60'
-                      : 'border-border hover:border-main/40 hover:bg-secondary/60'
+                    isSelected ? 'border-main bg-accent/60' : 'border-border hover:border-main/40 hover:bg-secondary/60'
                   }`}>
                   <div className='flex shrink-0 items-center -space-x-1'>
                     {[p.colors.bg, p.colors.headingDecor, p.colors.strong, p.colors.tableAccent].map((c, idx) => (
@@ -97,10 +88,7 @@ export function PaletteMenu({
               )
             })}
 
-            <div
-              className={`rounded-lg border transition-colors ${
-                paletteId === 'custom' ? 'border-main bg-accent/60' : 'border-border'
-              }`}>
+            <div className={`rounded-lg border transition-colors ${paletteId === 'custom' ? 'border-main bg-accent/60' : 'border-border'}`}>
               <div className='flex items-center justify-between px-3 py-2'>
                 <button
                   type='button'

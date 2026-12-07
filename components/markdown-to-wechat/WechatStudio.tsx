@@ -6,7 +6,7 @@ import { PreviewPanel } from './PreviewPanel'
 import { renderWechatArticle } from './engine/renderer'
 import { WECHAT_THEMES } from './engine/themes'
 import { DEFAULT_ARTICLE_META, SAMPLE_MARKDOWN } from './engine/tokens'
-import { ArticleMeta, CustomColors, FontSizeOption, HeadingNumbering, MotionId, PreviewWidth, RenderOptions, ThemeId } from './engine/types'
+import { ArticleMeta, CustomColors, FontSizeOption, HeadingNumbering, MotionId, MotionLevel, PreviewWidth, RenderOptions, ThemeId } from './engine/types'
 import { exportHtmlFile } from './engine/wechat-inline'
 
 const STORAGE_KEY = 'weiz-tools:wechat-layout-draft-v5'
@@ -16,6 +16,7 @@ interface DraftState {
   meta: ArticleMeta
   themeId: ThemeId
   motionId: MotionId
+  motionLevel: MotionLevel
   animated: boolean
   headingNumbering: HeadingNumbering
   paletteId: string
@@ -29,6 +30,7 @@ const DEFAULT_DRAFT: DraftState = {
   meta: DEFAULT_ARTICLE_META,
   themeId: 'knowledge-card',
   motionId: 'meridian-grid',
+  motionLevel: 4,
   animated: true,
   headingNumbering: 'numeric',
   paletteId: 'default',
@@ -64,10 +66,18 @@ export function WechatStudio() {
         const validThemeId = WECHAT_THEMES.some((t) => t.id === migratedThemeId)
           ? migratedThemeId
           : DEFAULT_DRAFT.themeId
+        const migratedMotionLevel: MotionLevel =
+          parsed.motionLevel && [1, 2, 3, 4].includes(parsed.motionLevel)
+            ? parsed.motionLevel
+            : parsed.animated === false
+              ? 3
+              : 4
         setDraft((prev) => ({
           ...prev,
           ...parsed,
           themeId: validThemeId as ThemeId,
+          motionLevel: migratedMotionLevel,
+          animated: migratedMotionLevel === 4,
           headingNumbering: parsed.headingNumbering || DEFAULT_DRAFT.headingNumbering,
           meta: {
             ...mergedMeta,
@@ -103,7 +113,8 @@ export function WechatStudio() {
     () => ({
       themeId: draft.themeId,
       motionId: draft.motionId,
-      animated: draft.animated,
+      motionLevel: draft.motionLevel,
+      animated: draft.motionLevel === 4,
       headingNumbering: draft.headingNumbering,
       paletteId: draft.paletteId,
       customColors: draft.customColors,
@@ -113,7 +124,7 @@ export function WechatStudio() {
     [
       draft.themeId,
       draft.motionId,
-      draft.animated,
+      draft.motionLevel,
       draft.headingNumbering,
       draft.paletteId,
       draft.customColors,
@@ -134,7 +145,7 @@ export function WechatStudio() {
         meta={draft.meta}
         themeId={draft.themeId}
         motionId={draft.motionId}
-        animated={draft.animated}
+        motionLevel={draft.motionLevel}
         headingNumbering={draft.headingNumbering}
         paletteId={draft.paletteId}
         customColors={draft.customColors}
@@ -145,7 +156,7 @@ export function WechatStudio() {
         onMetaChange={(meta) => setDraft((prev) => ({ ...prev, meta }))}
         onThemeChange={(themeId) => setDraft((prev) => ({ ...prev, themeId }))}
         onMotionChange={(motionId) => setDraft((prev) => ({ ...prev, motionId }))}
-        onAnimatedChange={(animated) => setDraft((prev) => ({ ...prev, animated }))}
+        onMotionLevelChange={(motionLevel) => setDraft((prev) => ({ ...prev, motionLevel, animated: motionLevel === 4 }))}
         onHeadingNumberingChange={(headingNumbering) =>
           setDraft((prev) => ({ ...prev, headingNumbering }))
         }

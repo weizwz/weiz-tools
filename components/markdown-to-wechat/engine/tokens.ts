@@ -1,4 +1,4 @@
-import { ArticleMeta, ColorPalette, CustomColors, LayoutTheme, PaletteColorKey, PaletteColors } from './types'
+import { ArticleMeta, ColorPalette, CustomColors, FontSizeOption, LayoutTheme, PaletteColorKey, PaletteColors } from './types'
 
 export const DEFAULT_ARTICLE_META: ArticleMeta = {
   avatar: '',
@@ -137,6 +137,40 @@ export const POPULAR_PALETTES: ColorPalette[] = [
     }
   }
 ]
+
+export interface TypographyMetrics {
+  lineHeight: string
+  letterSpacing: string
+  paragraphMarginBottom: string
+  listItemMarginBottom: string
+  listBlockMarginBottom: string
+  h2MarginTopFirst: string
+  h2MarginTop: string
+  h2MarginBottom: string
+  h3MarginTop: string
+  h3MarginBottom: string
+  h4MarginTop: string
+  h4MarginBottom: string
+  imageMarginY: string
+}
+
+export function getTypographyMetrics(fontSize: FontSizeOption | number): TypographyMetrics {
+  return {
+    lineHeight: '1.85',
+    letterSpacing: '0.3px',
+    paragraphMarginBottom: `${Math.round(fontSize * 1.2)}px`,
+    listItemMarginBottom: `${Math.round(fontSize * 0.65)}px`,
+    listBlockMarginBottom: `${Math.round(fontSize * 1.2)}px`,
+    h2MarginTopFirst: `${Math.round(fontSize * 1.8)}px`,
+    h2MarginTop: `${Math.round(fontSize * 3.1)}px`,
+    h2MarginBottom: `${Math.round(fontSize * 1.4)}px`,
+    h3MarginTop: `${Math.round(fontSize * 1.9)}px`,
+    h3MarginBottom: `${Math.round(fontSize * 0.8)}px`,
+    h4MarginTop: `${Math.round(fontSize * 1.4)}px`,
+    h4MarginBottom: `${Math.round(fontSize * 0.55)}px`,
+    imageMarginY: '28px'
+  }
+}
 
 export function getThemePalettes(theme: LayoutTheme): ColorPalette[] {
   return [

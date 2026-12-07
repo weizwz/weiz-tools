@@ -204,10 +204,13 @@ export function imagePlaceholderHtml(
   const borderCol = hexToRgba(primary, 0.34)
   const bgTint = hexToRgba(primary, 0.03)
   const labelText = caption.trim() || `${presetName} · 图片待补充`
+  const centerBlock = centerSvg
+    ? `<section style="width:156px;margin:0 auto 14px;">${centerSvg}</section>`
+    : ''
   return `
-    <figure style="margin:18px 0;">
+    <figure style="margin:28px 0;">
       <section style="background:${bgTint};border:1px solid ${borderCol};border-radius:6px;padding:28px 18px 24px;text-align:center;">
-        <section style="width:156px;margin:0 auto 14px;">${centerSvg}</section>
+        ${centerBlock}
         <p style="margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:2.4px;color:${accent};text-transform:uppercase;">VISUAL SLOT / ${escapeHtml(ratio)}</p>
         <p style="margin:0;font-size:14px;font-weight:700;color:${ink};line-height:1.5;">${escapeHtml(labelText)}</p>
       </section>

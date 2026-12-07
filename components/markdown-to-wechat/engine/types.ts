@@ -28,6 +28,8 @@ export type PreviewWidth = 'auto' | 375 | 402 | 440
 
 export type FontSizeOption = 14 | 15 | 16 | 17
 
+export type MotionLevel = 1 | 2 | 3 | 4
+
 export interface PaletteColors {
   bg: string // 正文底色
   heading: string // 标题
@@ -63,6 +65,7 @@ export interface ArticleMeta {
 export interface RenderContext {
   theme: LayoutTheme
   motion: MotionPreset
+  motionLevel: MotionLevel
   animated: boolean
   headingNumbering: HeadingNumbering
   colors: PaletteColors
@@ -148,6 +151,7 @@ export interface LayoutTheme {
 export interface RenderOptions {
   themeId: ThemeId
   motionId: MotionId
+  motionLevel?: MotionLevel
   animated: boolean
   headingNumbering?: HeadingNumbering
   paletteId: string

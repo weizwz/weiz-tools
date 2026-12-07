@@ -4,6 +4,7 @@ import {
   escapeHtml,
   formatEndingHtml,
   getContrastTextColor,
+  getTypographyMetrics,
   hexToRgba,
   resolveTagList
 } from '../tokens'
@@ -130,10 +131,12 @@ export const filmStripTheme: LayoutTheme = {
 
     renderH2(content: string, index: number, ctx: RenderContext): string {
       const { colors, fontSize, motion, animated, headingNumbering, theme } = ctx
+      const m = getTypographyMetrics(fontSize)
       const num = String(index).padStart(2, '0')
-      const marginTop = index === 1 ? '18px' : '28px'
+      const marginTop = index === 1 ? m.h2MarginTopFirst : m.h2MarginTop
       const badge = motion.renderSectionBadge(colors, animated, index)
-      const rail = `<section style="margin-top:4px;">${motion.renderSectionRail(colors, animated, index)}</section>`
+      const railSvg = motion.renderSectionRail(colors, animated, index)
+      const rail = railSvg ? `<section style="margin-top:4px;">${railSvg}</section>` : ''
       const frameText = getContrastTextColor(colors.headingDecor)
       const prefix =
         headingNumbering === 'numeric'
@@ -141,11 +144,11 @@ export const filmStripTheme: LayoutTheme = {
           : `<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;"><rect x="3" y="10" width="18" height="10.5" rx="2" fill="${hexToRgba(colors.headingDecor, 0.16)}" stroke="${colors.headingDecor}" stroke-width="1.8"/><line x1="6.5" y1="14" x2="17.5" y2="14" stroke="${colors.headingDecor}" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/><line x1="6.5" y1="17" x2="13" y2="17" stroke="${colors.headingDecor}" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/><g transform="rotate(-14 3.5 9.5)"><rect x="3" y="5.5" width="18" height="3.8" rx="1" fill="${colors.headingDecor}" stroke="${colors.headingDecor}" stroke-width="1.2"/><path d="M6.5 5.5L8.5 9.3M11.5 5.5L13.5 9.3M16.5 5.5L18.5 9.3" stroke="${frameText}" stroke-width="1.6" stroke-linecap="round"/></g></svg></span>`
 
       return `
-        <section style="margin:${marginTop} 0 14px 0;padding:9px 12px;background:${colors.tableAccent};border:1px solid ${theme.borderColor};border-radius:4px;max-width:100%;overflow:hidden;box-sizing:border-box;">
+        <section style="margin:${marginTop} 0 ${m.h2MarginBottom} 0;padding:9px 12px;background:${colors.tableAccent};border:1px solid ${theme.borderColor};border-radius:4px;max-width:100%;overflow:hidden;box-sizing:border-box;">
           <section style="display:flex;align-items:center;gap:10px;">
             ${prefix}
             <h2 style="margin:0;font-size:${fontSize + 2}px;font-weight:800;color:${colors.heading};line-height:1.4;flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
-            <section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>
+            ${badge ? `<section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>` : ''}
           </section>
           ${rail}
         </section>
@@ -154,12 +157,16 @@ export const filmStripTheme: LayoutTheme = {
 
     renderH3(content: string, h2Index: number, h3Index: number, ctx: RenderContext): string {
       const { colors, fontSize, motion, animated, headingNumbering } = ctx
+      const m = getTypographyMetrics(fontSize)
+      const markerSvg = motion.renderH3Marker(colors, animated)
       const prefix =
         headingNumbering === 'numeric' && h2Index > 0
           ? `<span style="flex-shrink:0;font-family:${FILM_MONO_FONT};font-size:${Math.max(11, fontSize - 2)}px;font-weight:700;color:${colors.headingDecor};">CUT ${h2Index}.${h3Index}</span>`
-          : `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${motion.renderH3Marker(colors, animated)}</span>`
+          : markerSvg
+            ? `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${markerSvg}</span>`
+            : `<span style="width:5px;height:5px;border-radius:50%;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
       return `
-        <section style="margin:22px 0 10px 0;display:flex;align-items:center;gap:8px;max-width:100%;">
+        <section style="margin:${m.h3MarginTop} 0 ${m.h3MarginBottom} 0;display:flex;align-items:center;gap:8px;max-width:100%;">
           ${prefix}
           <h3 style="margin:0;font-size:${fontSize + 1}px;line-height:1.45;font-weight:700;color:${colors.heading};flex:1;min-width:0;word-break:break-word;">${content}</h3>
         </section>
@@ -168,8 +175,9 @@ export const filmStripTheme: LayoutTheme = {
 
     renderH4(content: string, ctx: RenderContext): string {
       const { colors, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       return `
-        <section style="margin:16px 0 6px 0;display:flex;align-items:center;gap:7px;max-width:100%;">
+        <section style="margin:${m.h4MarginTop} 0 ${m.h4MarginBottom} 0;display:flex;align-items:center;gap:7px;max-width:100%;">
           <span style="font-family:${FILM_MONO_FONT};font-size:${Math.max(10, fontSize - 3)}px;font-weight:700;color:${colors.headingDecor};flex-shrink:0;">[NOTE]</span>
           <h4 style="margin:0;font-size:${fontSize}px;font-weight:700;color:${colors.heading};line-height:1.45;flex:1;min-width:0;word-break:break-word;">${content}</h4>
         </section>
@@ -182,7 +190,7 @@ export const filmStripTheme: LayoutTheme = {
 
     renderInlineCode(text: string, ctx: RenderContext): string {
       const { colors, fontSize } = ctx
-      return `<span style="padding:1px 6px;margin:0 2px;border-radius:2px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};border:1px solid ${hexToRgba(colors.headingDecor, 0.38)};font-family:${FILM_MONO_FONT};font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
+      return `<span style="padding:1px 6px;margin:0 2px;border-radius:2px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};font-family:${FILM_MONO_FONT};font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
     },
 
     renderCodeBlock(linesHtml: string, lang: string, ctx: RenderContext): string {
@@ -203,20 +211,21 @@ export const filmStripTheme: LayoutTheme = {
 
     renderList(items: string[], ordered: boolean, start: number, ctx: RenderContext): string {
       const { theme, colors, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       const listHtml = items
         .map((body, idx) => {
           const marker = ordered
             ? `<span style="flex-shrink:0;min-width:24px;font-family:${FILM_MONO_FONT};font-size:12px;font-weight:800;color:${colors.listMarker};margin-right:4px;">${String(start + idx).padStart(2, '0')}/</span>`
             : `<span style="flex-shrink:0;min-width:14px;color:${colors.listMarker};font-size:11px;margin-top:3px;margin-right:6px;">▪</span>`
           return `
-            <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.75;color:${theme.text};font-size:${fontSize}px;">
+            <section style="display:flex;align-items:flex-start;margin:0 0 ${m.listItemMarginBottom} 0;line-height:${m.lineHeight};letter-spacing:${m.letterSpacing};color:${theme.text};font-size:${fontSize}px;">
               ${marker}
               <section style="flex:1;min-width:0;">${body}</section>
             </section>
           `
         })
         .join('')
-      return `<section style="margin:0 0 16px 0;">${listHtml}</section>`
+      return `<section style="margin:0 0 ${m.listBlockMarginBottom} 0;">${listHtml}</section>`
     },
 
     renderTable(
@@ -250,22 +259,26 @@ export const filmStripTheme: LayoutTheme = {
     renderBlockquote(content: string, ctx: RenderContext): string {
       const { theme, colors, fontSize, motion, animated } = ctx
       const decor = motion.renderBlockquoteDecor(colors, animated)
+      const decorHtml = decor
+        ? `<section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>`
+        : ''
       return `
         <section style="margin:14px 0;padding:12px 16px;background:${colors.tableAccent};border-top:1px solid ${theme.borderColor};border-bottom:1px solid ${theme.borderColor};border-left:4px solid ${colors.blockquoteAccent};border-radius:3px;color:${theme.text};font-size:${Math.max(13, fontSize - 1)}px;line-height:1.68;">
-          <section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>
+          ${decorHtml}
           ${content}
         </section>
       `
     },
 
     renderImage(href: string, text: string, ctx: RenderContext): string {
-      const { theme, colors, motion, animated } = ctx
+      const { theme, colors, motion, animated, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       const placeholderHtml = motion.renderImagePlaceholder(text, '16:9', colors, animated)
       if (isPlaceholderImageSrc(href)) {
         return placeholderHtml
       }
       return `
-        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
+        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:${m.imageMarginY} 0;text-align:center;">
           <section style="background:${colors.tableAccent};border-radius:4px;overflow:hidden;border:1px solid ${theme.borderColor};">
             ${renderSprocketRow(colors.tableAccent, hexToRgba(colors.heading, 0.7), colors.bg)}
             <section style="padding:4px 8px;">

@@ -1,5 +1,5 @@
 import { isPlaceholderImageSrc } from '../motions/helpers'
-import { DEFAULT_ARTICLE_META, escapeHtml, hexToRgba } from '../tokens'
+import { DEFAULT_ARTICLE_META, escapeHtml, getTypographyMetrics, hexToRgba } from '../tokens'
 import { CalloutType, RenderContext } from '../types'
 
 const CALLOUT_ICON_PATHS: Record<CalloutType, string> = {
@@ -13,22 +13,24 @@ const CALLOUT_ICON_PATHS: Record<CalloutType, string> = {
 export const baseSlots = {
   renderH2(content: string, index: number, ctx: RenderContext): string {
     const { colors, fontSize, motion, animated, headingNumbering } = ctx
-    const marginTop = index === 1 ? '18px' : '28px'
+    const m = getTypographyMetrics(fontSize)
+    const marginTop = index === 1 ? m.h2MarginTopFirst : m.h2MarginTop
     const num = String(index).padStart(2, '0')
     const badge = motion.renderSectionBadge(colors, animated, index)
-    const rail = `<section style="margin-top:2px;">${motion.renderSectionRail(colors, animated, index)}</section>`
+    const railSvg = motion.renderSectionRail(colors, animated, index)
+    const rail = railSvg ? `<section style="margin-top:2px;">${railSvg}</section>` : ''
     const prefix =
       headingNumbering === 'numeric'
         ? `<span style="font-size:${fontSize + 4}px;font-weight:900;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;line-height:1;flex-shrink:0;">${num}</span>`
         : `<span style="width:4px;height:18px;border-radius:2px;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
     return `
-      <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;box-sizing:border-box;">
+      <section style="margin:${marginTop} 0 ${m.h2MarginBottom} 0;max-width:100%;overflow:hidden;box-sizing:border-box;">
         <section style="display:flex;align-items:center;gap:10px;">
           ${prefix}
           <h2 style="margin:0;font-size:${fontSize + 2}px;line-height:1.4;font-weight:800;color:${colors.heading};flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">
             ${content}
           </h2>
-          <section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>
+          ${badge ? `<section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>` : ''}
         </section>
         ${rail}
       </section>
@@ -37,12 +39,16 @@ export const baseSlots = {
 
   renderH3(content: string, h2Index: number, h3Index: number, ctx: RenderContext): string {
     const { colors, fontSize, motion, animated, headingNumbering } = ctx
+    const m = getTypographyMetrics(fontSize)
+    const markerSvg = motion.renderH3Marker(colors, animated)
     const prefix =
       headingNumbering === 'numeric' && h2Index > 0
         ? `<span style="flex-shrink:0;font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 1)}px;font-weight:700;color:${colors.headingDecor};">${h2Index}.${h3Index}</span>`
-        : `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${motion.renderH3Marker(colors, animated)}</span>`
+        : markerSvg
+          ? `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${markerSvg}</span>`
+          : `<span style="width:5px;height:5px;border-radius:50%;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
     return `
-      <section style="margin:22px 0 10px 0;display:flex;align-items:center;gap:8px;max-width:100%;">
+      <section style="margin:${m.h3MarginTop} 0 ${m.h3MarginBottom} 0;display:flex;align-items:center;gap:8px;max-width:100%;">
         ${prefix}
         <h3 style="margin:0;font-size:${fontSize + 1}px;line-height:1.45;font-weight:700;color:${colors.heading};flex:1;min-width:0;word-break:break-word;">${content}</h3>
       </section>
@@ -51,8 +57,9 @@ export const baseSlots = {
 
   renderH4(content: string, ctx: RenderContext): string {
     const { colors, fontSize } = ctx
+    const m = getTypographyMetrics(fontSize)
     return `
-      <section style="margin:16px 0 6px 0;display:flex;align-items:center;gap:7px;max-width:100%;">
+      <section style="margin:${m.h4MarginTop} 0 ${m.h4MarginBottom} 0;display:flex;align-items:center;gap:7px;max-width:100%;">
         <span style="width:2px;height:13px;border-radius:1px;background:${hexToRgba(colors.headingDecor, 0.55)};flex-shrink:0;display:inline-block;"></span>
         <h4 style="margin:0;font-size:${fontSize}px;line-height:1.45;font-weight:700;color:${colors.heading};flex:1;min-width:0;word-break:break-word;">${content}</h4>
       </section>
@@ -68,10 +75,8 @@ export const baseSlots = {
   },
 
   renderInlineCode(text: string, ctx: RenderContext): string {
-    const { theme, colors, fontSize } = ctx
-    const border = theme.codeBorder ? `border:1px solid ${theme.codeBorder};` : ''
-    const shadow = `box-shadow:0 1px 2px ${hexToRgba(colors.inlineCodeText, 0.08)};`
-    return `<span style="padding:2px 6px;margin:0 2px;border-radius:4px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};${border}${shadow}font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
+    const { colors, fontSize } = ctx
+    return `<span style="padding:2px 6px;margin:0 2px;border-radius:4px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
   },
 
   renderCodeBlock(linesHtml: string, lang: string, ctx: RenderContext): string {
@@ -97,18 +102,19 @@ export const baseSlots = {
 
   renderList(items: string[], ordered: boolean, start: number, ctx: RenderContext): string {
     const { theme, colors, fontSize } = ctx
+    const m = getTypographyMetrics(fontSize)
     const listHtml = items
       .map((body, idx) => {
         const marker = ordered ? `${start + idx}.` : '•'
         return `
-          <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.75;color:${theme.text};font-size:${fontSize}px;">
+          <section style="display:flex;align-items:flex-start;margin:0 0 ${m.listItemMarginBottom} 0;line-height:${m.lineHeight};letter-spacing:${m.letterSpacing};color:${theme.text};font-size:${fontSize}px;">
             <span style="flex-shrink:0;min-width:18px;font-weight:700;color:${colors.listMarker};margin-right:4px;">${marker}</span>
             <section style="flex:1;min-width:0;">${body}</section>
           </section>
         `
       })
       .join('')
-    return `<section style="margin:0 0 16px 0;">${listHtml}</section>`
+    return `<section style="margin:0 0 ${m.listBlockMarginBottom} 0;">${listHtml}</section>`
   },
 
   renderTable(
@@ -148,9 +154,12 @@ export const baseSlots = {
     const { theme, colors, fontSize, motion, animated } = ctx
     const bg = hexToRgba(colors.blockquoteAccent, 0.06)
     const decor = motion.renderBlockquoteDecor(colors, animated)
+    const decorHtml = decor
+      ? `<section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>`
+      : ''
     return `
       <blockquote style="margin:14px 0;padding:12px 16px;border-left:4px solid ${colors.blockquoteAccent};background:${bg};border-radius:0 8px 8px 0;color:${theme.text};font-size:${Math.max(13, fontSize - 1)}px;line-height:1.65;">
-        <section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>
+        ${decorHtml}
         ${content}
       </blockquote>
     `
@@ -174,13 +183,14 @@ export const baseSlots = {
   },
 
   renderImage(href: string, text: string, ctx: RenderContext): string {
-    const { theme, motion, colors, animated } = ctx
+    const { theme, motion, colors, animated, fontSize } = ctx
+    const m = getTypographyMetrics(fontSize)
     const placeholderHtml = motion.renderImagePlaceholder(text, '16:9', colors, animated)
     if (isPlaceholderImageSrc(href)) {
       return placeholderHtml
     }
     return `
-      <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
+      <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:${m.imageMarginY} 0;text-align:center;">
         <section style="background:${colors.tableAccent};border-radius:12px;padding:6px;border:1px solid ${theme.borderColor};box-shadow:0 4px 12px -2px rgba(0,0,0,0.08);">
           <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto;" />
         </section>

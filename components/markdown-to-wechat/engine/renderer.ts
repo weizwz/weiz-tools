@@ -1,10 +1,11 @@
 import { Marked, Renderer, Tokens } from 'marked'
 import hljs from 'highlight.js'
 import { getMotionById } from './motions'
+import { imagePlaceholderHtml } from './motions/helpers'
 import { getThemeById } from './themes'
 import { baseSlots } from './themes/base'
-import { hexToRgba, isDarkHex, resolvePaletteColors } from './tokens'
-import { CalloutType, ComplianceIssue, PaletteColors, RenderContext, RenderOptions, RenderResult } from './types'
+import { getTypographyMetrics, hexToRgba, isDarkHex, resolvePaletteColors } from './tokens'
+import { CalloutType, ComplianceIssue, MotionLevel, MotionPreset, PaletteColors, RenderContext, RenderOptions, RenderResult } from './types'
 
 const CALLOUT_DEFAULT_TITLES: Record<CalloutType, string> = {
   note: '提示',
@@ -85,9 +86,43 @@ function inlineHighlightHtml(html: string, colors: PaletteColors, isDark: boolea
   })
 }
 
+function wrapMotionByLevel(motion: MotionPreset, level: MotionLevel): MotionPreset {
+  if (level >= 3) return motion
+  if (level === 2) {
+    return {
+      ...motion,
+      renderBannerMotion: () => '',
+      renderTocDecor: () => '',
+      renderSectionBadge: () => '',
+      renderSectionRail: () => '',
+      renderCodeBadge: () => '',
+      renderEndingDecor: () => '',
+      renderTail: () => ''
+    }
+  }
+  return {
+    ...motion,
+    renderBannerMotion: () => '',
+    renderBannerFrame: (innerHtml) => innerHtml,
+    renderTocDecor: () => '',
+    renderSectionBadge: () => '',
+    renderSectionRail: () => '',
+    renderBlockquoteDecor: () => '',
+    renderH3Marker: () => '',
+    renderEndingDecor: () => '',
+    renderCodeBadge: () => '',
+    renderImagePlaceholder: (caption, ratio, colors) => imagePlaceholderHtml('', '图片占位', caption, ratio, colors),
+    renderDivider: (colors) => `<section style="height:1px;background:${colors.divider};margin:0;"></section>`,
+    renderTail: () => ''
+  }
+}
+
 export function buildRenderContext(options: RenderOptions): RenderContext {
   const rawTheme = getThemeById(options.themeId)
-  const motion = getMotionById(options.motionId)
+  const rawMotion = getMotionById(options.motionId)
+  const motionLevel: MotionLevel = options.motionLevel ?? (options.animated === false ? 3 : 4)
+  const animated = motionLevel === 4
+  const motion = wrapMotionByLevel(rawMotion, motionLevel)
   const colors = resolvePaletteColors(rawTheme, options.paletteId, options.customColors)
   const bgDark = isDarkHex(colors.bg)
   const defaultBgDark = isDarkHex(rawTheme.defaultPalette.colors.bg)
@@ -108,7 +143,8 @@ export function buildRenderContext(options: RenderOptions): RenderContext {
   return {
     theme,
     motion,
-    animated: options.animated,
+    motionLevel,
+    animated,
     headingNumbering: options.headingNumbering || 'numeric',
     colors,
     isDarkBg: bgDark,
@@ -181,10 +217,11 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     return slots.renderH4(content, ctx)
   }
 
+  const metrics = getTypographyMetrics(baseFont)
   const pStyle = theme.paragraphStyle || {}
-  const pMarginBottom = pStyle.marginBottom || '18px'
-  const pLineHeight = pStyle.lineHeight || '1.85'
-  const pLetterSpacing = pStyle.letterSpacing || '0.2px'
+  const pMarginBottom = pStyle.marginBottom || metrics.paragraphMarginBottom
+  const pLineHeight = pStyle.lineHeight || metrics.lineHeight
+  const pLetterSpacing = pStyle.letterSpacing || metrics.letterSpacing
   const pTextAlign = pStyle.textAlign || 'justify'
   const bodyFont = theme.bodyFontFamily || "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"
 
@@ -294,11 +331,12 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     })
   }
 
-  const bannerHtml = firstH1 && theme.slots.renderBanner ? theme.slots.renderBanner(firstH1, ctx) : ''
-  const tocHtml = h2Headings.length >= 2 && theme.slots.renderToc ? theme.slots.renderToc(h2Headings, ctx) : ''
+  const showTopModules = ctx.motionLevel >= 3
+  const bannerHtml = showTopModules && firstH1 && theme.slots.renderBanner ? theme.slots.renderBanner(firstH1, ctx) : ''
+  const tocHtml = showTopModules && h2Headings.length >= 2 && theme.slots.renderToc ? theme.slots.renderToc(h2Headings, ctx) : ''
 
   const endingHtml = slots.renderEnding(ctx)
-  const tailHtml = slots.renderTail(ctx)
+  const tailHtml = ctx.motionLevel >= 3 ? slots.renderTail(ctx) : ''
 
   const fullHtml = `
     <section id="wechat-article-root" style="background-color:${colors.bg};font-family:${bodyFont};word-wrap:break-word;max-width:100%;overflow:hidden;box-sizing:border-box;">

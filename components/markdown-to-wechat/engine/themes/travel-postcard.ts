@@ -4,6 +4,7 @@ import {
   escapeHtml,
   formatEndingHtml,
   getContrastTextColor,
+  getTypographyMetrics,
   hexToRgba,
   resolveTagList
 } from '../tokens'
@@ -122,21 +123,23 @@ export const travelPostcardTheme: LayoutTheme = {
 
     renderH2(content: string, index: number, ctx: RenderContext): string {
       const { colors, fontSize, motion, animated, headingNumbering } = ctx
+      const m = getTypographyMetrics(fontSize)
       const num = String(index).padStart(2, '0')
-      const marginTop = index === 1 ? '18px' : '28px'
+      const marginTop = index === 1 ? m.h2MarginTopFirst : m.h2MarginTop
       const badge = motion.renderSectionBadge(colors, animated, index)
-      const rail = `<section style="margin-top:2px;">${motion.renderSectionRail(colors, animated, index)}</section>`
+      const railSvg = motion.renderSectionRail(colors, animated, index)
+      const rail = railSvg ? `<section style="margin-top:2px;">${railSvg}</section>` : ''
       const prefix =
         headingNumbering === 'numeric'
           ? `<span style="display:inline-block;background:${colors.tableAccent};border:1.5px dashed ${colors.strong};color:${colors.strong};font-size:12px;font-weight:800;padding:2px 7px;border-radius:3px;font-family:Menlo,Monaco,Consolas,monospace;flex-shrink:0;">${num}</span>`
           : `<span style="width:8px;height:16px;border-radius:2px;background:${colors.strong};flex-shrink:0;display:inline-block;"></span>`
 
       return `
-        <section style="margin:${marginTop} 0 14px 0;padding-bottom:6px;border-bottom:1px dashed ${colors.divider};max-width:100%;overflow:hidden;box-sizing:border-box;">
+        <section style="margin:${marginTop} 0 ${m.h2MarginBottom} 0;padding-bottom:6px;border-bottom:1px dashed ${colors.divider};max-width:100%;overflow:hidden;box-sizing:border-box;">
           <section style="display:flex;align-items:center;gap:10px;">
             ${prefix}
             <h2 style="margin:0;font-size:${fontSize + 2}px;font-weight:800;color:${colors.heading};line-height:1.4;flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
-            <section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>
+            ${badge ? `<section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>` : ''}
           </section>
           ${rail}
         </section>
@@ -145,12 +148,16 @@ export const travelPostcardTheme: LayoutTheme = {
 
     renderH3(content: string, h2Index: number, h3Index: number, ctx: RenderContext): string {
       const { colors, fontSize, motion, animated, headingNumbering } = ctx
+      const m = getTypographyMetrics(fontSize)
+      const markerSvg = motion.renderH3Marker(colors, animated)
       const prefix =
         headingNumbering === 'numeric' && h2Index > 0
           ? `<span style="flex-shrink:0;font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(11, fontSize - 2)}px;font-weight:800;color:${colors.strong};">▸ ${h2Index}.${h3Index}</span>`
-          : `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${motion.renderH3Marker(colors, animated)}</span>`
+          : markerSvg
+            ? `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${markerSvg}</span>`
+            : `<span style="width:5px;height:5px;border-radius:50%;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
       return `
-        <section style="margin:22px 0 10px 0;display:flex;align-items:center;gap:8px;max-width:100%;">
+        <section style="margin:${m.h3MarginTop} 0 ${m.h3MarginBottom} 0;display:flex;align-items:center;gap:8px;max-width:100%;">
           ${prefix}
           <h3 style="margin:0;font-size:${fontSize + 1}px;line-height:1.45;font-weight:700;color:${colors.heading};flex:1;min-width:0;word-break:break-word;">${content}</h3>
         </section>
@@ -159,8 +166,9 @@ export const travelPostcardTheme: LayoutTheme = {
 
     renderH4(content: string, ctx: RenderContext): string {
       const { colors, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       return `
-        <section style="margin:16px 0 6px 0;display:flex;align-items:center;gap:7px;max-width:100%;">
+        <section style="margin:${m.h4MarginTop} 0 ${m.h4MarginBottom} 0;display:flex;align-items:center;gap:7px;max-width:100%;">
           <span style="padding:1px 6px;border:1px dashed ${colors.headingDecor};border-radius:2px;color:${colors.headingDecor};font-size:${Math.max(10, fontSize - 3)}px;font-weight:700;font-family:Menlo,Monaco,Consolas,monospace;flex-shrink:0;">MEMO</span>
           <h4 style="margin:0;font-size:${fontSize}px;font-weight:700;color:${colors.heading};line-height:1.45;flex:1;min-width:0;word-break:break-word;">${content}</h4>
         </section>
@@ -168,13 +176,12 @@ export const travelPostcardTheme: LayoutTheme = {
     },
 
     renderStrong(content: string, ctx: RenderContext): string {
-      const { colors } = ctx
-      return `<strong style="font-weight:700;color:${colors.strong};border-bottom:1.5px dashed ${hexToRgba(colors.strong, 0.45)};">${content}</strong>`
+      return `<strong style="font-weight:700;color:${ctx.colors.strong};">${content}</strong>`
     },
 
     renderInlineCode(text: string, ctx: RenderContext): string {
       const { colors, fontSize } = ctx
-      return `<span style="padding:2px 6px;margin:0 2px;border-radius:3px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};border:1px dashed ${hexToRgba(colors.strong, 0.45)};font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
+      return `<span style="padding:2px 6px;margin:0 2px;border-radius:3px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
     },
 
     renderCodeBlock(linesHtml: string, lang: string, ctx: RenderContext): string {
@@ -194,20 +201,21 @@ export const travelPostcardTheme: LayoutTheme = {
 
     renderList(items: string[], ordered: boolean, start: number, ctx: RenderContext): string {
       const { theme, colors, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       const listHtml = items
         .map((body, idx) => {
           const marker = ordered
             ? `<span style="flex-shrink:0;min-width:22px;font-family:Menlo,Monaco,Consolas,monospace;font-size:12px;font-weight:800;color:${colors.strong};margin-right:4px;">${String(start + idx).padStart(2, '0')}.</span>`
             : `<span style="flex-shrink:0;min-width:14px;font-weight:800;color:${colors.listMarker};margin-right:4px;">▸</span>`
           return `
-            <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.75;color:${theme.text};font-size:${fontSize}px;">
+            <section style="display:flex;align-items:flex-start;margin:0 0 ${m.listItemMarginBottom} 0;line-height:${m.lineHeight};letter-spacing:${m.letterSpacing};color:${theme.text};font-size:${fontSize}px;">
               ${marker}
               <section style="flex:1;min-width:0;">${body}</section>
             </section>
           `
         })
         .join('')
-      return `<section style="margin:0 0 16px 0;">${listHtml}</section>`
+      return `<section style="margin:0 0 ${m.listBlockMarginBottom} 0;">${listHtml}</section>`
     },
 
     renderTable(
@@ -242,22 +250,26 @@ export const travelPostcardTheme: LayoutTheme = {
     renderBlockquote(content: string, ctx: RenderContext): string {
       const { theme, colors, fontSize, motion, animated } = ctx
       const decor = motion.renderBlockquoteDecor(colors, animated)
+      const decorHtml = decor
+        ? `<section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>`
+        : ''
       return `
         <section style="margin:14px 0;padding:12px 16px;background:${colors.tableAccent};border:1px dashed ${hexToRgba(colors.blockquoteAccent, 0.45)};border-left:4px solid ${colors.blockquoteAccent};border-radius:6px;color:${theme.text};font-size:${Math.max(13, fontSize - 1)}px;line-height:1.68;">
-          <section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>
+          ${decorHtml}
           ${content}
         </section>
       `
     },
 
     renderImage(href: string, text: string, ctx: RenderContext): string {
-      const { theme, colors, motion, animated } = ctx
+      const { theme, colors, motion, animated, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       const placeholderHtml = motion.renderImagePlaceholder(text, '16:9', colors, animated)
       if (isPlaceholderImageSrc(href)) {
         return placeholderHtml
       }
       return `
-        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
+        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:${m.imageMarginY} 0;text-align:center;">
           <section style="background:${colors.tableAccent};border-radius:6px;padding:10px 10px 14px;border:1px solid ${theme.borderColor};box-shadow:0 4px 12px -4px rgba(0,0,0,0.08);">
             <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;border-radius:3px;display:block;margin:0 auto;" />
             ${text ? `<p style="margin:10px 0 0;font-size:12px;color:${theme.textMuted};letter-spacing:0.4px;">${escapeHtml(text)}</p>` : ''}

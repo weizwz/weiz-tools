@@ -4,6 +4,7 @@ import {
   escapeHtml,
   formatEndingHtml,
   getContrastTextColor,
+  getTypographyMetrics,
   hexToRgba,
   resolveTagList
 } from '../tokens'
@@ -33,8 +34,7 @@ export const socialFeedTheme: LayoutTheme = {
   borderColor: '#E2E8F0',
   codeBorder: '#CBD5E1',
   paragraphStyle: {
-    textAlign: 'left',
-    lineHeight: '1.78'
+    textAlign: 'left'
   },
   slots: {
     renderBanner(title: string, ctx: RenderContext): string {
@@ -127,10 +127,12 @@ export const socialFeedTheme: LayoutTheme = {
 
     renderH2(content: string, index: number, ctx: RenderContext): string {
       const { colors, fontSize, motion, animated, headingNumbering, theme } = ctx
+      const m = getTypographyMetrics(fontSize)
       const num = String(index).padStart(2, '0')
-      const marginTop = index === 1 ? '18px' : '28px'
+      const marginTop = index === 1 ? m.h2MarginTopFirst : m.h2MarginTop
       const badge = motion.renderSectionBadge(colors, animated, index)
-      const rail = `<section style="margin-top:2px;">${motion.renderSectionRail(colors, animated, index)}</section>`
+      const railSvg = motion.renderSectionRail(colors, animated, index)
+      const rail = railSvg ? `<section style="margin-top:2px;">${railSvg}</section>` : ''
       const pillText = getContrastTextColor(colors.headingDecor)
       const prefix =
         headingNumbering === 'numeric'
@@ -138,11 +140,11 @@ export const socialFeedTheme: LayoutTheme = {
           : `<span style="width:8px;height:8px;border-radius:50%;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
 
       return `
-        <section style="margin:${marginTop} 0 14px 0;padding-top:12px;border-top:1px solid ${theme.borderColor};max-width:100%;overflow:hidden;box-sizing:border-box;">
+        <section style="margin:${marginTop} 0 ${m.h2MarginBottom} 0;padding-top:12px;border-top:1px solid ${theme.borderColor};max-width:100%;overflow:hidden;box-sizing:border-box;">
           <section style="display:flex;align-items:center;gap:10px;">
             ${prefix}
             <h2 style="margin:0;font-size:${fontSize + 2}px;font-weight:800;color:${colors.heading};line-height:1.4;flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
-            <section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>
+            ${badge ? `<section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>` : ''}
           </section>
           ${rail}
         </section>
@@ -151,12 +153,16 @@ export const socialFeedTheme: LayoutTheme = {
 
     renderH3(content: string, h2Index: number, h3Index: number, ctx: RenderContext): string {
       const { colors, fontSize, motion, animated, headingNumbering } = ctx
+      const m = getTypographyMetrics(fontSize)
+      const markerSvg = motion.renderH3Marker(colors, animated)
       const prefix =
         headingNumbering === 'numeric' && h2Index > 0
           ? `<span style="flex-shrink:0;font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 1)}px;font-weight:700;color:${colors.headingDecor};">#${h2Index}.${h3Index}</span>`
-          : `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${motion.renderH3Marker(colors, animated)}</span>`
+          : markerSvg
+            ? `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${markerSvg}</span>`
+            : `<span style="width:5px;height:5px;border-radius:50%;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
       return `
-        <section style="margin:22px 0 10px 0;padding-left:10px;border-left:2.5px solid ${colors.headingDecor};display:flex;align-items:center;gap:8px;max-width:100%;">
+        <section style="margin:${m.h3MarginTop} 0 ${m.h3MarginBottom} 0;padding-left:10px;border-left:2.5px solid ${colors.headingDecor};display:flex;align-items:center;gap:8px;max-width:100%;">
           ${prefix}
           <h3 style="margin:0;font-size:${fontSize + 1}px;line-height:1.45;font-weight:700;color:${colors.heading};flex:1;min-width:0;word-break:break-word;">${content}</h3>
         </section>
@@ -165,8 +171,9 @@ export const socialFeedTheme: LayoutTheme = {
 
     renderH4(content: string, ctx: RenderContext): string {
       const { colors, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       return `
-        <section style="margin:16px 0 6px 0;display:flex;align-items:center;gap:6px;max-width:100%;">
+        <section style="margin:${m.h4MarginTop} 0 ${m.h4MarginBottom} 0;display:flex;align-items:center;gap:6px;max-width:100%;">
           <span style="padding:1px 7px;border-radius:999px;background:${hexToRgba(colors.headingDecor, 0.12)};color:${colors.headingDecor};font-size:${Math.max(11, fontSize - 2)}px;font-weight:700;flex-shrink:0;">#</span>
           <h4 style="margin:0;font-size:${fontSize}px;font-weight:700;color:${colors.heading};line-height:1.45;flex:1;min-width:0;word-break:break-word;">${content}</h4>
         </section>
@@ -198,20 +205,21 @@ export const socialFeedTheme: LayoutTheme = {
 
     renderList(items: string[], ordered: boolean, start: number, ctx: RenderContext): string {
       const { theme, colors, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       const listHtml = items
         .map((body, idx) => {
           const marker = ordered
             ? `<span style="flex-shrink:0;min-width:20px;font-weight:700;color:${colors.listMarker};font-family:Menlo,Monaco,Consolas,monospace;margin-right:4px;">${start + idx}.</span>`
             : `<span style="flex-shrink:0;min-width:14px;font-weight:700;color:${colors.listMarker};margin-right:6px;">—</span>`
           return `
-            <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.75;color:${theme.text};font-size:${fontSize}px;">
+            <section style="display:flex;align-items:flex-start;margin:0 0 ${m.listItemMarginBottom} 0;line-height:${m.lineHeight};letter-spacing:${m.letterSpacing};color:${theme.text};font-size:${fontSize}px;">
               ${marker}
               <section style="flex:1;min-width:0;">${body}</section>
             </section>
           `
         })
         .join('')
-      return `<section style="margin:0 0 16px 0;">${listHtml}</section>`
+      return `<section style="margin:0 0 ${m.listBlockMarginBottom} 0;">${listHtml}</section>`
     },
 
     renderTable(
@@ -257,13 +265,14 @@ export const socialFeedTheme: LayoutTheme = {
     },
 
     renderImage(href: string, text: string, ctx: RenderContext): string {
-      const { theme, colors, motion, animated } = ctx
+      const { theme, colors, motion, animated, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       const placeholderHtml = motion.renderImagePlaceholder(text, '16:9', colors, animated)
       if (isPlaceholderImageSrc(href)) {
         return placeholderHtml
       }
       return `
-        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
+        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:${m.imageMarginY} 0;text-align:center;">
           <section style="background:${colors.bg};border-radius:14px;overflow:hidden;border:1px solid ${theme.borderColor};">
             <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;display:block;margin:0 auto;" />
           </section>

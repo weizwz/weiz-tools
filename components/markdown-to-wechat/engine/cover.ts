@@ -89,6 +89,7 @@ export function renderWideCoverHtml(
   const effectiveFontSize = clampFontSize(options.fontSize + 4 + fontDelta, 12, 34) as FontSizeOption
   const ctx = buildRenderContext({
     ...options,
+    motionLevel: 3,
     animated: false,
     fontSize: effectiveFontSize
   })
@@ -474,7 +475,7 @@ export function renderSquareCoverHtml(
   options: RenderOptions,
   fontDelta = 0
 ): string {
-  const ctx = buildRenderContext({ ...options, animated: false })
+  const ctx = buildRenderContext({ ...options, motionLevel: 3, animated: false })
   const effectiveTitle = title.trim() || '公众号文章封面'
   const titleHtml = formatMultilineHtml(effectiveTitle)
   const titleSize = resolveSquareFontSize(effectiveTitle, fontDelta)

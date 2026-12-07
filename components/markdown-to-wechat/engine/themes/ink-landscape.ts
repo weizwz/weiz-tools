@@ -4,6 +4,7 @@ import {
   escapeHtml,
   formatEndingHtml,
   getContrastTextColor,
+  getTypographyMetrics,
   hexToRgba,
   resolveTagList
 } from '../tokens'
@@ -37,7 +38,6 @@ export const inkLandscapeTheme: LayoutTheme = {
   codeBorder: '#B9B2A2',
   bodyFontFamily: INK_SERIF_FONT,
   paragraphStyle: {
-    lineHeight: '1.92',
     letterSpacing: '0.3px'
   },
   slots: {
@@ -118,10 +118,12 @@ export const inkLandscapeTheme: LayoutTheme = {
 
     renderH2(content: string, index: number, ctx: RenderContext): string {
       const { colors, fontSize, motion, animated, headingNumbering } = ctx
+      const m = getTypographyMetrics(fontSize)
       const num = CN_NUMS[index - 1] || String(index).padStart(2, '0')
-      const marginTop = index === 1 ? '18px' : '28px'
+      const marginTop = index === 1 ? m.h2MarginTopFirst : m.h2MarginTop
       const badge = motion.renderSectionBadge(colors, animated, index)
-      const rail = `<section style="margin-top:3px;">${motion.renderSectionRail(colors, animated, index)}</section>`
+      const railSvg = motion.renderSectionRail(colors, animated, index)
+      const rail = railSvg ? `<section style="margin-top:3px;">${railSvg}</section>` : ''
       const sealText = getContrastTextColor(colors.strong)
       const prefix =
         headingNumbering === 'numeric'
@@ -129,11 +131,11 @@ export const inkLandscapeTheme: LayoutTheme = {
           : `<span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;"><g transform="rotate(35 12 12)"><rect x="10.4" y="2" width="3.2" height="10.5" rx="1.4" fill="${colors.headingDecor}"/><rect x="10" y="12.2" width="4" height="1.8" rx="0.6" fill="${colors.strong}"/><path d="M10.1 14C9.5 16.5 10.2 19.6 12 22C13.8 19.6 14.5 16.5 13.9 14H10.1Z" fill="${colors.strong}"/></g></svg></span>`
 
       return `
-        <section style="margin:${marginTop} 0 14px 0;max-width:100%;overflow:hidden;box-sizing:border-box;">
+        <section style="margin:${marginTop} 0 ${m.h2MarginBottom} 0;max-width:100%;overflow:hidden;box-sizing:border-box;">
           <section style="display:flex;align-items:center;gap:10px;">
             ${prefix}
             <h2 style="margin:0;font-size:${fontSize + 2}px;font-weight:800;color:${colors.heading};line-height:1.45;font-family:${INK_SERIF_FONT};flex:0 1 auto;min-width:0;word-break:break-word;overflow-wrap:anywhere;">${content}</h2>
-            <section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>
+            ${badge ? `<section style="flex:1;min-width:52px;display:flex;align-items:center;">${badge}</section>` : ''}
           </section>
           ${rail}
         </section>
@@ -142,12 +144,16 @@ export const inkLandscapeTheme: LayoutTheme = {
 
     renderH3(content: string, h2Index: number, h3Index: number, ctx: RenderContext): string {
       const { colors, fontSize, motion, animated, headingNumbering } = ctx
+      const m = getTypographyMetrics(fontSize)
+      const markerSvg = motion.renderH3Marker(colors, animated)
       const prefix =
         headingNumbering === 'numeric' && h2Index > 0
           ? `<span style="flex-shrink:0;font-family:${INK_SERIF_FONT};font-size:${Math.max(12, fontSize - 1)}px;font-weight:700;color:${colors.headingDecor};padding-right:6px;border-right:1.5px solid ${colors.headingDecor};">${h2Index}.${h3Index}</span>`
-          : `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${motion.renderH3Marker(colors, animated)}</span>`
+          : markerSvg
+            ? `<span style="flex-shrink:0;display:inline-flex;align-items:center;">${markerSvg}</span>`
+            : `<span style="width:5px;height:5px;border-radius:50%;background:${colors.headingDecor};flex-shrink:0;display:inline-block;"></span>`
       return `
-        <section style="margin:22px 0 10px 0;display:flex;align-items:center;gap:8px;max-width:100%;">
+        <section style="margin:${m.h3MarginTop} 0 ${m.h3MarginBottom} 0;display:flex;align-items:center;gap:8px;max-width:100%;">
           ${prefix}
           <h3 style="margin:0;font-size:${fontSize + 1}px;line-height:1.45;font-weight:800;color:${colors.heading};font-family:${INK_SERIF_FONT};flex:1;min-width:0;word-break:break-word;">${content}</h3>
         </section>
@@ -156,8 +162,9 @@ export const inkLandscapeTheme: LayoutTheme = {
 
     renderH4(content: string, ctx: RenderContext): string {
       const { colors, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       return `
-        <section style="margin:16px 0 6px 0;display:flex;align-items:center;gap:7px;max-width:100%;">
+        <section style="margin:${m.h4MarginTop} 0 ${m.h4MarginBottom} 0;display:flex;align-items:center;gap:7px;max-width:100%;">
           <span style="width:6px;height:6px;border-radius:50%;background:${colors.strong};flex-shrink:0;display:inline-block;"></span>
           <h4 style="margin:0;font-size:${fontSize}px;font-weight:700;color:${colors.heading};font-family:${INK_SERIF_FONT};line-height:1.45;flex:1;min-width:0;word-break:break-word;">${content}</h4>
         </section>
@@ -169,8 +176,8 @@ export const inkLandscapeTheme: LayoutTheme = {
     },
 
     renderInlineCode(text: string, ctx: RenderContext): string {
-      const { colors, theme, fontSize } = ctx
-      return `<span style="padding:1px 6px;margin:0 2px;border-radius:2px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};border:1px solid ${theme.borderColor};font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
+      const { colors, fontSize } = ctx
+      return `<span style="padding:1px 6px;margin:0 2px;border-radius:2px;background:${colors.inlineCodeBg};color:${colors.inlineCodeText};font-family:Menlo,Monaco,Consolas,monospace;font-size:${Math.max(12, fontSize - 2)}px;font-weight:600;">${escapeHtml(text)}</span>`
     },
 
     renderCodeBlock(linesHtml: string, lang: string, ctx: RenderContext): string {
@@ -189,20 +196,21 @@ export const inkLandscapeTheme: LayoutTheme = {
 
     renderList(items: string[], ordered: boolean, start: number, ctx: RenderContext): string {
       const { theme, colors, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       const listHtml = items
         .map((body, idx) => {
           const marker = ordered
             ? `<span style="flex-shrink:0;min-width:28px;font-family:${INK_SERIF_FONT};font-weight:700;color:${colors.listMarker};margin-right:4px;">（${start + idx}）</span>`
             : `<span style="flex-shrink:0;min-width:14px;color:${colors.listMarker};font-size:11px;margin-top:4px;margin-right:6px;">◇</span>`
           return `
-            <section style="display:flex;align-items:flex-start;margin:0 0 8px 0;line-height:1.82;color:${theme.text};font-size:${fontSize}px;">
+            <section style="display:flex;align-items:flex-start;margin:0 0 ${m.listItemMarginBottom} 0;line-height:${m.lineHeight};letter-spacing:${m.letterSpacing};color:${theme.text};font-size:${fontSize}px;">
               ${marker}
               <section style="flex:1;min-width:0;">${body}</section>
             </section>
           `
         })
         .join('')
-      return `<section style="margin:0 0 16px 0;">${listHtml}</section>`
+      return `<section style="margin:0 0 ${m.listBlockMarginBottom} 0;">${listHtml}</section>`
     },
 
     renderTable(
@@ -235,22 +243,26 @@ export const inkLandscapeTheme: LayoutTheme = {
     renderBlockquote(content: string, ctx: RenderContext): string {
       const { theme, colors, fontSize, motion, animated } = ctx
       const decor = motion.renderBlockquoteDecor(colors, animated)
+      const decorHtml = decor
+        ? `<section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>`
+        : ''
       return `
         <section style="margin:14px 0;padding:12px 16px;background:${colors.tableAccent};border-left:2.5px solid ${colors.blockquoteAccent};border-right:2px solid ${hexToRgba(colors.blockquoteAccent, 0.35)};color:${theme.text};font-size:${Math.max(13, fontSize - 1)}px;line-height:1.72;">
-          <section style="display:flex;justify-content:flex-start;margin-bottom:6px;line-height:0;"><section style="width:28px;">${decor}</section></section>
+          ${decorHtml}
           ${content}
         </section>
       `
     },
 
     renderImage(href: string, text: string, ctx: RenderContext): string {
-      const { theme, colors, motion, animated } = ctx
+      const { theme, colors, motion, animated, fontSize } = ctx
+      const m = getTypographyMetrics(fontSize)
       const placeholderHtml = motion.renderImagePlaceholder(text, '16:9', colors, animated)
       if (isPlaceholderImageSrc(href)) {
         return placeholderHtml
       }
       return `
-        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:18px 0;text-align:center;">
+        <figure data-placeholder="${escapeHtml(encodeURIComponent(placeholderHtml))}" style="margin:${m.imageMarginY} 0;text-align:center;">
           <section style="background:${colors.tableAccent};border-radius:2px;padding:10px;border:1px solid ${theme.borderColor};">
             <img src="${escapeHtml(href)}" alt="${escapeHtml(text)}" style="max-width:100%;height:auto;border:1px solid ${hexToRgba(colors.heading, 0.2)};display:block;margin:0 auto;" />
           </section>
