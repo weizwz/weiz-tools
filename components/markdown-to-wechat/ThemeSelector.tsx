@@ -30,7 +30,7 @@ const FONT_SIZES: FontSizeOption[] = [14, 15, 16, 17]
 
 const MOTION_LEVELS: { level: MotionLevel; label: string; desc: string }[] = [
   { level: 1, label: '无', desc: '纯排版，无任何装饰元素' },
-  { level: 2, label: '基础', desc: '保留标题/引用图标与分割线，隐藏顶部模块' },
+  { level: 2, label: '基础', desc: '保留目录导航、章节下轨/引用/作者图标与分割线，隐藏顶部 Banner' },
   { level: 3, label: '完整', desc: '显示全部静态装饰（含 Banner 与导览卡）' },
   { level: 4, label: '动态', desc: '显示全部装饰并开启 SVG 动态效果' }
 ]

@@ -94,9 +94,7 @@ function wrapMotionByLevel(motion: MotionPreset, level: MotionLevel): MotionPres
       renderBannerMotion: () => '',
       renderTocDecor: () => '',
       renderSectionBadge: () => '',
-      renderSectionRail: () => '',
       renderCodeBadge: () => '',
-      renderEndingDecor: () => '',
       renderTail: () => ''
     }
   }
@@ -331,9 +329,8 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     })
   }
 
-  const showTopModules = ctx.motionLevel >= 3
-  const bannerHtml = showTopModules && firstH1 && theme.slots.renderBanner ? theme.slots.renderBanner(firstH1, ctx) : ''
-  const tocHtml = showTopModules && h2Headings.length >= 2 && theme.slots.renderToc ? theme.slots.renderToc(h2Headings, ctx) : ''
+  const bannerHtml = ctx.motionLevel >= 3 && firstH1 && theme.slots.renderBanner ? theme.slots.renderBanner(firstH1, ctx) : ''
+  const tocHtml = ctx.motionLevel >= 2 && h2Headings.length >= 2 && theme.slots.renderToc ? theme.slots.renderToc(h2Headings, ctx) : ''
 
   const endingHtml = slots.renderEnding(ctx)
   const tailHtml = ctx.motionLevel >= 3 ? slots.renderTail(ctx) : ''
