@@ -4,14 +4,15 @@ import { Button } from '@/components/ui/button'
 import { Download, FileText, Trash2 } from 'lucide-react'
 import { ArticleMetaPopover } from './ArticleMetaPopover'
 import { ThemeSelector } from './ThemeSelector'
-import { ArticleMeta, CustomColors, FontSizeOption, HeadingNumbering, MotionId, MotionLevel, ThemeId } from './engine/types'
+import { ArticleMeta, CustomColors, DecorModules, FontSizeOption, HeadingNumbering, MotionId, ThemeId } from './engine/types'
 
 interface EditorPanelProps {
   markdown: string
   meta: ArticleMeta
   themeId: ThemeId
   motionId: MotionId
-  motionLevel: MotionLevel
+  decorModules: DecorModules
+  animated: boolean
   headingNumbering: HeadingNumbering
   paletteId: string
   customColors: CustomColors
@@ -22,7 +23,8 @@ interface EditorPanelProps {
   onMetaChange: (meta: ArticleMeta) => void
   onThemeChange: (id: ThemeId) => void
   onMotionChange: (id: MotionId) => void
-  onMotionLevelChange: (level: MotionLevel) => void
+  onDecorModulesChange: (modules: DecorModules) => void
+  onAnimatedChange: (animated: boolean) => void
   onHeadingNumberingChange: (mode: HeadingNumbering) => void
   onPaletteChange: (paletteId: string) => void
   onCustomColorsChange: (colors: CustomColors) => void
@@ -37,7 +39,8 @@ export function EditorPanel({
   meta,
   themeId,
   motionId,
-  motionLevel,
+  decorModules,
+  animated,
   headingNumbering,
   paletteId,
   customColors,
@@ -48,7 +51,8 @@ export function EditorPanel({
   onMetaChange,
   onThemeChange,
   onMotionChange,
-  onMotionLevelChange,
+  onDecorModulesChange,
+  onAnimatedChange,
   onHeadingNumberingChange,
   onPaletteChange,
   onCustomColorsChange,
@@ -68,14 +72,16 @@ export function EditorPanel({
           <ThemeSelector
             themeId={themeId}
             motionId={motionId}
-            motionLevel={motionLevel}
+            decorModules={decorModules}
+            animated={animated}
             headingNumbering={headingNumbering}
             paletteId={paletteId}
             customColors={customColors}
             fontSize={fontSize}
             onThemeChange={onThemeChange}
             onMotionChange={onMotionChange}
-            onMotionLevelChange={onMotionLevelChange}
+            onDecorModulesChange={onDecorModulesChange}
+            onAnimatedChange={onAnimatedChange}
             onHeadingNumberingChange={onHeadingNumberingChange}
             onPaletteChange={onPaletteChange}
             onCustomColorsChange={onCustomColorsChange}

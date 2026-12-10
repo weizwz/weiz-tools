@@ -1,6 +1,6 @@
 import { resolveMotionColors } from './motions/helpers'
 import { buildRenderContext } from './renderer'
-import { DEFAULT_ARTICLE_META, escapeHtml, getContrastTextColor, hexToRgba } from './tokens'
+import { DEFAULT_ARTICLE_META, DEFAULT_DECOR_MODULES, escapeHtml, getContrastTextColor, hexToRgba } from './tokens'
 import { FontSizeOption, PaletteColors, RenderContext, RenderOptions, ThemeId } from './types'
 
 export const COVER_LOGICAL_HEIGHT = 280
@@ -89,7 +89,7 @@ export function renderWideCoverHtml(
   const effectiveFontSize = clampFontSize(options.fontSize + 4 + fontDelta, 12, 34) as FontSizeOption
   const ctx = buildRenderContext({
     ...options,
-    motionLevel: 3,
+    decorModules: DEFAULT_DECOR_MODULES,
     animated: false,
     fontSize: effectiveFontSize
   })
@@ -475,7 +475,7 @@ export function renderSquareCoverHtml(
   options: RenderOptions,
   fontDelta = 0
 ): string {
-  const ctx = buildRenderContext({ ...options, motionLevel: 3, animated: false })
+  const ctx = buildRenderContext({ ...options, decorModules: DEFAULT_DECOR_MODULES, animated: false })
   const effectiveTitle = title.trim() || '公众号文章封面'
   const titleHtml = formatMultilineHtml(effectiveTitle)
   const titleSize = resolveSquareFontSize(effectiveTitle, fontDelta)

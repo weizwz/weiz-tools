@@ -5,8 +5,8 @@ import { EditorPanel } from './EditorPanel'
 import { PreviewPanel } from './PreviewPanel'
 import { renderWechatArticle } from './engine/renderer'
 import { WECHAT_THEMES } from './engine/themes'
-import { DEFAULT_ARTICLE_META, SAMPLE_MARKDOWN } from './engine/tokens'
-import { ArticleMeta, CustomColors, FontSizeOption, HeadingNumbering, MotionId, MotionLevel, PreviewWidth, RenderOptions, ThemeId } from './engine/types'
+import { DEFAULT_ARTICLE_META, DEFAULT_DECOR_MODULES, EMPTY_DECOR_MODULES, SAMPLE_MARKDOWN } from './engine/tokens'
+import { ArticleMeta, CustomColors, DecorModules, FontSizeOption, HeadingNumbering, MotionId, PreviewWidth, RenderOptions, ThemeId } from './engine/types'
 import { exportHtmlFile } from './engine/wechat-inline'
 
 const STORAGE_KEY = 'weiz-tools:wechat-layout-draft-v5'
@@ -16,7 +16,7 @@ interface DraftState {
   meta: ArticleMeta
   themeId: ThemeId
   motionId: MotionId
-  motionLevel: MotionLevel
+  decorModules: DecorModules
   animated: boolean
   headingNumbering: HeadingNumbering
   paletteId: string
@@ -30,13 +30,35 @@ const DEFAULT_DRAFT: DraftState = {
   meta: DEFAULT_ARTICLE_META,
   themeId: 'knowledge-card',
   motionId: 'meridian-grid',
-  motionLevel: 4,
+  decorModules: DEFAULT_DECOR_MODULES,
   animated: true,
   headingNumbering: 'numeric',
   paletteId: 'default',
   customColors: {},
   fontSize: 15,
   previewWidth: 'auto'
+}
+
+function migrateDecorState(parsed: Partial<DraftState> & { motionLevel?: number }): {
+  decorModules: DecorModules
+  animated: boolean
+} {
+  if (parsed.decorModules) {
+    return {
+      decorModules: { ...DEFAULT_DECOR_MODULES, ...parsed.decorModules },
+      animated: parsed.animated !== false
+    }
+  }
+  if (parsed.motionLevel === 1) {
+    return { decorModules: { ...EMPTY_DECOR_MODULES }, animated: false }
+  }
+  if (parsed.motionLevel === 2) {
+    return { decorModules: { ...DEFAULT_DECOR_MODULES, banner: false, tail: false }, animated: false }
+  }
+  if (parsed.motionLevel === 3) {
+    return { decorModules: { ...DEFAULT_DECOR_MODULES }, animated: false }
+  }
+  return { decorModules: { ...DEFAULT_DECOR_MODULES }, animated: parsed.animated !== false }
 }
 
 let cachedDraft: DraftState | null = null
@@ -70,14 +92,13 @@ function loadDraftFromStorage(): DraftState {
               ? 'travel-postcard'
               : parsed.themeId
     const validThemeId = WECHAT_THEMES.some((t) => t.id === migratedThemeId) ? migratedThemeId : DEFAULT_DRAFT.themeId
-    const migratedMotionLevel: MotionLevel =
-      parsed.motionLevel && [1, 2, 3, 4].includes(parsed.motionLevel) ? parsed.motionLevel : parsed.animated === false ? 3 : 4
+    const migratedDecor = migrateDecorState(parsed as Partial<DraftState> & { motionLevel?: number })
     return {
       ...DEFAULT_DRAFT,
       ...parsed,
       themeId: validThemeId as ThemeId,
-      motionLevel: migratedMotionLevel,
-      animated: migratedMotionLevel === 4,
+      decorModules: migratedDecor.decorModules,
+      animated: migratedDecor.animated,
       headingNumbering: parsed.headingNumbering || DEFAULT_DRAFT.headingNumbering,
       meta: {
         ...mergedMeta,
@@ -128,15 +149,15 @@ export function WechatStudio() {
     () => ({
       themeId: draft.themeId,
       motionId: draft.motionId,
-      motionLevel: draft.motionLevel,
-      animated: draft.motionLevel === 4,
+      decorModules: draft.decorModules,
+      animated: draft.animated,
       headingNumbering: draft.headingNumbering,
       paletteId: draft.paletteId,
       customColors: draft.customColors,
       fontSize: draft.fontSize,
       meta: draft.meta
     }),
-    [draft.themeId, draft.motionId, draft.motionLevel, draft.headingNumbering, draft.paletteId, draft.customColors, draft.fontSize, draft.meta]
+    [draft.themeId, draft.motionId, draft.decorModules, draft.animated, draft.headingNumbering, draft.paletteId, draft.customColors, draft.fontSize, draft.meta]
   )
 
   const rendered = useMemo(() => renderWechatArticle(draft.markdown, renderOptions), [draft.markdown, renderOptions])
@@ -148,7 +169,8 @@ export function WechatStudio() {
         meta={draft.meta}
         themeId={draft.themeId}
         motionId={draft.motionId}
-        motionLevel={draft.motionLevel}
+        decorModules={draft.decorModules}
+        animated={draft.animated}
         headingNumbering={draft.headingNumbering}
         paletteId={draft.paletteId}
         customColors={draft.customColors}
@@ -159,7 +181,8 @@ export function WechatStudio() {
         onMetaChange={(meta) => setDraft((prev) => ({ ...prev, meta }))}
         onThemeChange={(themeId) => setDraft((prev) => ({ ...prev, themeId }))}
         onMotionChange={(motionId) => setDraft((prev) => ({ ...prev, motionId }))}
-        onMotionLevelChange={(motionLevel) => setDraft((prev) => ({ ...prev, motionLevel, animated: motionLevel === 4 }))}
+        onDecorModulesChange={(decorModules) => setDraft((prev) => ({ ...prev, decorModules }))}
+        onAnimatedChange={(animated) => setDraft((prev) => ({ ...prev, animated }))}
         onHeadingNumberingChange={(headingNumbering) => setDraft((prev) => ({ ...prev, headingNumbering }))}
         onPaletteChange={(paletteId) => setDraft((prev) => ({ ...prev, paletteId }))}
         onCustomColorsChange={(customColors) => setDraft((prev) => ({ ...prev, customColors }))}

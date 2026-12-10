@@ -4,20 +4,23 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { MOTION_PRESETS } from './engine/motions'
 import { WECHAT_THEMES } from './engine/themes'
-import { CustomColors, FontSizeOption, HeadingNumbering, MotionId, MotionLevel, ThemeId } from './engine/types'
+import { DEFAULT_DECOR_MODULES, EMPTY_DECOR_MODULES } from './engine/tokens'
+import { CustomColors, DecorModuleKey, DecorModules, FontSizeOption, HeadingNumbering, MotionId, ThemeId } from './engine/types'
 import { PaletteMenu } from './PaletteMenu'
 
 interface ThemeSelectorProps {
   themeId: ThemeId
   motionId: MotionId
-  motionLevel: MotionLevel
+  decorModules: DecorModules
+  animated: boolean
   headingNumbering: HeadingNumbering
   paletteId: string
   customColors: CustomColors
   fontSize: FontSizeOption
   onThemeChange: (id: ThemeId) => void
   onMotionChange: (id: MotionId) => void
-  onMotionLevelChange: (level: MotionLevel) => void
+  onDecorModulesChange: (modules: DecorModules) => void
+  onAnimatedChange: (animated: boolean) => void
   onHeadingNumberingChange: (mode: HeadingNumbering) => void
   onPaletteChange: (paletteId: string) => void
   onCustomColorsChange: (colors: CustomColors) => void
@@ -28,24 +31,28 @@ type OpenMenu = 'theme' | 'motion' | 'palette' | 'fontSize' | null
 
 const FONT_SIZES: FontSizeOption[] = [14, 15, 16, 17]
 
-const MOTION_LEVELS: { level: MotionLevel; label: string; desc: string }[] = [
-  { level: 1, label: '无', desc: '纯排版，无任何装饰元素' },
-  { level: 2, label: '基础', desc: '保留目录导航、章节下轨/引用/作者图标与分割线，隐藏顶部 Banner' },
-  { level: 3, label: '完整', desc: '显示全部静态装饰（含 Banner 与导览卡）' },
-  { level: 4, label: '动态', desc: '显示全部装饰并开启 SVG 动态效果' }
+const DECOR_MODULE_ITEMS: { key: DecorModuleKey; label: string }[] = [
+  { key: 'banner', label: '顶部 Banner' },
+  { key: 'toc', label: '目录导航' },
+  { key: 'heading', label: '标题装饰' },
+  { key: 'blockDecor', label: '引用/代码点缀' },
+  { key: 'divider', label: '装饰分割线' },
+  { key: 'tail', label: '文末尾注' }
 ]
 
 export function ThemeSelector({
   themeId,
   motionId,
-  motionLevel,
+  decorModules,
+  animated,
   headingNumbering,
   paletteId,
   customColors,
   fontSize,
   onThemeChange,
   onMotionChange,
-  onMotionLevelChange,
+  onDecorModulesChange,
+  onAnimatedChange,
   onHeadingNumberingChange,
   onPaletteChange,
   onCustomColorsChange,
@@ -56,6 +63,8 @@ export function ThemeSelector({
 
   const activeTheme = WECHAT_THEMES.find((t) => t.id === themeId) || WECHAT_THEMES[0]
   const activeMotion = MOTION_PRESETS.find((m) => m.id === motionId) || MOTION_PRESETS[0]
+  const enabledCount = DECOR_MODULE_ITEMS.filter((item) => decorModules[item.key]).length
+  const motionSummary = enabledCount === 0 ? '无' : `${activeMotion.name} · ${enabledCount}/${DECOR_MODULE_ITEMS.length} · ${animated ? '动态' : '静态'}`
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -131,12 +140,10 @@ export function ThemeSelector({
         <button
           type='button'
           onClick={() => toggleMenu('motion')}
-          className='inline-flex w-41 items-center justify-between gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
+          className='inline-flex w-45 items-center justify-between gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs hover:border-main/45 transition-colors cursor-pointer'>
           <span className='flex min-w-0 items-center gap-1.5'>
             <span className='shrink-0 text-muted-foreground'>装饰</span>
-            <span className='truncate font-medium text-foreground'>
-              {motionLevel === 1 ? '无' : `${activeMotion.name} · ${MOTION_LEVELS[motionLevel - 1]?.label}`}
-            </span>
+            <span className='truncate font-medium text-foreground'>{motionSummary}</span>
           </span>
           <ChevronDown className='h-3 w-3 shrink-0 text-muted-foreground' />
         </button>
@@ -144,33 +151,59 @@ export function ThemeSelector({
         {openMenu === 'motion' && (
           <div className='absolute left-0 top-full z-50 mt-2 w-72 rounded-lg border border-border bg-popover p-2.5 shadow-sm animate-in fade-in-0 zoom-in-95 duration-150'>
             <div className='mb-2.5 rounded-md border border-border bg-secondary/40 p-2.5'>
-              <div className='mb-1.5 flex items-center justify-between text-[11px]'>
-                <span className='font-medium text-muted-foreground'>装饰强度</span>
-                <span className='font-semibold text-main'>{MOTION_LEVELS[motionLevel - 1]?.label}</span>
+              <div className='mb-2 flex items-center justify-between gap-2 text-[11px]'>
+                <span className='font-medium text-muted-foreground'>
+                  装饰模块{' '}
+                  <span className='font-mono text-foreground'>
+                    {enabledCount}/{DECOR_MODULE_ITEMS.length}
+                  </span>
+                </span>
+                <div className='flex items-center gap-1'>
+                  <button
+                    type='button'
+                    onClick={() => onDecorModulesChange({ ...DEFAULT_DECOR_MODULES })}
+                    className='rounded px-1.5 py-0.5 text-[10px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer'>
+                    全选
+                  </button>
+                  <button
+                    type='button'
+                    onClick={() => onDecorModulesChange({ ...EMPTY_DECOR_MODULES })}
+                    className='rounded px-1.5 py-0.5 text-[10px] text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer'>
+                    清空
+                  </button>
+                  <button
+                    type='button'
+                    onClick={() => onAnimatedChange(!animated)}
+                    className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] transition-colors cursor-pointer ${
+                      animated
+                        ? 'border-main/40 bg-main/10 font-semibold text-main'
+                        : 'border-border bg-background/70 text-muted-foreground hover:text-foreground'
+                    }`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${animated ? 'bg-main' : 'bg-muted-foreground/50'}`} />
+                    动态
+                  </button>
+                </div>
               </div>
-              <input
-                type='range'
-                min={1}
-                max={4}
-                step={1}
-                value={motionLevel}
-                onChange={(e) => onMotionLevelChange(Number(e.target.value) as MotionLevel)}
-                className='h-1.5 w-full cursor-pointer accent-main'
-                aria-label='动效与装饰层级'
-              />
-              <div className='mt-1.5 grid grid-cols-4 gap-1'>
-                {MOTION_LEVELS.map((item) => {
-                  const active = item.level === motionLevel
+              <div className='grid grid-cols-2 gap-1.5'>
+                {DECOR_MODULE_ITEMS.map((item) => {
+                  const active = decorModules[item.key]
                   return (
                     <button
-                      key={item.level}
+                      key={item.key}
                       type='button'
-                      title={item.desc}
-                      onClick={() => onMotionLevelChange(item.level)}
-                      className={`rounded px-1 py-0.5 text-center text-[10px] transition-colors cursor-pointer ${
-                        active ? 'bg-main/10 font-semibold text-main' : 'text-muted-foreground hover:text-foreground'
+                      onClick={() =>
+                        onDecorModulesChange({
+                          ...decorModules,
+                          [item.key]: !active
+                        })
+                      }
+                      className={`flex items-center justify-between gap-1.5 rounded-md border px-2 py-1 text-left text-[11px] transition-colors cursor-pointer ${
+                        active
+                          ? 'border-main/40 bg-main/10 font-medium text-main'
+                          : 'border-border bg-background/60 text-muted-foreground hover:text-foreground'
                       }`}>
-                      {item.label}
+                      <span className='truncate'>{item.label}</span>
+                      {active && <Check className='h-3 w-3 shrink-0' />}
                     </button>
                   )
                 })}

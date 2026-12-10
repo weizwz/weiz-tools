@@ -1,4 +1,4 @@
-import { ArticleMeta, ColorPalette, CustomColors, FontSizeOption, LayoutTheme, PaletteColorKey, PaletteColors } from './types'
+import { ArticleMeta, ColorPalette, CustomColors, DecorModules, FontSizeOption, LayoutTheme, PaletteColorKey, PaletteColors } from './types'
 
 export const DEFAULT_ARTICLE_META: ArticleMeta = {
   avatar: '',
@@ -8,6 +8,24 @@ export const DEFAULT_ARTICLE_META: ArticleMeta = {
   tags: ' 实战经验,Skill',
   ending: `我是 唯知AI，持续分享一线实践与长期观察
 如果觉得今天这篇有收获，欢迎关注、点赞、转发，我们下篇见`
+}
+
+export const DEFAULT_DECOR_MODULES: DecorModules = {
+  banner: true,
+  toc: true,
+  heading: true,
+  blockDecor: true,
+  divider: true,
+  tail: true
+}
+
+export const EMPTY_DECOR_MODULES: DecorModules = {
+  banner: false,
+  toc: false,
+  heading: false,
+  blockDecor: false,
+  divider: false,
+  tail: false
 }
 
 export const PALETTE_COLOR_FIELDS: { key: PaletteColorKey; label: string }[] = [
@@ -161,7 +179,7 @@ export function getTypographyMetrics(fontSize: FontSizeOption | number): Typogra
     paragraphMarginBottom: `${Math.round(fontSize * 1.2)}px`,
     listItemMarginBottom: `${Math.round(fontSize * 0.65)}px`,
     listBlockMarginBottom: `${Math.round(fontSize * 1.2)}px`,
-    h2MarginTopFirst: `${Math.round(fontSize * 1.8)}px`,
+    h2MarginTopFirst: `${Math.round(fontSize * 2)}px`,
     h2MarginTop: `${Math.round(fontSize * 3.1)}px`,
     h2MarginBottom: `${Math.round(fontSize * 1.4)}px`,
     h3MarginTop: `${Math.round(fontSize * 1.9)}px`,

@@ -1,11 +1,10 @@
 import { Marked, Renderer, Tokens } from 'marked'
 import hljs from 'highlight.js'
 import { getMotionById } from './motions'
-import { imagePlaceholderHtml } from './motions/helpers'
 import { getThemeById } from './themes'
 import { baseSlots } from './themes/base'
-import { getTypographyMetrics, hexToRgba, isDarkHex, resolvePaletteColors } from './tokens'
-import { CalloutType, ComplianceIssue, MotionLevel, MotionPreset, PaletteColors, RenderContext, RenderOptions, RenderResult } from './types'
+import { DEFAULT_DECOR_MODULES, getTypographyMetrics, hexToRgba, isDarkHex, resolvePaletteColors } from './tokens'
+import { CalloutType, ComplianceIssue, DecorModules, MotionPreset, PaletteColors, RenderContext, RenderOptions, RenderResult } from './types'
 
 const CALLOUT_DEFAULT_TITLES: Record<CalloutType, string> = {
   note: '提示',
@@ -86,41 +85,49 @@ function inlineHighlightHtml(html: string, colors: PaletteColors, isDark: boolea
   })
 }
 
-function wrapMotionByLevel(motion: MotionPreset, level: MotionLevel): MotionPreset {
-  if (level >= 3) return motion
-  if (level === 2) {
-    return {
-      ...motion,
-      renderBannerMotion: () => '',
-      renderTocDecor: () => '',
-      renderSectionBadge: () => '',
-      renderCodeBadge: () => '',
-      renderTail: () => ''
-    }
-  }
+function wrapMotionByModules(motion: MotionPreset, modules: DecorModules): MotionPreset {
   return {
     ...motion,
-    renderBannerMotion: () => '',
-    renderBannerFrame: (innerHtml) => innerHtml,
-    renderTocDecor: () => '',
-    renderSectionBadge: () => '',
-    renderSectionRail: () => '',
-    renderBlockquoteDecor: () => '',
-    renderH3Marker: () => '',
-    renderEndingDecor: () => '',
-    renderCodeBadge: () => '',
-    renderImagePlaceholder: (caption, ratio, colors) => imagePlaceholderHtml('', '图片占位', caption, ratio, colors),
-    renderDivider: (colors) => `<section style="height:1px;background:${colors.divider};margin:0;"></section>`,
-    renderTail: () => ''
+    ...(modules.banner
+      ? {}
+      : {
+          renderBannerMotion: () => '',
+          renderBannerFrame: (innerHtml) => innerHtml
+        }),
+    ...(modules.toc ? {} : { renderTocDecor: () => '' }),
+    ...(modules.heading
+      ? {}
+      : {
+          renderSectionBadge: () => '',
+          renderSectionRail: () => '',
+          renderH3Marker: () => ''
+        }),
+    ...(modules.blockDecor
+      ? {}
+      : {
+          renderBlockquoteDecor: () => '',
+          renderCodeBadge: () => ''
+        }),
+    ...(modules.divider
+      ? {}
+      : {
+          renderDivider: (colors) => `<section style="height:1px;background:${hexToRgba(colors.divider, 0.5)};margin:0;"></section>`
+        }),
+    ...(modules.tail
+      ? {}
+      : {
+          renderEndingDecor: () => '',
+          renderTail: () => ''
+        })
   }
 }
 
 export function buildRenderContext(options: RenderOptions): RenderContext {
   const rawTheme = getThemeById(options.themeId)
   const rawMotion = getMotionById(options.motionId)
-  const motionLevel: MotionLevel = options.motionLevel ?? (options.animated === false ? 3 : 4)
-  const animated = motionLevel === 4
-  const motion = wrapMotionByLevel(rawMotion, motionLevel)
+  const decorModules: DecorModules = { ...DEFAULT_DECOR_MODULES, ...(options.decorModules || {}) }
+  const animated = options.animated !== false
+  const motion = wrapMotionByModules(rawMotion, decorModules)
   const colors = resolvePaletteColors(rawTheme, options.paletteId, options.customColors)
   const bgDark = isDarkHex(colors.bg)
   const defaultBgDark = isDarkHex(rawTheme.defaultPalette.colors.bg)
@@ -141,7 +148,7 @@ export function buildRenderContext(options: RenderOptions): RenderContext {
   return {
     theme,
     motion,
-    motionLevel,
+    decorModules,
     animated,
     headingNumbering: options.headingNumbering || 'numeric',
     colors,
@@ -151,6 +158,24 @@ export function buildRenderContext(options: RenderOptions): RenderContext {
     dateStr,
     meta
   }
+}
+
+function renderCenteredH2(content: string, index: number, ctx: RenderContext): string {
+  const { colors, fontSize, headingNumbering, theme } = ctx
+  const m = getTypographyMetrics(fontSize)
+  const marginTop = index === 1 ? m.h2MarginTopFirst : m.h2MarginTop
+  const fontFamily = theme.headingFontFamily ? `font-family:${theme.headingFontFamily};` : ''
+  const numHtml =
+    headingNumbering === 'numeric'
+      ? `<span style="margin-right:8px;font-size:${fontSize + 2}px;font-weight:800;color:${colors.headingDecor};font-family:Menlo,Monaco,Consolas,monospace;">${String(index).padStart(2, '0')}</span>`
+      : ''
+  return `
+    <section style="margin:${marginTop} 0 ${m.h2MarginBottom} 0;text-align:center;max-width:100%;box-sizing:border-box;">
+      <h2 style="margin:0;display:inline-block;font-size:${fontSize + 2}px;line-height:1.4;font-weight:800;color:${colors.heading};${fontFamily}word-break:break-word;overflow-wrap:anywhere;">
+        ${numHtml}${content}
+      </h2>
+    </section>
+  `
 }
 
 export function renderWechatArticle(markdown: string, options: RenderOptions): RenderResult {
@@ -206,7 +231,7 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     if (depth === 2) {
       h2Index++
       h3Index = 0
-      return slots.renderH2(content, h2Index, ctx)
+      return ctx.decorModules.heading ? slots.renderH2(content, h2Index, ctx) : renderCenteredH2(content, h2Index, ctx)
     }
     if (depth === 3) {
       h3Index++
@@ -329,11 +354,11 @@ export function renderWechatArticle(markdown: string, options: RenderOptions): R
     })
   }
 
-  const bannerHtml = ctx.motionLevel >= 3 && firstH1 && theme.slots.renderBanner ? theme.slots.renderBanner(firstH1, ctx) : ''
-  const tocHtml = ctx.motionLevel >= 2 && h2Headings.length >= 2 && theme.slots.renderToc ? theme.slots.renderToc(h2Headings, ctx) : ''
+  const bannerHtml = ctx.decorModules.banner && firstH1 && theme.slots.renderBanner ? theme.slots.renderBanner(firstH1, ctx) : ''
+  const tocHtml = ctx.decorModules.toc && h2Headings.length >= 2 && theme.slots.renderToc ? theme.slots.renderToc(h2Headings, ctx) : ''
 
-  const endingHtml = slots.renderEnding(ctx)
-  const tailHtml = ctx.motionLevel >= 3 ? slots.renderTail(ctx) : ''
+  const endingHtml = ctx.decorModules.tail ? slots.renderEnding(ctx) : ''
+  const tailHtml = ctx.decorModules.tail ? slots.renderTail(ctx) : ''
 
   const fullHtml = `
     <section id="wechat-article-root" style="background-color:${colors.bg};font-family:${bodyFont};word-wrap:break-word;max-width:100%;overflow:hidden;box-sizing:border-box;">
